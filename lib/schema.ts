@@ -35,6 +35,12 @@ const tagList: Check = (v) =>
 // A file next to the entry (folder entries only); the loader checks it exists.
 const localFile: Check = (v) =>
   typeof v === "string" && /^[\w.-]+$/.test(v) && !v.startsWith(".") ? undefined : "must be a file name in the entry's folder";
+const localFiles =
+  (ext: string): Check =>
+  (v) =>
+    Array.isArray(v) && v.length && v.every((f) => !localFile(f) && (f as string).endsWith(ext))
+      ? undefined
+      : `must be a list of ${ext} file names in the entry's folder`;
 
 /** Outbound links a project can carry, in display order. `label` is the entry
    page's facts-panel button ("View source ↗"); `button` is the card's shorter
@@ -62,6 +68,12 @@ const ENTRY_FIELDS: Record<string, Field> = {
   featured: { check: bool },
   draft: { check: bool },
   image: { check: localFile },
+  // A folder entry that is its own interactive piece: "custom" renders the
+  // body as-is (it brings its own <h1>) with just the breadcrumb above it, and
+  // styles/scripts link the entry's own CSS and JS files on its page only.
+  layout: { check: oneOf("custom") },
+  styles: { check: localFiles(".css") },
+  scripts: { check: localFiles(".js") },
 };
 
 export interface Collection {

@@ -54,6 +54,9 @@ export interface Entry {
   html: string;
   featured: boolean;
   image?: string; // absolute path of the entry's own social image
+  layout?: "custom"; // the body brings its own title block (see lib/schema.ts)
+  styles: string[]; // absolute paths of the entry's own stylesheets
+  scripts: string[]; // absolute paths of the entry's own scripts
   files: string[]; // source paths copied next to the page
   // writing
   date?: string; // YYYY-MM-DD
@@ -145,8 +148,12 @@ export async function loadContent(): Promise<Content> {
     const doc = await read(rel, COLLECTIONS[section].fields, fail, { route, files });
     if (!doc) continue;
     const fm = doc.fm;
-    if (fm.image && !files.includes(fm.image as string)) {
-      fail(`image "${fm.image}" not found${isFolder ? " in the entry's folder" : " (move the entry into a folder to add files)"}`);
+    const own = [fm.image, ...((fm.styles as string[]) ?? []), ...((fm.scripts as string[]) ?? [])].filter(Boolean) as string[];
+    const missing = own.filter((f) => !files.includes(f));
+    if (missing.length) {
+      missing.forEach((f) =>
+        fail(`file "${f}" not found${isFolder ? " in the entry's folder" : " (move the entry into a folder to add files)"}`),
+      );
       continue;
     }
     // Drafts are dropped only after validation, so malformed drafts still fail.
@@ -165,6 +172,9 @@ export async function loadContent(): Promise<Content> {
       html: doc.html,
       featured: fm.featured === true,
       image: fm.image ? `${route}/${fm.image}` : undefined,
+      layout: fm.layout as Entry["layout"],
+      styles: ((fm.styles as string[]) ?? []).map((f) => `${route}/${f}`),
+      scripts: ((fm.scripts as string[]) ?? []).map((f) => `${route}/${f}`),
       files: files.map((f) => `${CONTENT_DIR}/${folder}/${f}`),
       date: fm.date as string | undefined,
       updated: fm.updated as string | undefined,

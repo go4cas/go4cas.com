@@ -1,0 +1,566 @@
+/* How I build: a git graph in the left gutter, the steps as a list beside it;
+   scrolling inks the graph in. Colours come from assets/css/tokens.css; the
+   few values below are this piece's own. Red is Cas, blue is Claude, amber is
+   Codex. */
+.hib {
+  --red: var(--brand-red-arrow); /* lines, nodes and the "Me" chip ring */
+  --red-fill: var(--brand-red); /* "By hand" chip fill, under --text-hi */
+  --cool: var(--eyebrow-cool);
+  --warm: var(--eyebrow-warm);
+  --ghost: #33333b; /* the undrawn graph and the hollow "A" */
+  --surface-press: rgba(255, 255, 255, 0.1);
+  --hud-bg: rgba(8, 8, 10, 0.88);
+  --glow: rgba(255, 255, 255, 0.9);
+  --g: 300px; /* graph gutter; the script sets it from the stage width */
+  --hud-top: 61px; /* height of the sticky site header; the script measures it */
+}
+
+/* The piece spans the full 1100px rail (site.css caps entries at 720px);
+   the author line below it keeps the reading column. */
+.entry.entry--custom {
+  max-width: none;
+}
+.entry--custom .entry__end {
+  max-width: 720px;
+  margin: 72px auto 0;
+}
+
+/* ----- Title block ----- */
+.hib-title {
+  margin: 20px 0 0;
+  font-size: clamp(48px, 9vw, 96px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--text-hi);
+}
+/* The title reads "How I build" until the coordinator takes over at step 03,
+   then the ghost A inks in. */
+.hib .t-i {
+  color: var(--red);
+}
+.hib .t-a {
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ghost);
+  margin-right: 0.02em;
+  transition: color 0.9s var(--ease-ui), -webkit-text-stroke-color 0.9s var(--ease-ui);
+}
+.hib.ai .t-a {
+  color: var(--cool);
+  -webkit-text-stroke-color: transparent;
+}
+.hib .intro {
+  margin: 20px 0 0;
+  max-width: 60ch;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  color: var(--text-mid);
+}
+.hib .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hib .filters button,
+.hib .legend-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-hi-2);
+}
+.hib .filters button {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.hib .filters button:hover {
+  border-color: var(--hairline-hover);
+  background: var(--surface-hover);
+}
+.hib .filters button[aria-pressed="true"] {
+  border-color: var(--text-hi);
+  background: var(--surface-press);
+}
+.hib .legend-note {
+  padding-left: 4px;
+  color: var(--text-low);
+}
+.hib .sw {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+.hib .sw.sq {
+  border-radius: 3px;
+}
+.hib .sw.ln {
+  width: 28px;
+  height: 0;
+  border-radius: 0;
+  border-top: 2px solid;
+}
+.hib .sw.ln.dash {
+  border-top-style: dashed;
+}
+.hib .c-me {
+  background: var(--red);
+  color: var(--red);
+}
+.hib .c-claude {
+  background: var(--cool);
+  color: var(--cool);
+}
+.hib .c-codex {
+  background: var(--warm);
+  color: var(--warm);
+}
+.hib .sw.ln.c-me,
+.hib .sw.ln.c-claude {
+  background: none;
+}
+.hib button:focus-visible {
+  outline: 2px solid var(--cool);
+  outline-offset: 3px;
+}
+.hib .hint {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-low);
+}
+
+/* ----- Sticky progress strip, just under the sticky site header. Its
+   background runs edge to edge (border-image outset paints past the rail
+   without widening the page). ----- */
+.hud {
+  position: sticky;
+  top: var(--hud-top);
+  z-index: 5;
+  margin-top: 28px;
+  border-image: linear-gradient(var(--hud-bg) 0 0) fill 0 / 0 / 0 100vmax;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* Hairlines above and below, also edge to edge. */
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-image: linear-gradient(var(--hairline-soft) 0 0) fill 0 / 0 / 0 100vmax;
+}
+.hud::before {
+  top: 0;
+}
+.hud::after {
+  bottom: 0;
+}
+.hud-in {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  min-height: 56px;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-low);
+  font-variant-numeric: tabular-nums;
+}
+.hud b {
+  font-weight: 400;
+  color: var(--text-hi);
+}
+.hud-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-hi);
+  white-space: nowrap;
+}
+.hud-title .t-a {
+  -webkit-text-stroke-width: 0.75px;
+}
+.hud-step {
+  margin-right: auto;
+}
+.hud-step span {
+  color: var(--text-hi);
+  margin-left: 10px;
+}
+#play {
+  min-width: 92px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--cool);
+  background: color-mix(in srgb, var(--cool) 12%, transparent);
+  color: var(--cool);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#play:hover {
+  background: color-mix(in srgb, var(--cool) 22%, transparent);
+}
+.hud-bar {
+  height: 2px;
+}
+.hud-bar i {
+  display: block;
+  height: 2px;
+  background: var(--red);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ----- Stage: the graph (SVG, drawn by the script) beside the steps ----- */
+.stage {
+  position: relative;
+  margin-top: 36px;
+}
+#graph {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.hib .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--g);
+  display: flex;
+  flex-direction: column;
+}
+.hib .step {
+  min-height: 128px;
+  padding: 8px 0 22px;
+  border-radius: 8px;
+  outline: none;
+  transition: opacity 0.3s ease;
+}
+.hib .step:focus-visible {
+  outline: 1px solid var(--cool);
+  outline-offset: 6px;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-height: 36px;
+}
+.hib .num {
+  width: 28px;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-low-2);
+}
+.hib .step h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-low);
+  transition: color 0.5s ease;
+}
+.chips {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+  /* Dimmed until the graph reaches the step; 0.82 keeps the chip text at
+     4.5:1 or better in this state too. */
+  filter: saturate(0.25);
+  opacity: 0.82;
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+.chip {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid;
+}
+.p-me {
+  border-color: var(--red);
+  color: var(--text-hi);
+}
+.p-claude {
+  color: var(--cool);
+  background: color-mix(in srgb, var(--cool) 12%, transparent);
+  border-color: color-mix(in srgb, var(--cool) 30%, transparent);
+}
+.p-codex {
+  color: var(--warm);
+  background: color-mix(in srgb, var(--warm) 12%, transparent);
+  border-color: color-mix(in srgb, var(--warm) 30%, transparent);
+}
+.p-hand {
+  background: var(--red-fill);
+  border-color: var(--red-fill);
+  color: var(--text-hi);
+}
+.p-auto {
+  border-color: var(--hairline);
+  color: var(--text-low);
+}
+.hib .step p {
+  margin: 6px 0 0 42px;
+  max-width: 56ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-low-2);
+  transition: color 0.5s ease;
+}
+.hib .kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0 42px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-low);
+}
+.hib .kit li {
+  padding: 4px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.hib .kit .kit-label {
+  border: 0;
+  background: none;
+  padding-left: 0;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 10px;
+  align-self: center;
+  color: var(--text-low-2);
+}
+.hib .step.on h2 {
+  color: var(--text-hi);
+}
+.hib .step.on p {
+  color: var(--text-mid);
+}
+.hib .step.on .chips {
+  filter: none;
+  opacity: 1;
+}
+.hib .step.on .kit {
+  color: var(--text-hi-2);
+}
+
+/* ----- Graph ----- */
+#graph .g {
+  stroke: var(--ghost);
+  stroke-width: 2;
+  fill: none;
+}
+#graph .g.dash,
+#graph .ink.dash {
+  stroke-dasharray: 5 6;
+}
+#graph .gn {
+  fill: var(--bg-base);
+  stroke: var(--ghost);
+  stroke-width: 2;
+}
+#graph .ga {
+  fill: var(--ghost);
+}
+#graph .gfx {
+  transition: opacity 0.25s ease;
+}
+#graph .ink {
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+}
+#graph .ink.dash {
+  stroke-linecap: butt;
+}
+#graph .a-spine {
+  stroke: var(--text-low);
+}
+#graph .ink.a-me {
+  stroke: var(--red);
+}
+#graph .ink.a-claude {
+  stroke: var(--cool);
+}
+#graph .ink.a-codex {
+  stroke: var(--warm);
+}
+#graph .arrow {
+  visibility: hidden;
+}
+#graph .arrow.on {
+  visibility: visible;
+}
+#graph .arrow.a-me {
+  fill: var(--red);
+}
+#graph .arrow.a-claude {
+  fill: var(--cool);
+}
+#graph .arrow.a-codex {
+  fill: var(--warm);
+}
+#graph .node {
+  visibility: hidden;
+  stroke: var(--bg-base);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition: transform 0.5s var(--ease-ui), opacity 0.25s ease;
+}
+#graph .node.on {
+  visibility: visible;
+  transform: scale(1);
+}
+#graph .node.a-me {
+  fill: var(--red);
+}
+#graph .node.a-claude {
+  fill: var(--cool);
+}
+#graph .node.a-codex {
+  fill: var(--warm);
+}
+#graph .node.ring {
+  stroke: var(--cool);
+}
+#head {
+  fill: var(--text-hi);
+  filter: drop-shadow(0 0 6px var(--glow));
+}
+#graph .rail-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  fill: var(--cool);
+}
+
+/* ----- Explore: hover a step, or filter by actor or handoff ----- */
+.stage.focus .gfx:not(.hot) {
+  opacity: 0.16;
+}
+.stage[data-filter] .gfx {
+  opacity: 0.14;
+}
+.stage[data-filter] .step {
+  opacity: 0.4;
+}
+.stage[data-filter="me"] .a-me,
+.stage[data-filter="claude"] .a-claude,
+.stage[data-filter="codex"] .a-codex,
+.stage[data-filter="hand"] .h-hand,
+.stage[data-filter="brief"] .h-brief {
+  opacity: 1;
+}
+
+.hib .close {
+  margin: 48px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--hairline);
+}
+.hib .close p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.35;
+  font-weight: 500;
+  text-wrap: balance;
+  color: var(--text-hi);
+}
+.hib .close .version {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-low-2);
+}
+
+@media (max-width: 700px) {
+  .hib .step {
+    min-height: 150px;
+  }
+  .chips {
+    margin-left: 42px;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+  .hib .step p,
+  .hib .kit {
+    margin-left: 0;
+  }
+  .hib .num {
+    width: auto;
+  }
+}
+/* Phones: the site header already takes two rows, so the strip packs into
+   two short ones: title, step and Play, then the counts. */
+@media (max-width: 520px) {
+  .hud-in {
+    gap: 2px 12px;
+    min-height: 0;
+  }
+  .hud-step span {
+    margin-left: 6px;
+  }
+  #play {
+    order: 1;
+    min-width: 92px;
+    min-height: 36px;
+    padding: 6px 16px;
+  }
+  .hud-in > span:not(.hud-step):not(.hud-title) {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #play {
+    display: none;
+  }
+  #graph .node,
+  .hib .step h2,
+  .hib .step p,
+  .chips,
+  #graph .gfx,
+  .hib .t-a {
+    transition: none;
+  }
+}
