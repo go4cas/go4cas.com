@@ -5,6 +5,7 @@ import { layout, socialLinks } from "./layout.ts";
 import { COLLECTIONS, LINK_KINDS, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
 import { BIO, EMAIL, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
+import { ICONS } from "../lib/icons.ts";
 
 const RECENT_WRITING_COUNT = 5;
 
@@ -44,7 +45,7 @@ const cardImage = (entry: Entry, cls: string) =>
     : "";
 
 /** Project card: screenshot, status pill + year, title, summary, stack, and
-   labelled link buttons ("Source ↗", "Live ↗", "Docs ↗"). */
+   labelled link buttons led by their icon (GitHub mark + "Source", "Live", "Docs"). */
 function projectCard(entry: Entry, opts: CardOpts): string {
   const facts = [
     entry.status ? `<span class="pill pill--${entry.status}">${capitalise(entry.status)}</span>` : "",
@@ -54,7 +55,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
   const buttons = linkEntries(entry)
     .map(
       ([kind, url]) =>
-        `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].button}<span class="visually-hidden">: ${esc(entry.title)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>`,
+        `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].icon(url)}${LINK_KINDS[kind].button}<span class="visually-hidden">: ${esc(entry.title)} (opens in a new tab)</span></a>`,
     )
     .join("");
   return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media")}
@@ -288,7 +289,7 @@ function projectBody(entry: Entry, head: string, others: Entry[]): string {
     ? `\n            <p class="facts__actions">${links
         .map(
           ([kind, url]) =>
-            `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].label}<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>`,
+            `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].icon(url)}${LINK_KINDS[kind].label}<span class="visually-hidden"> (opens in a new tab)</span></a>`,
         )
         .join("")}</p>`
     : "";
@@ -329,7 +330,7 @@ function authorLine(entry: Entry): string {
   return `        <aside class="author" aria-label="About the author">
           <img class="author__img" src="${WORLDS[entry.world].avatar}" alt="" width="64" height="64" loading="lazy" decoding="async" />
           <p class="author__text"><span class="author__name">Cas</span> <span class="author__bio">${esc(BIO)}</span></p>
-          <a class="btn btn--outline" href="mailto:${EMAIL}?subject=${subject}">Reply by email</a>
+          <a class="btn btn--outline" href="mailto:${EMAIL}?subject=${subject}">${ICONS.email}Reply by email</a>
         </aside>`;
 }
 

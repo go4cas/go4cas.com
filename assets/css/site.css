@@ -579,7 +579,7 @@ a:hover {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   min-height: 44px;
   padding: 10px 14px;
   border: 1px solid var(--hairline);
@@ -591,6 +591,11 @@ a:hover {
     color 0.25s ease,
     border-color 0.25s ease,
     background 0.25s ease;
+}
+.btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
 }
 .btn:hover {
   border-color: var(--hairline-hover);
@@ -1243,6 +1248,7 @@ a:hover {
 .foot-link {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   min-height: 44px;
   min-width: 44px;
   justify-content: center;
@@ -1250,6 +1256,11 @@ a:hover {
   font-size: 14px;
   color: var(--text-mid);
   transition: color 0.25s ease;
+}
+.foot-link svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
 }
 .foot-link:hover {
   color: var(--text-hi);
