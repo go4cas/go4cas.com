@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposed project page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08080a}
+a{color:oklch(0.8 0.08 235)}a:hover{color:#f2f2f4}
+</style>
+</helmet>
+<div style="min-height: 2000px; background: #08080a; color: #f2f2f4; font-family: 'Space Grotesk', sans-serif">
+<header style="position: sticky; top: 0; z-index: 2; background: rgba(8,8,10,0.92); border-bottom: 1px solid rgba(255,255,255,0.10)">
+<div style="max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#home" style="font-family: 'Audiowide', sans-serif; font-size: 20px; text-decoration: none"><span style="color: #e8e8ec">go</span><span style="color: #84848d">4</span><span style="color: #b8322c">cas</span></a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<a href="#projects" aria-current="page" style="padding: 12px 14px; font-size: 15px; color: #f2f2f4; text-decoration: none; box-shadow: inset 0 -2px 0 oklch(0.78 0.07 235)">Projects</a>
+<a href="article-writing.html" style="padding: 12px 14px; font-size: 15px; color: #b6b6bd; text-decoration: none">Writing</a>
+<div role="group" aria-label="World" style="display: flex; margin-left: 8px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14)">
+<a href="work-hub.html" aria-current="true" style="padding: 9px 16px; border-radius: 999px; background: oklch(0.78 0.07 235 / 0.16); color: oklch(0.78 0.07 235); font-size: 14px; font-weight: 600; text-decoration: none">Work</a>
+<a href="life-hub.html" style="padding: 9px 16px; border-radius: 999px; color: #9a9aa2; font-size: 14px; font-weight: 500; text-decoration: none">Life</a>
+</div>
+</nav>
+</div>
+</header>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 64px 24px 0; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Breadcrumb" style="display: flex; gap: 10px; font-family: 'Space Mono', monospace; font-size: 13px; color: #9a9aa2">
+<a href="work-hub.html" style="color: #b6b6bd; text-decoration: none">Work</a><span aria-hidden="true">/</span><a href="#projects" style="color: #b6b6bd; text-decoration: none">Projects</a>
+</nav>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">go4cas.com</h1>
+<p style="margin: 0; max-width: 34em; font-size: 22px; line-height: 1.5; color: #b6b6bd">A two-world personal site built on a zero-dependency static pipeline with Bun and TypeScript.</p>
+<div style="margin-top: 20px; height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<img src="/assets/img/og-home.jpg" alt="The go4cas.com landing page: the Machine and the Man portraits either side of the go4cas lockup" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block">
+</div>
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-wrap: wrap-reverse; align-items: flex-start; gap: 56px">
+<article style="flex: 999 1 560px; min-width: 0; max-width: 680px; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.75; color: #e2e2e6">
+<h2 style="margin: 0; display: flex; align-items: baseline; gap: 14px; font-size: 28px; line-height: 1.25; font-weight: 600; color: #f2f2f4"><span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 400; color: oklch(0.8 0.08 235)">01</span>The problem</h2>
+<p style="margin: 0">[WHY THE SITE EXISTS: what was missing before, and who it's for.]</p>
+<h2 style="margin: 16px 0 0; display: flex; align-items: baseline; gap: 14px; font-size: 28px; line-height: 1.25; font-weight: 600; color: #f2f2f4"><span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 400; color: oklch(0.8 0.08 235)">02</span>What I built</h2>
+<p style="margin: 0">go4cas.com is a personal site split into two worlds — work and life — each with its own projects, pursuits, and writing. The landing page is a single cross-and-fuse portrait; everything behind it is generated.</p>
+<p style="margin: 0">The whole site is static. A small build step written in TypeScript and run with <a href="https://bun.sh">Bun</a> walks a <code style="font-family: 'Space Mono', monospace; font-size: 15px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.07)">content/</code> tree of Markdown, derives routes from the file paths, and renders plain HTML with template-literal functions — no framework, no client-side router.</p>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
+<li><strong style="color: #f2f2f4">Two build-time dependencies only:</strong> marked and gray-matter.</li>
+<li><strong style="color: #f2f2f4">Zero runtime dependencies:</strong> the shipped output is plain HTML, CSS, and a sprinkle of vanilla JS.</li>
+<li><strong style="color: #f2f2f4">Clean, shareable URLs:</strong> /work, /life, and everything below them.</li>
+</ul>
+<figure style="margin: 12px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 260px; border-radius: 14px; border: 1px dashed rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[FIGURE: the build pipeline, content/ → Bun → dist/]</div>
+<figcaption style="font-size: 14px; color: #9a9aa2">Captions sit under figures in a muted tone.</figcaption>
+</figure>
+<h2 style="margin: 16px 0 0; display: flex; align-items: baseline; gap: 14px; font-size: 28px; line-height: 1.25; font-weight: 600; color: #f2f2f4"><span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 400; color: oklch(0.8 0.08 235)">03</span>Outcome</h2>
+<p style="margin: 0">[WHAT CHANGED: build time, page weight, Lighthouse score, how easy it is to add content.]</p>
+<h2 style="margin: 16px 0 0; display: flex; align-items: baseline; gap: 14px; font-size: 28px; line-height: 1.25; font-weight: 600; color: #f2f2f4"><span style="font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 400; color: oklch(0.8 0.08 235)">04</span>What's next</h2>
+<p style="margin: 0">[THE NEXT ONE OR TWO THINGS ON THE LIST.]</p>
+</article>
+
+<aside aria-label="Project facts" style="flex: 1 1 260px; min-width: 0; position: sticky; top: 96px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<dl style="margin: 0; display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 14px 16px; font-size: 15px">
+<dt style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #9a9aa2; padding-top: 3px">STATUS</dt>
+<dd style="margin: 0"><span style="display: inline-flex; align-items: center; gap: 6px; color: oklch(0.82 0.12 150)"><span style="width: 7px; height: 7px; border-radius: 999px; background: oklch(0.82 0.12 150)"></span>Active</span></dd>
+<dt style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #9a9aa2; padding-top: 3px">YEAR</dt>
+<dd style="margin: 0; color: #e2e2e6">2026</dd>
+<dt style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #9a9aa2; padding-top: 3px">STACK</dt>
+<dd style="margin: 0; color: #e2e2e6; line-height: 1.6">Bun<br>TypeScript<br>Cloudflare Workers</dd>
+<dt style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #9a9aa2; padding-top: 3px">ROLE</dt>
+<dd style="margin: 0; color: #e2e2e6">[ROLE, e.g. design + build]</dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="https://github.com/go4cas/go4cas.com" style="padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); font-size: 15px; color: #e8e8ec; text-decoration: none; text-align: center">View source ↗</a>
+<a href="#home" style="padding: 12px 14px; border-radius: 10px; background: oklch(0.78 0.07 235 / 0.16); border: 1px solid oklch(0.78 0.07 235 / 0.4); font-size: 15px; color: oklch(0.85 0.06 235); text-decoration: none; text-align: center">Visit site ↗</a>
+</div>
+</aside>
+</div>
+
+<section aria-label="More projects" style="max-width: 1100px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.10); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #9a9aa2">MORE PROJECTS</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px">
+<a href="#quiver" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); text-decoration: none">
+<span style="font-size: 18px; font-weight: 600; color: #f2f2f4">Quiver</span>
+<span style="font-size: 15px; color: #b6b6bd">A front-end library wrapping Arrow.js.</span>
+</a>
+<a href="#opengym" style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); text-decoration: none">
+<span style="font-size: 18px; font-weight: 600; color: #f2f2f4">openGym</span>
+<span style="font-size: 15px; color: #b6b6bd">A self-hosted gym and training tracker.</span>
+</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.10)">
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">© go4cas — one human, two worlds.</p>
+<nav aria-label="Social links" style="display: flex; gap: 6px">
+<a href="https://github.com/go4cas" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">GitHub</a>
+<a href="https://x.com" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">X</a>
+<a href="https://instagram.com" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">Instagram</a>
+<a href="mailto:hello@go4cas.com" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">Email</a>
+</nav>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

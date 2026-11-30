@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposed Work hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08080a}
+a{color:#b6b6bd}a:hover{color:#f2f2f4}
+</style>
+</helmet>
+<div style="min-height: 1640px; background: #08080a; color: #f2f2f4; font-family: 'Space Grotesk', sans-serif">
+<header style="position: sticky; top: 0; z-index: 2; background: rgba(8,8,10,0.92); border-bottom: 1px solid rgba(255,255,255,0.10)">
+<div style="max-width: 1100px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#home" style="font-family: 'Audiowide', sans-serif; font-size: 20px; text-decoration: none"><span style="color: #e8e8ec">go</span><span style="color: #84848d">4</span><span style="color: #b8322c">cas</span></a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<a href="#projects" style="padding: 12px 14px; font-size: 15px; color: #b6b6bd; text-decoration: none">Projects</a>
+<a href="#writing" style="padding: 12px 14px; font-size: 15px; color: #b6b6bd; text-decoration: none">Writing</a>
+<div role="group" aria-label="World" style="display: flex; margin-left: 8px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14)">
+<a href="#work" aria-current="page" style="padding: 9px 16px; border-radius: 999px; background: oklch(0.78 0.07 235 / 0.16); color: oklch(0.78 0.07 235); font-size: 14px; font-weight: 600; text-decoration: none">Work</a>
+<a href="#life" style="padding: 9px 16px; border-radius: 999px; color: #9a9aa2; font-size: 14px; font-weight: 500; text-decoration: none">Life</a>
+</div>
+</nav>
+</div>
+</header>
+
+<div style="position: relative; overflow: hidden">
+<div style="position: absolute; top: 0; right: max(0px, calc(50% - 550px)); bottom: 0; width: min(34%, 360px)">
+<img src="/assets/img/me-professional-600.avif" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; opacity: 0.9">
+<div style="position: absolute; inset: 0; background: linear-gradient(to right, #08080a 0%, rgba(8,8,10,0.55) 22%, rgba(8,8,10,0) 55%), linear-gradient(to left, rgba(8,8,10,0.5) 0%, rgba(8,8,10,0) 18%), linear-gradient(to top, #08080a 0%, rgba(8,8,10,0) 30%), linear-gradient(to bottom, rgba(8,8,10,0.5) 0%, rgba(8,8,10,0) 15%)"></div>
+</div>
+<section style="position: relative; max-width: 1100px; min-height: 380px; margin: 0 auto; padding: 72px 24px 56px; display: flex; align-items: center">
+<div style="max-width: 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 28px; height: 2px; background: #b8322c"></span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.24em; color: oklch(0.78 0.07 235)">THE MACHINE</span>
+</div>
+<h1 style="margin: 0; font-size: 64px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em">The Work</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #d4d4da; max-width: 36em">I build products. The work side is where the engineering lives: product thinking, AI systems, and open source — taking hard, ambiguous problems and turning them into things people can actually use.</p>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 14px; color: oklch(0.78 0.07 235)">&gt; Build with purpose. Ship with speed!</p>
+</div>
+</section>
+</div>
+
+<section id="featured" style="max-width: 1100px; margin: 0 auto; padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #9a9aa2">FEATURED</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
+<a href="#go4cas-site" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); text-decoration: none">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(0.78 0.07 235 / 0.4); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: oklch(0.78 0.07 235)">PROJECT</span>
+<span style="font-size: 28px; font-weight: 600; color: #f2f2f4">go4cas.com</span>
+<span style="font-size: 16px; line-height: 1.6; color: #b6b6bd">A two-world personal site built on a zero-dependency static pipeline with Bun and TypeScript.</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">Active · 2026 · Bun, TypeScript, Cloudflare Workers</span>
+</a>
+<a href="#building-in-the-open" style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); text-decoration: none">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(0.78 0.07 235 / 0.4); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: oklch(0.78 0.07 235)">WRITING</span>
+<span style="font-size: 28px; font-weight: 600; color: #f2f2f4">Building in the open</span>
+<span style="font-size: 16px; line-height: 1.6; color: #b6b6bd">Why shipping early, in public, beats polishing in private.</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">22 Jun 2026 · #shipping #product</span>
+</a>
+</div>
+</section>
+
+<section id="writing" style="max-width: 1100px; margin: 0 auto; padding: 40px 24px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #9a9aa2">RECENT WRITING</h2>
+<a href="#all-writing" style="padding: 12px 0; font-size: 15px; color: oklch(0.78 0.07 235); text-decoration: none">All writing →</a>
+</div>
+<p style="margin: 0; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.10); border-bottom: 1px solid rgba(255,255,255,0.10); font-size: 16px; color: #9a9aa2">[Next post goes here — featured posts no longer repeat in this list. Hide this section until there are 3+ posts.]</p>
+</section>
+
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.10)">
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">© go4cas — one human, two worlds.</p>
+<nav aria-label="Social links" style="display: flex; gap: 6px">
+<a href="https://github.com/go4cas" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">GitHub</a>
+<a href="https://x.com" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">X</a>
+<a href="https://instagram.com" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">Instagram</a>
+<a href="mailto:hello@go4cas.com" style="padding: 12px 10px; font-size: 14px; color: #b6b6bd; text-decoration: none">Email</a>
+</nav>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

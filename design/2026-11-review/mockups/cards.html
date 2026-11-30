@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposed card types</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08080a}
+a{color:#b6b6bd}a:hover{color:#f2f2f4}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1560px; box-sizing: border-box; padding: 72px 120px; background: #08080a; color: #f2f2f4; font-family: 'Space Grotesk', sans-serif; display: flex; flex-direction: column; gap: 72px">
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(255,255,255,0.10); padding-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: oklch(0.78 0.07 235)">PROJECTS · CARD</h2>
+<p style="margin: 0; font-size: 14px; color: #9a9aa2">Screenshot · status colour · stack · labelled links</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+<article style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03)">
+<div style="height: 200px; position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.10)">
+<img src="/assets/img/og-home.jpg" alt="Screenshot of the go4cas.com landing page" style="width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block">
+</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: oklch(0.78 0.12 150 / 0.14); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: oklch(0.82 0.12 150)"><span style="width: 6px; height: 6px; border-radius: 999px; background: oklch(0.82 0.12 150)"></span>ACTIVE</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">2026</span>
+</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 600"><a href="#go4cas-site" style="color: #f2f2f4; text-decoration: none">go4cas.com</a></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b6b6bd">A two-world personal site built on a zero-dependency static pipeline with Bun and TypeScript.</p>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">Bun · TypeScript · Cloudflare Workers</p>
+<div style="display: flex; gap: 8px; margin-top: auto; padding-top: 8px">
+<a href="https://github.com/go4cas/go4cas.com" style="padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; color: #e8e8ec; text-decoration: none">Source ↗</a>
+</div>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03)">
+<div style="height: 200px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 12px, rgba(255,255,255,0.06) 12px 24px); border-bottom: 1px solid rgba(255,255,255,0.10); font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[SCREENSHOT: Quiver docs]</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: oklch(0.78 0.07 235 / 0.14); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: oklch(0.8 0.08 235)"><span style="width: 6px; height: 6px; border-radius: 999px; background: oklch(0.8 0.08 235)"></span>[STATUS]</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[YEAR]</span>
+</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 600"><a href="#quiver" style="color: #f2f2f4; text-decoration: none">Quiver</a></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b6b6bd">A front-end library wrapping Arrow.js. [ONE LINE ON WHY IT EXISTS]</p>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">Arrow.js · [STACK]</p>
+<div style="display: flex; gap: 8px; margin-top: auto; padding-top: 8px">
+<a href="https://github.com/go4cas/quiver" style="padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; color: #e8e8ec; text-decoration: none">Source ↗</a>
+<a href="#quiver-docs" style="padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; color: #e8e8ec; text-decoration: none">Docs ↗</a>
+</div>
+</div>
+</article>
+
+<article style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03)">
+<div style="height: 200px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 12px, rgba(255,255,255,0.06) 12px 24px); border-bottom: 1px solid rgba(255,255,255,0.10); font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[SCREENSHOT: openGym]</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: oklch(0.78 0.07 235 / 0.14); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: oklch(0.8 0.08 235)"><span style="width: 6px; height: 6px; border-radius: 999px; background: oklch(0.8 0.08 235)"></span>[STATUS]</span>
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[YEAR]</span>
+</div>
+<h3 style="margin: 0; font-size: 24px; font-weight: 600"><a href="#opengym" style="color: #f2f2f4; text-decoration: none">openGym</a></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #b6b6bd">A self-hosted gym and training tracker. [ONE LINE ON WHAT MAKES IT DIFFERENT]</p>
+<p style="margin: 0; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[STACK] · Self-hosted</p>
+<div style="display: flex; gap: 8px; margin-top: auto; padding-top: 8px">
+<a href="https://gym.go4cas.com" style="padding: 10px 14px; border-radius: 10px; background: oklch(0.78 0.07 235 / 0.16); border: 1px solid oklch(0.78 0.07 235 / 0.4); font-size: 14px; color: oklch(0.85 0.06 235); text-decoration: none">Live ↗</a>
+</div>
+</div>
+</article>
+</div>
+<div style="display: flex; gap: 24px; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: oklch(0.82 0.12 150)"></span>Active</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: oklch(0.8 0.08 235)"></span>Shipped</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #84848d"></span>Archived</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(255,255,255,0.10); padding-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: oklch(0.78 0.07 235)">WRITING · LIST ROW</h2>
+<p style="margin: 0; font-size: 14px; color: #9a9aa2">Scannable like a contents page · date + reading time · no tags</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="article-writing.html" style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 120px; align-items: baseline; gap: 32px; padding: 24px 16px; margin: 0 -16px; border-radius: 12px; background: rgba(255,255,255,0.04); text-decoration: none">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #9a9aa2">22 Jun 2026</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 600; color: #f2f2f4">Building in the open →</span><span style="font-size: 16px; line-height: 1.5; color: #b6b6bd">Why shipping early, in public, beats polishing in private.</span></span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #9a9aa2; text-align: right">1 min read</span>
+</a>
+<div style="height: 1px; background: rgba(255,255,255,0.10)"></div>
+<a href="#next-post" style="display: grid; grid-template-columns: 160px minmax(0, 1fr) 120px; align-items: baseline; gap: 32px; padding: 24px 0; text-decoration: none">
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #9a9aa2">[DATE]</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 600; color: #f2f2f4">[Next post title]</span><span style="font-size: 16px; line-height: 1.5; color: #b6b6bd">[One-line summary]</span></span>
+<span style="font-family: 'Space Mono', monospace; font-size: 13px; color: #9a9aa2; text-align: right">[N] min read</span>
+</a>
+<div style="height: 1px; background: rgba(255,255,255,0.10)"></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #9a9aa2">First row shows the hover state: a soft fill and an arrow on the title.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid rgba(255,255,255,0.10); padding-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: oklch(0.8 0.09 72)">PURSUITS · IMAGE-LED CARD</h2>
+<p style="margin: 0; font-size: 14px; color: #9a9aa2">Photo first · title on the image · “Since” year</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<a href="#lifting" style="position: relative; height: 360px; border-radius: 16px; overflow: hidden; border: 1px solid oklch(0.8 0.09 72 / 0.3); display: block; text-decoration: none; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 12px, rgba(255,255,255,0.06) 12px 24px)">
+<span style="position: absolute; top: 24px; left: 24px; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[PHOTO: barbell / gym]</span>
+<div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,10,0.95) 0%, rgba(8,8,10,0.6) 40%, rgba(8,8,10,0) 70%)"></div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: oklch(0.8 0.09 72)">SINCE [YEAR]</span>
+<span style="font-size: 26px; font-weight: 700; color: #f2f2f4">Lifting heavy</span>
+<span style="font-size: 15px; line-height: 1.5; color: #d4d4da">The barbell as a counterweight to a life spent in front of screens.</span>
+</div>
+</a>
+<div style="height: 360px; border-radius: 16px; border: 1px dashed rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[NEXT PURSUIT]</div>
+<div style="height: 360px; border-radius: 16px; border: 1px dashed rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 12px; color: #9a9aa2">[NEXT PURSUIT]</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
