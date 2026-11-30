@@ -1,28 +1,70 @@
 // Shared document shell: <head> (meta/OG/fonts/tokens), site header and footer.
 
 import { ICONS } from "../lib/icons.ts";
-import { WORLDS, type World } from "../lib/schema.ts";
+import { COLLECTIONS, WORLDS, WORLD_KEYS, type Section, type World } from "../lib/schema.ts";
 import { esc, SITE_NAME, SITE_URL, SOCIALS } from "../lib/site.ts";
 
-/** The social icon links, indented for the surrounding markup. */
+/** Opens off-site links in a new tab. */
+const external = (href: string) => (href.startsWith("http") ? ' target="_blank" rel="noopener"' : "");
+
+/** The landing page's social icon links, indented for the surrounding markup. */
 export function socialLinks(indent: string): string {
-  return SOCIALS.map(({ icon, href, name }) => {
-    const external = href.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
-    return `${indent}<a class="social" href="${href}"${external} aria-label="${name}">${ICONS[icon]}</a>`;
-  }).join("\n");
+  return SOCIALS.map(
+    ({ icon, href, name }) => `${indent}<a class="social" href="${href}"${external(href)} aria-label="${name}">${ICONS[icon]}</a>`,
+  ).join("\n");
+}
+
+/** aria-current for a link: "page" when it is this page, "true" when this page sits under it. */
+const current = (href: string, route: string) =>
+  route === href ? ' aria-current="page"' : route.startsWith(`${href}/`) ? ' aria-current="true"' : "";
+
+/** Site header: wordmark, the world's section links, and the Work | Life switch.
+   Outside a world (landing, 404) there are no section links and no world is active. */
+function siteHeader(world: World | undefined, route: string): string {
+  const sections = world
+    ? (WORLDS[world].sections as Section[])
+        .map((s) => {
+          const href = `/${world}/${s}`;
+          return `\n          <a class="nav-link" href="${href}"${current(href, route)}>${COLLECTIONS[s].label}</a>`;
+        })
+        .join("")
+    : "";
+  const worlds = WORLD_KEYS.map(
+    (w) => `\n            <a class="switch__opt switch__opt--${w}" href="/${w}"${current(`/${w}`, route)}>${WORLDS[w].label}</a>`,
+  ).join("");
+  return `    <header class="site-head">
+      <div class="bar">
+        <a class="wordmark" href="/" aria-label="go4cas, home"><span class="wordmark__go">go</span><span class="wordmark__4">4</span><span class="wordmark__cas">cas</span></a>
+        <nav class="site-nav" aria-label="Site">${sections}
+          <div class="switch" role="group" aria-label="World">${worlds}
+          </div>
+        </nav>
+      </div>
+    </header>`;
+}
+
+/** Site footer: copyright on the left, socials as text links on the right. */
+function siteFooter(): string {
+  const links = SOCIALS.map(({ href, label }) => `\n          <a class="foot-link" href="${href}"${external(href)}>${label}</a>`).join("");
+  return `    <footer class="site-foot">
+      <div class="bar">
+        <p class="foot-note">© go4cas — one human, two worlds.</p>
+        <nav class="foot-links" aria-label="Social links">${links}
+        </nav>
+      </div>
+    </footer>`;
 }
 
 const FAVICON_SIZES = [16, 32, 48, 192, 512];
 
 export interface PageParams {
-  world?: World; // sets --accent (via body class) + og:image + header tag
+  world?: World; // sets --accent (via body class), og:image, header section links + active world
   title: string; // rendered as "<title> — go4cas"
   description: string;
   route: string; // leading slash, no trailing slash
   main: string; // inner HTML for <main>
   article?: boolean; // og:type article instead of website
   image?: string; // root-relative social image of the page's own (default: its world's card)
-  shell?: boolean; // fix header + footer, scroll only the content area
 }
 
 export function layout(p: PageParams): string {
@@ -72,24 +114,12 @@ ${favicons}
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />
   </head>
-  <body class="${[p.world && `world-${p.world}`, p.shell && "app-shell"].filter(Boolean).join(" ")}">
-    <header class="site-head">
-      <div class="bar">
-        <a class="wordmark" href="/">go4cas<span class="wordmark__dot">.com</span></a>
-        ${p.world ? `<a class="world-tag" href="/${p.world}">${WORLDS[p.world].label}</a>` : ""}
-      </div>
-    </header>
+  <body${p.world ? ` class="world-${p.world}"` : ""}>
+${siteHeader(p.world, p.route)}
     <main class="page">
 ${p.main}
     </main>
-    <footer class="site-foot">
-      <div class="bar">
-        <nav class="socials" aria-label="Social links">
-${socialLinks("          ")}
-        </nav>
-        <p class="foot-note">© go4cas — one human, two worlds.</p>
-      </div>
-    </footer>
+${siteFooter()}
   </body>
 </html>
 `;

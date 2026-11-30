@@ -12,8 +12,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Column so the footer sits at the bottom of short pages and scrolls with long ones. */
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg-base);
   color: var(--text-hi);
   font-family: var(--font-sans);
@@ -44,60 +48,123 @@ a:hover {
   color: var(--bg-base);
 }
 
-/* ----- Page container + centred inner rail for the full-bleed header/footer bars ----- */
-.page,
-.bar {
+/* ----- Page container + the wider rail for the full-bleed header/footer bars ----- */
+.page {
+  flex: 1;
   width: 100%;
   max-width: 880px;
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, 48px);
 }
-
-/* ----- App shell: fixed header + footer, only the content scrolls ----- */
-.app-shell {
-  height: 100dvh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  overflow: hidden;
-}
-.app-shell > .page {
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+.bar {
+  width: 100%;
+  max-width: calc(1100px + 48px); /* 1100px rail + gutters */
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
-/* ----- Site header ----- */
+/* ----- Site header: wordmark, section links, Work | Life switch. Sticky;
+   the page (and footer) scroll normally beneath it. ----- */
 .site-head {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--bg-base) 86%, transparent);
+  border-bottom: 1px solid var(--hairline-soft);
+  background: color-mix(in srgb, var(--bg-base) 88%, transparent);
   backdrop-filter: blur(10px);
 }
 .site-head .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding-top: 22px;
-  padding-bottom: 22px;
+  gap: 4px 24px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-display);
-  font-size: 20px;
+  /* 24px: large text, so the brand-red "cas" (3:1 floor) passes contrast. */
+  font-size: 24px;
+  line-height: 1;
   color: var(--text-hi-2);
 }
 .wordmark:hover {
   text-decoration: none;
 }
-.wordmark__dot {
+.wordmark__4 {
   color: var(--text-low-2);
 }
-.world-tag {
-  font-family: var(--font-sans);
+.wordmark__cas {
+  color: var(--brand-red);
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
   font-size: 15px;
+  font-weight: 400;
+  color: var(--text-mid);
+  transition: color 0.25s ease;
+}
+.nav-link:hover {
+  color: var(--text-hi);
+  text-decoration: none;
+}
+.nav-link[aria-current] {
+  color: var(--text-hi);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Segmented switch between worlds; each option carries its own world's accent. */
+.switch {
+  display: flex;
+  margin-left: 8px;
+  padding: 3px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+.switch__opt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--text-low);
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+.switch__opt--work {
+  --opt: var(--eyebrow-cool);
+}
+.switch__opt--life {
+  --opt: var(--eyebrow-warm);
+}
+.switch__opt:hover {
+  color: var(--opt);
+  text-decoration: none;
+}
+.switch__opt[aria-current] {
+  font-weight: 600;
+  color: var(--opt);
+  background: color-mix(in oklch, var(--opt) 16%, transparent);
+}
+/* Nothing to the left of the switch outside a world (landing, 404). */
+.site-nav > .switch:first-child {
+  margin-left: 0;
 }
 
 /* ----- Shared text bits ----- */
@@ -520,56 +587,45 @@ a:hover {
   border-top: 1px solid var(--hairline);
 }
 
-/* ----- Footer ----- */
+/* ----- Footer: scrolls with the page. Copyright left, socials right. ----- */
 .site-foot {
-  border-top: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--bg-base) 86%, transparent);
-  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--hairline-soft);
 }
 .site-foot .bar {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-  align-items: flex-start;
-  padding-top: 28px;
-  padding-bottom: 28px;
-}
-/* In the fixed shell the footer is a compact, always-visible bar. */
-.app-shell .site-foot .bar {
-  padding-top: 18px;
-  padding-bottom: 18px;
-}
-.socials {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-}
-.social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-low);
-  background: var(--surface);
-  transition:
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s var(--ease-ui);
-}
-.social:hover {
-  color: var(--text-hi);
-  border-color: var(--hairline-hover);
-  transform: translateY(-2px);
-  text-decoration: none;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 .foot-note {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--text-low-2);
+  font-size: 12px;
+  color: var(--text-low);
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  /* Pull the links' padding flush with the rail on whichever side they meet it. */
+  margin: 0 -10px;
+}
+.foot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 10px;
+  font-size: 14px;
+  color: var(--text-mid);
+  transition: color 0.25s ease;
+}
+.foot-link:hover {
+  color: var(--text-hi);
+  text-decoration: none;
 }
 
 /* ----- Focus visibility ----- */
