@@ -5,6 +5,10 @@ import { ICONS } from "./icons.ts";
 export const SITE_URL = "https://go4cas.com";
 export const SITE_NAME = "go4cas";
 
+/** One-line bio: the landing's intro line (and the entry-page author line later).
+   Wording from the Nov 2026 design handoff, pending Cas's confirmation. */
+export const BIO = "Solo builder of developer tools and AI agent infrastructure. Cape Town.";
+
 /** Social links, used by the landing page and every content page footer.
    `label` is the visible text in the footer; `name` labels the landing's icon links. */
 export const SOCIALS: Array<{ icon: keyof typeof ICONS; href: string; label: string; name: string }> = [
