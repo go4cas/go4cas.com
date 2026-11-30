@@ -68,7 +68,18 @@ export interface PageParams {
   wide?: boolean; // content spans the full 1100px rail, like the header and footer
   styles?: string[]; // extra stylesheets for this page only (after site.css)
   scripts?: string[]; // extra scripts for this page only (deferred)
+  fuseTarget?: boolean; // opts in to the landing's cross-document fade (the hubs)
 }
+
+/** Cross-document view transition the landing's fuse gesture crossfades into.
+   Both pages must opt in, so it is inlined on the landing and the hubs only. */
+const FUSE_TRANSITION = `
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
+      }
+    </style>`;
 
 export function layout(p: PageParams): string {
   const title = esc(`${p.title} — ${SITE_NAME}`);
@@ -117,7 +128,7 @@ ${favicons}
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />${(p.styles ?? []).map((href) => `
     <link rel="stylesheet" href="${esc(href)}" />`).join("")}${(p.scripts ?? []).map((src) => `
-    <script src="${esc(src)}" defer></script>`).join("")}
+    <script src="${esc(src)}" defer></script>`).join("")}${p.fuseTarget ? FUSE_TRANSITION : ""}
   </head>
   <body${p.world ? ` class="world-${p.world}"` : ""}>
 ${siteHeader(p.world, p.route)}

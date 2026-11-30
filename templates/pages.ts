@@ -162,7 +162,7 @@ ${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
-  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, main });
+  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, fuseTarget: true, main });
 }
 
 /** Section list: optional intro, then every published entry in the section. */
