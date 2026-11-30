@@ -36,16 +36,18 @@ const tagList: Check = (v) =>
 const localFile: Check = (v) =>
   typeof v === "string" && /^[\w.-]+$/.test(v) && !v.startsWith(".") ? undefined : "must be a file name in the entry's folder";
 
-/** Outbound links a project can carry, in display order. */
+/** Outbound links a project can carry, in display order. `label` is the entry
+   page's link text; `button` is the card's labelled button ("Source ↗"). */
 export const LINK_KINDS = {
-  repo: { label: "Source", icon: (url: string) => (new URL(url).hostname === "github.com" ? ICONS.github : ICONS.code) },
-  site: { label: "Live site", icon: () => ICONS.globe },
+  repo: { label: "Source", button: "Source", icon: (url: string) => (new URL(url).hostname === "github.com" ? ICONS.github : ICONS.code) },
+  site: { label: "Live site", button: "Live", icon: () => ICONS.globe },
+  docs: { label: "Docs", button: "Docs", icon: () => ICONS.book },
 };
 export type LinkKind = keyof typeof LINK_KINDS;
 const links: Check = (v) => {
   if (!v || typeof v !== "object" || Array.isArray(v)) return `must be a map of ${Object.keys(LINK_KINDS).join("/")} → URL`;
   for (const [kind, url] of Object.entries(v)) {
-    if (!(kind in LINK_KINDS)) return `unknown link "${kind}" (expected ${Object.keys(LINK_KINDS).join(" or ")})`;
+    if (!(kind in LINK_KINDS)) return `unknown link "${kind}" (expected ${Object.keys(LINK_KINDS).join(", ")})`;
     if (!isUrl(url)) return `link "${kind}" must be an http(s) URL`;
   }
 };

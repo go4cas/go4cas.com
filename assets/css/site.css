@@ -419,56 +419,31 @@ a:hover {
   font-weight: 500;
 }
 
-/* ----- Card grid (hub + section lists) ----- */
+/* ----- Cards (hub Featured + project/pursuit lists) ----- */
 .card-list {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 16px;
+  gap: 20px;
   margin-top: 20px;
 }
 /* Hubs: auto-fit, so two items share the row instead of leaving a gap. */
 .hub .card-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
-/* A lone item is a full-width row with "Read →" at its end. */
-.card-list--rows {
-  grid-template-columns: 1fr;
+/* A lone item spans the full width rather than leaving a half-empty grid. */
+.card-list--single {
+  grid-template-columns: 1fr !important;
 }
-.card-list--rows .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 32px;
-}
-.card-list--rows .card > * {
-  grid-column: 1;
-}
-.card-list--rows .card > .card__go {
-  grid-column: 2;
-  grid-row: 1 / span 9;
-  align-self: center;
-}
-.card__go {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent);
-  white-space: nowrap;
-}
-@media (max-width: 520px) {
-  .card-list--rows .card > .card__go {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 14px;
-  }
-}
+
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  overflow: hidden;
   border: 1px solid var(--hairline);
-  border-radius: 14px;
-  background: var(--surface);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
   transition:
     border-color 0.3s ease,
     background 0.3s ease,
@@ -479,8 +454,23 @@ a:hover {
   background: var(--surface-hover);
   transform: translateY(-3px);
 }
+/* Keyboard focus outlines the whole card, not just the title text. */
+.card:has(.card__link:focus-visible) {
+  outline: 2px solid var(--text-hi);
+  outline-offset: 3px;
+}
+.card .card__link:focus-visible {
+  outline: none;
+}
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+  padding: 24px;
+}
 
-/* Title is the stretched link — its ::after overlay covers the whole card. */
+/* The title is the stretched link: its ::after overlay covers the whole card. */
 .card__link {
   color: inherit;
 }
@@ -488,77 +478,311 @@ a:hover {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  z-index: 1;
 }
 .card__link:hover {
   text-decoration: none;
 }
+.card__title {
+  font-size: clamp(21px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--text-hi);
+  transition: color 0.25s ease;
+}
 .card:hover .card__title {
   color: var(--accent);
 }
-
-/* Top row: kind badge. */
-.card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+.card__summary {
+  color: var(--text-mid);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-/* Typed badge — one consistent chip; icon + label carry the distinction. */
+/* Type badge: mixed lists (Featured) only. */
 .card__kind {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 100px;
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .card__kind svg {
   width: 12px;
   height: 12px;
 }
 
-.card__title {
-  font-size: clamp(19px, 2vw, 23px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text-hi);
-  transition: color 0.25s ease;
-}
-.card__summary {
-  flex: 1;
-  margin-top: 8px;
-  color: var(--text-mid);
-  font-size: 15px;
-}
-
-/* Footer: facts (date, status, year) left, outbound links right. */
-.card__foot {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 16px;
+.card__meta,
+.card__stack,
+.card__year,
+.article__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-low);
 }
 .card__meta,
 .article__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+}
+.article__meta {
   color: var(--text-low-2);
 }
-.card__meta {
-  margin-right: auto;
+
+/* Project card: screenshot, status pill, stack, labelled link buttons. */
+.card__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
 }
+.card--project .card__media {
+  height: 200px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.card__facts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pill {
+  --pill: var(--status-archived);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--pill) 14%, transparent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pill);
+}
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pill);
+}
+/* The archived grey is the small-text floor on the page, not on the pill's
+   tint, so its label steps up one shade (the dot keeps the status colour). */
+.pill--archived {
+  color: var(--text-low);
+}
+.pill--active {
+  --pill: var(--status-active);
+}
+.pill--shipped {
+  --pill: var(--status-shipped);
+}
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+/* Labelled outbound button; sits above the stretched-link overlay. */
+.btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-hi-2);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+.btn:hover {
+  border-color: var(--hairline-hover);
+  color: var(--text-hi);
+  text-decoration: none;
+}
+.btn--accent {
+  background: color-mix(in oklch, var(--accent) 16%, transparent);
+  border-color: color-mix(in oklch, var(--accent) 40%, transparent);
+  color: var(--accent);
+}
+.btn--accent:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Pursuit card: image-led, text over a bottom gradient, Life accent border. */
+.card--pursuit {
+  min-height: 360px;
+  border-color: color-mix(in oklch, var(--eyebrow-warm) 30%, transparent);
+  background:
+    radial-gradient(120% 80% at 80% 0%, color-mix(in oklch, var(--eyebrow-warm) 16%, transparent), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 12px, rgba(255, 255, 255, 0.05) 12px 24px);
+}
+.card--pursuit .card__media {
+  position: absolute;
+  inset: 0;
+}
+.card--pursuit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(8 8 10 / 0.95) 0%, rgb(8 8 10 / 0.6) 40%, rgb(8 8 10 / 0) 70%);
+  pointer-events: none;
+}
+.card--pursuit .card__body {
+  position: relative;
+  z-index: 1;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.card--pursuit .card__kind {
+  margin-bottom: auto;
+  background: rgb(8 8 10 / 0.6);
+}
+.card__since {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--eyebrow-warm);
+}
+.card--pursuit .card__title {
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: 700;
+}
+.card--pursuit .card__summary {
+  color: var(--text-hi-2);
+}
+
+/* ----- Writing rows: date | title + summary | reading time ----- */
+.row-list {
+  list-style: none;
+  margin-top: 12px;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 120px;
+  align-items: baseline;
+  gap: 32px;
+  padding: 24px 16px;
+  margin: 0 -16px;
+  border-radius: 12px;
+  overflow: hidden; /* clips the hover arrow when a title fills the line */
+  transition: background 0.25s ease;
+}
+/* Rule between rows, inset to the content edge (the hover fill bleeds past it). */
+.row::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: var(--hairline-soft);
+}
+.row:hover,
+.row:has(.card__link:focus-visible) {
+  background: rgba(255, 255, 255, 0.04);
+}
+.row .card__link::after {
+  border-radius: 12px;
+}
+.row .card__link:focus-visible {
+  outline: none;
+}
+.row:has(.card__link:focus-visible) {
+  outline: 2px solid var(--text-hi);
+}
+.row__date,
+.row__time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-low);
+}
+.row__time {
+  text-align: right;
+}
+.row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.row__title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-hi);
+}
+/* Zero-width, so the hidden arrow never wraps the title onto a new line. */
+.row__arrow {
+  display: inline-block;
+  width: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.row:hover .row__arrow,
+.row:has(.card__link:focus-visible) .row__arrow {
+  opacity: 1;
+}
+.row__summary {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-mid);
+}
+/* Mobile: stack date and reading time on one meta line above the title. */
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "date time"
+      "main main";
+    gap: 8px 16px;
+    padding: 20px 12px;
+    margin: 0 -12px;
+  }
+  .row::after {
+    left: 12px;
+    right: 12px;
+  }
+  .row__date {
+    grid-area: date;
+  }
+  .row__time {
+    grid-area: time;
+  }
+  .row__main {
+    grid-area: main;
+  }
+  .row__title {
+    font-size: 20px;
+  }
+}
+
 .status--active {
   color: var(--status-active);
 }
@@ -568,40 +792,13 @@ a:hover {
 .status--archived {
   color: var(--status-archived);
 }
-.card__out {
-  position: relative; /* lift above the stretched-link overlay */
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  color: var(--text-low);
-  border: 1px solid var(--hairline);
-  transition:
-    color 0.25s ease,
-    border-color 0.25s ease;
-}
-.card__out svg {
-  width: 16px;
-  height: 16px;
-}
-.card__out:hover {
-  color: var(--text-hi);
-  border-color: var(--hairline-hover);
-  text-decoration: none;
-}
 
-/* Tag chips (cards + entry header). */
+/* Tag chips (entry header). */
 .tags {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-}
-.card__tags {
-  margin-top: 12px;
 }
 .article__tags {
   margin-top: 14px;
@@ -806,6 +1003,20 @@ a:focus-visible {
   outline: 2px solid var(--text-hi);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Screen-reader-only text. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ----- Reduced motion ----- */
