@@ -102,7 +102,7 @@ export function layout(p: PageParams): string {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
     <meta name="description" content="${description}" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#030304" />
     <link rel="canonical" href="${url}" />
 
     <meta property="og:type" content="${p.article ? "article" : "website"}" />
