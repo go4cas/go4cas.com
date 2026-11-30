@@ -31,29 +31,104 @@ const tagList = (entry: Entry, cls: string) =>
 const linkEntries = (entry: Entry) =>
   (Object.keys(LINK_KINDS) as LinkKind[]).filter((k) => entry.links[k]).map((k) => [k, entry.links[k]!] as const);
 
-/** Linked card. The title is a stretched link covering the card; the outbound
-   links in the footer sit above the overlay so they stay independently clickable. */
-function card(entry: Entry, row = false): string {
-  const collection = COLLECTIONS[entry.section];
-  const links = linkEntries(entry)
+const readTime = (entry: Entry) => (entry.readingTime ? `${entry.readingTime} min read` : "");
+const dot = '<span aria-hidden="true">·</span>';
+
+/** How a card list renders: its card titles' heading level (h2 under a page's
+   h1, h3 under a hub section's h2) and whether to badge each card's type
+   (mixed lists only, i.e. Featured). */
+interface CardOpts {
+  level: 2 | 3;
+  badge?: boolean;
+}
+
+const badge = (entry: Entry, opts: CardOpts) => {
+  if (!opts.badge) return "";
+  const { icon, kind } = COLLECTIONS[entry.section];
+  return `\n            <span class="card__kind">${icon}${kind}</span>`;
+};
+
+/** The title is a stretched link: its ::after overlay covers the whole card,
+   and anything clickable inside the card sits above it. */
+const cardTitle = (entry: Entry, opts: CardOpts, cls: string, after = "") =>
+  `<h${opts.level} class="${cls}"><a class="card__link" href="${entry.route}">${esc(entry.title)}${after}</a></h${opts.level}>`;
+
+/** Card image: the entry's own `image`, lazy-loaded (cards sit below the fold). */
+const cardImage = (entry: Entry, cls: string) =>
+  entry.image
+    ? `\n            <div class="${cls}"><img src="${esc(entry.image)}" alt="" width="1200" height="630" loading="lazy" decoding="async" /></div>`
+    : "";
+
+/** Project card: screenshot, status pill + year, title, summary, stack, and
+   labelled link buttons ("Source ↗", "Live ↗", "Docs ↗"). */
+function projectCard(entry: Entry, opts: CardOpts): string {
+  const facts = [
+    entry.status ? `<span class="pill pill--${entry.status}">${capitalise(entry.status)}</span>` : "",
+    entry.year ? `<span class="card__year">${entry.year}</span>` : "",
+  ].join("");
+  const stack = entry.stack.length ? `\n            <p class="card__stack">${entry.stack.map(esc).join(" · ")}</p>` : "";
+  const buttons = linkEntries(entry)
     .map(
       ([kind, url]) =>
-        `<a class="card__out" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(entry.title)} — ${LINK_KINDS[kind].label}">${LINK_KINDS[kind].icon(url)}</a>`,
+        `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].button}<span class="visually-hidden">: ${esc(entry.title)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>`,
     )
     .join("");
-  const meta = facts(entry);
-  const metaHtml = meta.length ? `<p class="card__meta">${meta.join('<span aria-hidden="true">·</span>')}</p>` : "";
-  const foot = metaHtml || links ? `\n            <div class="card__foot">${metaHtml}${links}</div>` : "";
-  return `        <li class="card card--${entry.section}">
-            <div class="card__top"><span class="card__kind">${collection.icon}${collection.kind}</span></div>
-            <h3 class="card__title"><a class="card__link" href="${entry.route}">${esc(entry.title)}</a></h3>
-            <p class="card__summary">${esc(entry.summary)}</p>${tagList(entry, "card__tags")}${foot}${row ? `\n            <span class="card__go" aria-hidden="true">Read →</span>` : ""}
+  return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media")}
+          <div class="card__body">${badge(entry, opts)}
+            ${facts ? `<p class="card__facts">${facts}</p>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
+            <p class="card__summary">${esc(entry.summary)}</p>${stack}${buttons ? `\n            <p class="card__actions">${buttons}</p>` : ""}
+          </div>
         </li>`;
 }
 
-/** `rows` lays the cards out as full-width rows (a hub section with one item). */
-const cardList = (entries: Entry[], rows = false) =>
-  `<ul class="card-list${rows ? " card-list--rows" : ""}">\n${entries.map((e) => card(e, rows)).join("\n")}\n          </ul>`;
+/** Pursuit card: image-led, with the title, summary and "Since" over a bottom
+   gradient. Without an image, a warm-tinted panel stands in. */
+function pursuitCard(entry: Entry, opts: CardOpts): string {
+  return `        <li class="card card--pursuit">${cardImage(entry, "card__media")}
+          <div class="card__body">${badge(entry, opts)}
+            ${entry.since ? `<p class="card__since">Since ${entry.since}</p>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
+            <p class="card__summary">${esc(entry.summary)}</p>
+          </div>
+        </li>`;
+}
+
+/** Writing in a mixed list (Featured): a compact card with its type badge. */
+function writingCard(entry: Entry, opts: CardOpts): string {
+  const meta = [entry.date ? time("meta__date", entry.date) : "", readTime(entry) ? `<span>${readTime(entry)}</span>` : ""].filter(Boolean);
+  return `        <li class="card card--writing">
+          <div class="card__body">${badge(entry, opts)}
+            ${cardTitle(entry, opts, "card__title")}
+            <p class="card__summary">${esc(entry.summary)}</p>${meta.length ? `\n            <p class="card__meta">${meta.join(dot)}</p>` : ""}
+          </div>
+        </li>`;
+}
+
+/** Writing row: date | title + summary | reading time, like a contents page.
+   Hover (or focus) adds a soft fill and "→" after the title. */
+function writingRow(entry: Entry, opts: CardOpts): string {
+  return `        <li class="row">
+          ${entry.date ? time("row__date", entry.date) : "<span></span>"}
+          <div class="row__main">
+            ${cardTitle(entry, opts, "row__title", '<span class="row__arrow" aria-hidden="true">&nbsp;→</span>')}
+            <p class="row__summary">${esc(entry.summary)}</p>
+          </div>
+          <span class="row__time">${readTime(entry)}</span>
+        </li>`;
+}
+
+const CARDS: Record<Section, (entry: Entry, opts: CardOpts) => string> = {
+  projects: projectCard,
+  pursuits: pursuitCard,
+  writing: writingCard,
+};
+
+/** A grid of cards. A lone item spans the full width. */
+const cardList = (entries: Entry[], opts: CardOpts) =>
+  `<ul class="card-list${entries.length === 1 ? " card-list--single" : ""}">\n${entries.map((e) => CARDS[e.section](e, opts)).join("\n")}\n          </ul>`;
+
+/** Writing as list rows (section page and the hubs' Recent writing). */
+const rowList = (entries: Entry[], opts: CardOpts) =>
+  `<ul class="row-list">\n${entries.map((e) => writingRow(e, opts)).join("\n")}\n          </ul>`;
 
 /** Landing page: the hand-crafted templates/landing.html, with its few pieces of
    shared copy ({{bio}}, {{work.summary}}, {{life.creed}}, {{socials}} …) filled in. */
@@ -77,15 +152,13 @@ export function hub(hubItem: Hub, entries: Entry[]): string {
   const { persona, portrait } = WORLDS[world];
   const featured = entries.filter((e) => e.featured);
   const writing = entries.filter((e) => e.section === "writing" && !e.featured).slice(0, RECENT_WRITING_COUNT);
-  const block = (heading: string, items: Entry[], more = "") =>
-    items.length
-      ? `        <section class="hub-section">
+  const block = (heading: string, body: string, more = "") =>
+    `        <section class="hub-section">
           <div class="hub-section__head">
             <h2 class="section-eyebrow">${heading}</h2>${more}
           </div>
-          ${cardList(items, items.length === 1)}
-        </section>`
-      : "";
+          ${body}
+        </section>`;
 
   const main = `      <article class="hub">
         <header class="hub-hero">
@@ -101,8 +174,8 @@ ${hubItem.html}
             <p class="creed">${esc(hubItem.creed)}</p>
           </div>
         </header>
-${block("Featured", featured)}
-${block("Recent writing", writing, `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`)}
+${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
+${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
   return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, main });
@@ -116,7 +189,7 @@ export function list(world: World, section: Section, entries: Entry[], intro?: S
         <header class="list-head">
           <h1 class="list-title">${esc(heading)}</h1>${introHtml}
         </header>
-        ${cardList(entries)}
+        ${section === "writing" ? rowList(entries, { level: 2 }) : cardList(entries, { level: 2 })}
       </div>`;
 
   return layout({
@@ -124,6 +197,7 @@ export function list(world: World, section: Section, entries: Entry[], intro?: S
     title: `${heading} — ${WORLDS[world].label}`,
     description: intro?.summary ?? `${COLLECTIONS[section].label} from the ${world} world of go4cas.`,
     route: `/${world}/${section}`,
+    wide: true,
     main,
   });
 }

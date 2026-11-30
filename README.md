@@ -25,11 +25,15 @@ The build fails with a list of every problem if a file doesn't match it.
 | World hub | `title`, `summary`, `creed`, `feed` | |
 | Section intro | `title`, `summary` | |
 | Writing | `title`, `summary`, `date` | `updated`, `tags`, `featured`, `image`, `draft` |
-| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`), `order`, `featured`, `image`, `draft` |
+| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`, `docs`), `order`, `featured`, `image`, `draft` |
 | Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft` |
 
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
 - The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`),
   and the creed signs off the hub and every entry, so don't repeat it in Markdown.
-- In a folder entry, `![](photo.jpg)` and `image: photo.jpg` (its social card) refer to
-  files next to its `index.md`.
+- In a folder entry, `![](photo.jpg)` and `image: photo.jpg` refer to files next to its
+  `index.md`. `image` is the entry's social card and its card picture: the screenshot on
+  a project card, the photo behind a pursuit card. Use a 1200×630 JPG or WebP, under
+  ~150 KB.
+- Writing shows a reading time (words / 220, rounded up, at least 1 minute), worked out
+  at build time.

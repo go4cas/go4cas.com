@@ -10,6 +10,7 @@ export const ICONS = {
   email: svg(`width="18" height="18" ${stroke}`, `<rect x="2" y="4" width="20" height="16" rx="2.5" /><path d="M3 6.5l9 6 9-6" />`),
   code: svg(`width="18" height="18" ${stroke}`, `<path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />`),
   globe: svg(`width="18" height="18" ${stroke}`, `<circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />`),
+  book: svg(`width="18" height="18" ${stroke}`, `<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />`),
   grid: svg(stroke, `<rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" />`),
   pen: svg(stroke, `<path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />`),
   compass: svg(stroke, `<circle cx="12" cy="12" r="9" /><path d="m15 9-2 6-4 2 2-6 4-2z" />`),

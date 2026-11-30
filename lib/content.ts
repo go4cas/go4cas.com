@@ -57,6 +57,7 @@ export interface Entry {
   // writing
   date?: string; // YYYY-MM-DD
   updated?: string;
+  readingTime?: number; // minutes, computed at build time from the body
   tags: string[];
   // projects
   status?: string;
@@ -165,6 +166,7 @@ export async function loadContent(): Promise<Content> {
       files: files.map((f) => `${CONTENT_DIR}/${folder}/${f}`),
       date: fm.date as string | undefined,
       updated: fm.updated as string | undefined,
+      readingTime: section === "writing" ? readingTime(doc.words) : undefined,
       tags: (fm.tags as string[]) ?? [],
       status: fm.status as string | undefined,
       year: fm.year as number | undefined,
@@ -220,7 +222,21 @@ async function read(
     problems.forEach(fail);
     return;
   }
-  return { fm, html };
+  return { fm, html, words: countWords(parsed.content) };
+}
+
+export const WORDS_PER_MINUTE = 220;
+
+/** Minutes to read: words / 220, rounded up, never less than 1. */
+export const readingTime = (words: number) => Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+
+/** Words in a Markdown body: drops HTML tags, link/image URLs and Markdown
+   punctuation, then counts the runs of letters or digits left. */
+export function countWords(markdown: string): number {
+  const text = markdown
+    .replace(/<[^>]+>/g, " ")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1");
+  return text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu)?.length ?? 0;
 }
 
 /** Markdown → HTML. Relative links and images that name one of the entry's own
