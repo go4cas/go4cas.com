@@ -25,12 +25,17 @@ The build fails with a list of every problem if a file doesn't match it.
 | World hub | `title`, `summary`, `creed`, `feed` | |
 | Section intro | `title`, `summary` | |
 | Writing | `title`, `summary`, `date` | `updated`, `tags`, `featured`, `image`, `draft` |
-| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`, `docs`), `order`, `featured`, `image`, `draft` |
+| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`, `docs`), `role`, `order`, `featured`, `image`, `draft` |
 | Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft` |
 
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
-- The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`),
-  and the creed signs off the hub and every entry, so don't repeat it in Markdown.
+- The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`).
+  The creed shows on the landing and the hub only, not on entry pages.
+- On a project page, `status`, `year`, `stack` and `role` fill the facts panel beside the
+  prose, and its `##` headings are numbered 01, 02 … Suggested structure: Problem → What
+  I built → Outcome → What's next.
+- In Markdown, `> quote` renders as a pull quote, and an image on its own line with a
+  title, `![alt](photo.jpg "Caption")`, renders as a figure with that caption.
 - In a folder entry, `![](photo.jpg)` and `image: photo.jpg` refer to files next to its
   `index.md`. `image` is the entry's social card and its card picture: the screenshot on
   a project card, the photo behind a pursuit card. Use a 1200×630 JPG or WebP, under

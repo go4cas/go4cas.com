@@ -24,6 +24,7 @@ import {
   type Section,
   type World,
 } from "./schema.ts";
+import { esc } from "./site.ts";
 
 export const CONTENT_DIR = "content";
 
@@ -64,6 +65,7 @@ export interface Entry {
   year?: number;
   stack: string[];
   links: Partial<Record<LinkKind, string>>;
+  role?: string;
   // projects + pursuits
   since?: number;
   order?: number;
@@ -172,6 +174,7 @@ export async function loadContent(): Promise<Content> {
       year: fm.year as number | undefined,
       stack: (fm.stack as string[]) ?? [],
       links: (fm.links as Entry["links"]) ?? {},
+      role: fm.role as string | undefined,
       since: fm.since as number | undefined,
       order: fm.order as number | undefined,
     });
@@ -241,10 +244,24 @@ export function countWords(markdown: string): number {
 
 /** Markdown → HTML. Relative links and images that name one of the entry's own
    files are rewritten to absolute paths (pages are served without a trailing
-   slash, so a bare "photo.jpg" would otherwise resolve one level up). */
+   slash, so a bare "photo.jpg" would otherwise resolve one level up).
+   Images load lazily, and an image on a line of its own with a title,
+   `![alt](photo.jpg "Caption")`, becomes a <figure> with that <figcaption>. */
 function render(markdown: string, entry: { route: string; files: string[] } | undefined, problems: string[]): string {
   const marked = new Marked({
     gfm: true,
+    renderer: {
+      image(href, title, text) {
+        const t = title ? ` title="${esc(title)}"` : "";
+        return `<img src="${esc(href)}" alt="${esc(text)}"${t} loading="lazy" decoding="async" />`;
+      },
+      paragraph(text) {
+        // A lone image with a title: the title becomes its caption.
+        const fig = text.match(/^<img ([^>]*?) title="([^"]*)"([^>]*)>$/);
+        if (!fig) return false; // default rendering
+        return `<figure>\n<img ${fig[1]}${fig[3]}>\n<figcaption>${fig[2]}</figcaption>\n</figure>\n`;
+      },
+    },
     walkTokens(token) {
       if (token.type !== "link" && token.type !== "image") return;
       const t = token as Tokens.Link | Tokens.Image;
