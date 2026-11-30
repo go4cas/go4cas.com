@@ -2,16 +2,16 @@
    Linked by the landing (index.html) and every generated content page.
    Contrast ratios are against --bg-base. Small text never goes below --text-low-2. */
 :root {
-  --bg-base: #08080a;
+  --bg-base: #030304; /* matches the portraits' near-black backgrounds */
   --brand-red: oklch(0.52 0.17 27);
   --brand-red-arrow: oklch(0.55 0.17 27);
 
   /* Text ramp: two highs, one mid, two lows. */
-  --text-hi: #f2f2f4; /* 17.9:1 — titles, headings */
-  --text-hi-2: #e8e8ec; /* 16.4:1 — prose, button labels, wordmark */
-  --text-mid: #b6b6bd; /* 9.9:1 — summaries, intros */
-  --text-low: #9a9aa2; /* 7.2:1 — meta, secondary links */
-  --text-low-2: #84848d; /* 5.4:1 — contrast floor for small text */
+  --text-hi: #f2f2f4; /* 18.4:1 — titles, headings */
+  --text-hi-2: #e8e8ec; /* 16.9:1 — prose, button labels, wordmark */
+  --text-mid: #b6b6bd; /* 10.2:1 — summaries, intros */
+  --text-low: #9a9aa2; /* 7.4:1 — meta, secondary links */
+  --text-low-2: #84848d; /* 5.6:1 — contrast floor for small text */
 
   /* Fonts: Grotesk for everything readable or clickable; Mono only for meta
      (dates, stack, eyebrows) and the Work creed. */

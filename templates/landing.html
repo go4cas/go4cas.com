@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>go4cas — One human · Two worlds</title>
     <meta name="description" content="go4cas — product owner and builder by day; sports, outdoors, tattoos and tinkerer off the clock. One human, two worlds." />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#030304" />
     <link rel="canonical" href="https://go4cas.com/" />
 
     <!-- Open Graph / Twitter -->
@@ -101,7 +101,7 @@
         height: 100vh;
         height: 100dvh;
         overflow: hidden;
-        background: radial-gradient(120% 120% at 50% 40%, #101013 0%, #08080a 60%, #050506 100%);
+        background: radial-gradient(120% 120% at 50% 40%, #08080a 0%, #030304 60%, #020203 100%);
         /* pointer-parallax inputs, updated by JS (range ~ -0.5..0.5) */
         --mx: 0;
         --my: 0;
@@ -206,7 +206,7 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
-        background: linear-gradient(0deg, rgba(8, 8, 10, 0.82) 0%, rgba(8, 8, 10, 0) 40%);
+        background: linear-gradient(0deg, rgba(3, 3, 4, 0.82) 0%, rgba(3, 3, 4, 0) 40%);
       }
       .scrim--left {
         box-shadow: inset -28px 0 36px -26px rgba(0, 0, 0, 0.7);
@@ -337,10 +337,10 @@
         animation: go4-drawY 1s var(--ease-ui) both var(--d, 0s);
       }
       .divider--top {
-        background: linear-gradient(#08080a, rgba(255, 255, 255, 0.16));
+        background: linear-gradient(var(--bg-base), rgba(255, 255, 255, 0.16));
       }
       .divider--bottom {
-        background: linear-gradient(rgba(255, 255, 255, 0.16), #08080a);
+        background: linear-gradient(rgba(255, 255, 255, 0.16), var(--bg-base));
         margin-top: 32px;
       }
 
@@ -521,7 +521,7 @@
           width: min(calc(100vw - 40px), 400px);
           gap: 14px;
           padding: 28px 16px;
-          background: rgba(8, 8, 10, 0.86);
+          background: rgba(3, 3, 4, 0.86);
           border: 1px solid var(--hairline-soft);
           border-radius: 18px;
         }
