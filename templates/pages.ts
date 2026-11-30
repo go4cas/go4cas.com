@@ -3,7 +3,7 @@
 
 import { layout, socialLinks } from "./layout.ts";
 import { COLLECTIONS, LINK_KINDS, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
-import { esc, formatDate } from "../lib/site.ts";
+import { BIO, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
 
 const RECENT_WRITING_COUNT = 5;
@@ -55,10 +55,11 @@ function card(entry: Entry): string {
 const cardList = (entries: Entry[]) => `<ul class="card-list">\n${entries.map(card).join("\n")}\n          </ul>`;
 
 /** Landing page: the hand-crafted templates/landing.html, with its few pieces of
-   shared copy ({{work.summary}}, {{life.creed}}, {{socials}} …) filled in. */
+   shared copy ({{bio}}, {{work.summary}}, {{life.creed}}, {{socials}} …) filled in. */
 export function landing(template: string, hubs: Partial<Record<World, Hub>>): string {
   return template.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, key: string) => {
     if (key === "socials") return socialLinks("          ").trimStart();
+    if (key === "bio") return esc(BIO);
     const [world, field] = key.split(".") as [World, "summary" | "creed"];
     const value = hubs[world]?.[field];
     if (value === undefined) throw new Error(`templates/landing.html: unknown placeholder {{${key}}}`);

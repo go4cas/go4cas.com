@@ -215,7 +215,7 @@
 
       .eyebrow {
         font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 0.34em;
         text-transform: uppercase;
         margin-bottom: 16px;
@@ -318,22 +318,13 @@
         margin-top: 32px;
       }
 
-      .site-label {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.3em;
-        color: var(--text-low-2);
-        text-transform: uppercase;
-        margin: 22px 0 18px;
-        animation: go4-fadeUp 0.9s ease both var(--d, 0s);
-      }
-
       .lockup {
         font-family: var(--font-display);
         font-size: clamp(38px, 6.2vw, 78px);
         line-height: 1;
         letter-spacing: 0.01em;
         font-weight: 400;
+        margin-top: 28px;
         animation: go4-fadeUp 1s var(--ease-ui) both var(--d, 0s);
       }
       .lockup span {
@@ -357,12 +348,81 @@
 
       .tagline {
         font-family: var(--font-mono);
-        font-size: clamp(10px, 0.95vw, 12px);
+        font-size: clamp(12px, 0.95vw, 13px);
         letter-spacing: 0.42em;
         color: var(--text-low-2);
         text-transform: uppercase;
         margin-top: 22px;
         animation: go4-fadeUp 1s ease both var(--d, 0s);
+      }
+
+      /* One-line bio: who is behind the two worlds. */
+      .bio {
+        max-width: 30ch;
+        margin-top: 18px;
+        font-size: clamp(15px, 1.15vw, 17px);
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--text-mid);
+        text-wrap: balance;
+        animation: go4-fadeUp 1s ease both var(--d, 0s);
+      }
+
+      /* Labelled Work / Life buttons: mobile only, where the panel captions are hidden. */
+      .worlds {
+        display: none;
+        gap: 10px;
+        width: 100%;
+        margin-top: 4px;
+        animation: go4-fadeUp 1s ease both var(--d, 0s);
+      }
+      .world {
+        flex: 1 1 0;
+        min-height: 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid;
+        text-decoration: none;
+        transition:
+          background-color 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .world--work {
+        border-color: oklch(0.78 0.07 235 / 0.5);
+        background: oklch(0.78 0.07 235 / 0.08);
+        text-align: left;
+      }
+      .world--life {
+        border-color: oklch(0.8 0.09 72 / 0.5);
+        background: oklch(0.8 0.09 72 / 0.08);
+        text-align: right;
+      }
+      .world--work:active {
+        background: oklch(0.78 0.07 235 / 0.16);
+      }
+      .world--life:active {
+        background: oklch(0.8 0.09 72 / 0.16);
+      }
+      .world__label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .world--work .world__label {
+        color: var(--eyebrow-cool);
+      }
+      .world--life .world__label {
+        color: var(--eyebrow-warm);
+      }
+      .world__name {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-hi);
       }
 
       .socials {
@@ -376,8 +436,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         border: 1px solid rgba(255, 255, 255, 0.12);
         color: var(--text-low);
@@ -396,7 +456,8 @@
       }
 
       /* ----- Focus visibility (keyboard) ----- */
-      .social:focus-visible {
+      .social:focus-visible,
+      .world:focus-visible {
         outline: 2px solid var(--text-hi);
         outline-offset: 3px;
       }
@@ -410,14 +471,60 @@
         .panel {
           width: 30vw;
         }
-        /* Panel text crowds the center lockup on narrow screens; the center column
-         carries the messaging there. Hidden from AT too to avoid duplicate reading. */
+        /* Panel text crowds the center lockup on narrow screens, so the labelled
+         Work / Life buttons carry it there. The captions stay in the accessibility
+         tree so each portrait link keeps its name. */
         .caption,
         .descriptor {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+        .divider {
           display: none;
         }
+        /* The center column becomes a dark scrim panel over the portraits. */
         .center {
-          width: min(88vw, 360px);
+          width: min(calc(100vw - 40px), 400px);
+          gap: 14px;
+          padding: 28px 16px;
+          background: rgba(8, 8, 10, 0.86);
+          border: 1px solid var(--hairline-soft);
+          border-radius: 18px;
+        }
+        .center > * {
+          margin-top: 0;
+        }
+        .lockup {
+          font-size: 46px;
+        }
+        .tagline {
+          font-size: 12px;
+          letter-spacing: 0.28em;
+          color: var(--text-low);
+        }
+        .bio {
+          margin: 4px 0 6px;
+          font-size: 15px;
+          max-width: 28ch;
+        }
+        .worlds {
+          display: flex;
+        }
+        .socials {
+          gap: 10px;
+          margin-top: 6px;
+        }
+      }
+
+      /* ----- Tablet band: the center column is only ~36vw wide, so tighten the
+         tagline's tracking to keep it clear of the portraits. ----- */
+      @media (min-width: 701px) and (max-width: 999px) {
+        .tagline {
+          letter-spacing: 0.28em;
         }
       }
 
@@ -453,8 +560,8 @@
 
       <!-- LEFT — PROFESSIONAL (at rest); crosses to the right half of the fused face.
            Real anchor to /work — the fuse is JS enhancement on top of the href. -->
-      <a class="panel panel--left" href="/work" data-world="work" aria-label="Enter the work world — professional projects and writing">
-        <img class="img img--left" src="assets/img/me-professional.avif" srcset="assets/img/me-professional-400.avif 400w, assets/img/me-professional-600.avif 600w, assets/img/me-professional.avif 1000w" sizes="(max-width: 900px) 50vw, 31vw" width="1000" height="1500" decoding="async" alt="Professional half-portrait of go4cas" />
+      <a class="panel panel--left" href="/work" data-world="work">
+        <img class="img img--left" src="assets/img/me-professional.avif" srcset="assets/img/me-professional-400.avif 400w, assets/img/me-professional-600.avif 600w, assets/img/me-professional.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Professional half-portrait of go4cas" />
         <div class="scrim scrim--left" aria-hidden="true"></div>
         <div class="veil" aria-hidden="true"></div>
         <div class="caption caption--left" style="--d: 0.55s">
@@ -466,8 +573,8 @@
 
       <!-- RIGHT — PERSONAL (at rest); crosses to the left half of the fused face.
            Real anchor to /life — the fuse is JS enhancement on top of the href. -->
-      <a class="panel panel--right" href="/life" data-world="life" aria-label="Enter the life world — pursuits and writing">
-        <img class="img img--right" src="assets/img/me-personal.avif" srcset="assets/img/me-personal-400.avif 400w, assets/img/me-personal-600.avif 600w, assets/img/me-personal.avif 1000w" sizes="(max-width: 900px) 50vw, 31vw" width="1000" height="1500" decoding="async" alt="Personal half-portrait of go4cas" />
+      <a class="panel panel--right" href="/life" data-world="life">
+        <img class="img img--right" src="assets/img/me-personal.avif" srcset="assets/img/me-personal-400.avif 400w, assets/img/me-personal-600.avif 600w, assets/img/me-personal.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Personal half-portrait of go4cas" />
         <div class="scrim scrim--right" aria-hidden="true"></div>
         <div class="veil" aria-hidden="true"></div>
         <div class="caption caption--right" style="--d: 0.7s">
@@ -481,11 +588,16 @@
       <div class="center">
         <div class="divider divider--top" style="--d: 0.25s" aria-hidden="true"></div>
 
-        <p class="site-label" style="--d: 0.35s">go4cas.com</p>
+        <h1 class="lockup" style="--d: 0.35s" aria-label="go4cas"><span class="lockup__go">go</span><span class="lockup__4">4</span><span class="lockup__cas">cas</span></h1>
 
-        <h1 class="lockup" style="--d: 0.45s" aria-label="go4cas"><span class="lockup__go">go</span><span class="lockup__4">4</span><span class="lockup__cas">cas</span></h1>
+        <p class="tagline" style="--d: 0.5s">One&nbsp;human&nbsp;&nbsp;·&nbsp;&nbsp;Two&nbsp;worlds</p>
 
-        <p class="tagline" style="--d: 0.6s">One&nbsp;human&nbsp;&nbsp;·&nbsp;&nbsp;Two&nbsp;worlds</p>
+        <p class="bio" style="--d: 0.6s">{{bio}}</p>
+
+        <nav class="worlds" style="--d: 0.7s" aria-label="Worlds">
+          <a class="world world--work" href="/work" data-world="work"><span class="world__label">Work <span aria-hidden="true">→</span></span><span class="world__name">The Machine</span></a>
+          <a class="world world--life" href="/life" data-world="life"><span class="world__label"><span aria-hidden="true">←</span> Life</span><span class="world__name">The Man</span></a>
+        </nav>
 
         <nav class="socials" style="--d: 0.75s" aria-label="Social links">
           {{socials}}
@@ -499,7 +611,8 @@
       ;(function () {
         var stage = document.querySelector('.stage')
         var status = document.getElementById('fuse-status')
-        var panels = document.querySelectorAll('.panel')
+        // Portraits and the mobile Work / Life buttons all play the fuse.
+        var panels = document.querySelectorAll('a[data-world]')
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
 
