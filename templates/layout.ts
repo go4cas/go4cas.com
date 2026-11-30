@@ -65,6 +65,7 @@ export interface PageParams {
   main: string; // inner HTML for <main>
   article?: boolean; // og:type article instead of website
   image?: string; // root-relative social image of the page's own (default: its world's card)
+  wide?: boolean; // content spans the full 1100px rail, like the header and footer
 }
 
 export function layout(p: PageParams): string {
@@ -116,7 +117,7 @@ ${favicons}
   </head>
   <body${p.world ? ` class="world-${p.world}"` : ""}>
 ${siteHeader(p.world, p.route)}
-    <main class="page">
+    <main class="page${p.wide ? " page--wide" : ""}">
 ${p.main}
     </main>
 ${siteFooter()}

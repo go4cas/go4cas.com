@@ -33,9 +33,8 @@ const linkEntries = (entry: Entry) =>
 
 /** Linked card. The title is a stretched link covering the card; the outbound
    links in the footer sit above the overlay so they stay independently clickable. */
-function card(entry: Entry): string {
+function card(entry: Entry, row = false): string {
   const collection = COLLECTIONS[entry.section];
-  const flag = entry.featured ? `<span class="card__flag">Featured</span>` : "";
   const links = linkEntries(entry)
     .map(
       ([kind, url]) =>
@@ -46,13 +45,15 @@ function card(entry: Entry): string {
   const metaHtml = meta.length ? `<p class="card__meta">${meta.join('<span aria-hidden="true">·</span>')}</p>` : "";
   const foot = metaHtml || links ? `\n            <div class="card__foot">${metaHtml}${links}</div>` : "";
   return `        <li class="card card--${entry.section}">
-            <div class="card__top"><span class="card__kind">${collection.icon}${collection.kind}</span>${flag}</div>
+            <div class="card__top"><span class="card__kind">${collection.icon}${collection.kind}</span></div>
             <h3 class="card__title"><a class="card__link" href="${entry.route}">${esc(entry.title)}</a></h3>
-            <p class="card__summary">${esc(entry.summary)}</p>${tagList(entry, "card__tags")}${foot}
+            <p class="card__summary">${esc(entry.summary)}</p>${tagList(entry, "card__tags")}${foot}${row ? `\n            <span class="card__go" aria-hidden="true">Read →</span>` : ""}
         </li>`;
 }
 
-const cardList = (entries: Entry[]) => `<ul class="card-list">\n${entries.map(card).join("\n")}\n          </ul>`;
+/** `rows` lays the cards out as full-width rows (a hub section with one item). */
+const cardList = (entries: Entry[], rows = false) =>
+  `<ul class="card-list${rows ? " card-list--rows" : ""}">\n${entries.map((e) => card(e, rows)).join("\n")}\n          </ul>`;
 
 /** Landing page: the hand-crafted templates/landing.html, with its few pieces of
    shared copy ({{bio}}, {{work.summary}}, {{life.creed}}, {{socials}} …) filled in. */
@@ -67,38 +68,44 @@ export function landing(template: string, hubs: Partial<Record<World, Hub>>): st
   });
 }
 
-/** World hub: intro → section links → featured → recent writing → cross-link. */
+/** World hub: hero (portrait facing the text) → featured → recent writing.
+   Work puts its portrait on the right, Life on the left, so the two face each
+   other. Featured entries never repeat in Recent writing; empty sections are
+   left out, and a lone item renders as a full-width row instead of a grid. */
 export function hub(hubItem: Hub, entries: Entry[]): string {
   const { world } = hubItem;
-  const other = WORLD_KEYS.find((w) => w !== world)!;
-  const sections = WORLDS[world].sections as Section[];
+  const { persona, portrait } = WORLDS[world];
   const featured = entries.filter((e) => e.featured);
-  const writing = entries.filter((e) => e.section === "writing").slice(0, RECENT_WRITING_COUNT);
+  const writing = entries.filter((e) => e.section === "writing" && !e.featured).slice(0, RECENT_WRITING_COUNT);
   const block = (heading: string, items: Entry[], more = "") =>
     items.length
       ? `        <section class="hub-section">
-          <h2 class="section-eyebrow">${heading}</h2>
-          ${cardList(items)}${more}
+          <div class="hub-section__head">
+            <h2 class="section-eyebrow">${heading}</h2>${more}
+          </div>
+          ${cardList(items, items.length === 1)}
         </section>`
       : "";
 
   const main = `      <article class="hub">
-        <header class="hub-head">
-          <h1 class="hub-title">${esc(hubItem.title)}</h1>
-          <div class="prose hub-intro">
-${hubItem.html}
+        <header class="hub-hero">
+          <div class="hub-hero__portrait">
+            <img src="${portrait}" width="426" height="600" alt="" fetchpriority="high" decoding="async" />
           </div>
-          ${signOff(hubItem)}
-          <nav class="section-nav" aria-label="${WORLDS[world].label} sections">
-${sections.map((s) => `            <a class="section-link" href="/${world}/${s}">${COLLECTIONS[s].label}</a>`).join("\n")}
-          </nav>
+          <div class="hub-hero__text">
+            <p class="hub-eyebrow">${esc(persona)}</p>
+            <h1 class="hub-title">${esc(hubItem.title)}</h1>
+            <div class="hub-intro">
+${hubItem.html}
+            </div>
+            <p class="creed">${esc(hubItem.creed)}</p>
+          </div>
         </header>
 ${block("Featured", featured)}
-${block("Recent writing", writing, `\n          <a class="more-link" href="/${world}/writing">All writing →</a>`)}
-        <a class="cross-link" href="/${other}">↔ the other world — ${WORLDS[other].label}</a>
+${block("Recent writing", writing, `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`)}
       </article>`;
 
-  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, main });
+  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, main });
 }
 
 /** Section list: optional intro, then every published entry in the section. */
