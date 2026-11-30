@@ -172,9 +172,10 @@
   bottom: 0;
 }
 .hud-in {
+  position: relative;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px 22px;
   min-height: 56px;
   padding: 8px 0;
@@ -183,6 +184,9 @@
   letter-spacing: 0.04em;
   color: var(--text-low);
   font-variant-numeric: tabular-nums;
+}
+.hud-in > span:not(.hud-step) {
+  white-space: nowrap;
 }
 .hud b {
   font-weight: 400;
@@ -199,8 +203,15 @@
 .hud-title .t-a {
   -webkit-text-stroke-width: 0.75px;
 }
+/* The step title changes length as the graph draws ("Idea" … "Docs and
+   landing page"), so it takes the free space and truncates rather than
+   pushing the counts and Play around. */
 .hud-step {
-  margin-right: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .hud-step span {
   color: var(--text-hi);
@@ -531,29 +542,37 @@
     width: auto;
   }
 }
-/* Phones: the site header already takes two rows, so the strip packs into
-   two short ones: title, step and Play, then the counts. */
-@media (max-width: 520px) {
+/* Phones and small tablets: two short rows (title and step, then the counts), with Play
+   pinned to the right across both, so it never moves as the step changes. */
+@media (max-width: 760px) {
   .hud-in {
+    flex-wrap: wrap;
     gap: 2px 12px;
     min-height: 0;
+    padding-right: 96px;
+  }
+  .hud-step {
+    flex: 1 0 50%;
   }
   .hud-step span {
     margin-left: 6px;
   }
   #play {
-    order: 1;
-    min-width: 92px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 84px;
     min-height: 36px;
-    padding: 6px 16px;
-  }
-  .hud-in > span:not(.hud-step):not(.hud-title) {
-    order: 2;
+    padding: 6px 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   #play {
     display: none;
+  }
+  .hud-in {
+    padding-right: 0;
   }
   #graph .node,
   .hib .step h2,
