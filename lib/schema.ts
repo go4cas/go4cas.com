@@ -43,12 +43,13 @@ const localFiles =
       : `must be a list of ${ext} file names in the entry's folder`;
 
 /** Outbound links a project can carry, in display order. `label` is the entry
-   page's facts-panel button ("View source ↗"); `button` is the card's shorter
-   one ("Source ↗"). */
+   page's facts-panel button ("View source"); `button` is the card's shorter one
+   ("Source"). `icon` leads both: the GitHub mark for a GitHub repo, otherwise a
+   plain glyph (code, globe, book). */
 export const LINK_KINDS = {
-  repo: { label: "View source", button: "Source" },
-  site: { label: "Visit site", button: "Live" },
-  docs: { label: "Read the docs", button: "Docs" },
+  repo: { label: "View source", button: "Source", icon: (url: string) => (new URL(url).hostname === "github.com" ? ICONS.github : ICONS.code) },
+  site: { label: "Visit site", button: "Live", icon: () => ICONS.globe },
+  docs: { label: "Read the docs", button: "Docs", icon: () => ICONS.book },
 };
 export type LinkKind = keyof typeof LINK_KINDS;
 const links: Check = (v) => {

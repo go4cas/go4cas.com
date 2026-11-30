@@ -43,9 +43,9 @@ function siteHeader(world: World | undefined, route: string): string {
     </header>`;
 }
 
-/** Site footer: copyright on the left, socials as text links on the right. */
+/** Site footer: copyright on the left, socials (brand icon + label) on the right. */
 function siteFooter(): string {
-  const links = SOCIALS.map(({ href, label }) => `\n          <a class="foot-link" href="${href}"${external(href)}>${label}</a>`).join("");
+  const links = SOCIALS.map(({ icon, href, label }) => `\n          <a class="foot-link" href="${href}"${external(href)}>${ICONS[icon]}${label}</a>`).join("");
   return `    <footer class="site-foot">
       <div class="bar">
         <p class="foot-note">© go4cas — one human, two worlds.</p>
