@@ -194,6 +194,7 @@ export function list(world: World, section: Section, entries: Entry[], intro?: S
 export function article(entry: Entry, entries: Entry[]): string {
   const { world, section } = entry;
   const isProject = section === "projects";
+  if (entry.layout === "custom") return customArticle(entry, entries);
   const sectionEntries = entries.filter((e) => e.world === world && e.section === section);
 
   const meta: string[] = [];
@@ -209,12 +210,7 @@ export function article(entry: Entry, entries: Entry[]): string {
     : "";
 
   const head = `        <header class="entry__head">
-          <nav class="crumbs" aria-label="Breadcrumb">
-            <ol>
-              <li><a href="/${world}">${WORLDS[world].label}</a></li>
-              <li><a href="/${world}/${section}">${COLLECTIONS[section].label}</a></li>
-            </ol>
-          </nav>
+          ${crumbs(entry)}
           <h1 class="entry__title">${esc(entry.title)}</h1>
           <p class="entry__summary">${esc(entry.summary)}</p>${metaHtml}
         </header>${hero}`;
@@ -241,6 +237,42 @@ ${keepReading(entry, sectionEntries, entries)}`;
     main,
   });
 }
+
+/** Custom-layout entry: an interactive piece that brings its own title block,
+   CSS and JS. The page keeps the breadcrumb above it and the usual ending
+   (tags, author line, Keep reading); it spans the full rail. */
+function customArticle(entry: Entry, entries: Entry[]): string {
+  const { world, section } = entry;
+  const sectionEntries = entries.filter((e) => e.world === world && e.section === section);
+  const main = `      <article class="entry entry--custom">
+        ${crumbs(entry)}
+${entry.html}
+        <div class="entry__end">${filedUnder(entry)}
+${authorLine(entry)}
+        </div>
+      </article>
+${keepReading(entry, sectionEntries, entries)}`;
+  return layout({
+    world,
+    title: entry.title,
+    description: entry.summary,
+    route: entry.route,
+    article: true,
+    image: entry.image,
+    wide: true,
+    styles: entry.styles,
+    scripts: entry.scripts,
+    main,
+  });
+}
+
+/** Breadcrumb: World / Section. */
+const crumbs = (entry: Entry) => `<nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/${entry.world}">${WORLDS[entry.world].label}</a></li>
+            <li><a href="/${entry.world}/${entry.section}">${COLLECTIONS[entry.section].label}</a></li>
+          </ol>
+        </nav>`;
 
 /** Project page: prose beside a sticky facts panel (stacked above it on
    phones), its H2s numbered 01, 02 …, then "More projects". */

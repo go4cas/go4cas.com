@@ -24,9 +24,9 @@ The build fails with a list of every problem if a file doesn't match it.
 | --- | --- | --- |
 | World hub | `title`, `summary`, `creed`, `feed` | |
 | Section intro | `title`, `summary` | |
-| Writing | `title`, `summary`, `date` | `updated`, `tags`, `featured`, `image`, `draft` |
-| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`, `docs`), `role`, `order`, `featured`, `image`, `draft` |
-| Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft` |
+| Writing | `title`, `summary`, `date` | `updated`, `tags`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
+| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`, `docs`), `role`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
+| Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
 - The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`).
@@ -40,5 +40,10 @@ The build fails with a list of every problem if a file doesn't match it.
   `index.md`. `image` is the entry's social card and its card picture: the screenshot on
   a project card, the photo behind a pursuit card. Use a 1200×630 JPG or WebP, under
   ~150 KB.
+- Any folder entry can be its own interactive piece: `layout: custom` renders the body
+  as-is under the breadcrumb (the body brings its own `<h1>`, and no hero image is shown),
+  and `styles: ["x.css"]` / `scripts: ["x.js"]` link files from the entry's folder on that
+  page only (scripts are deferred). The body is raw HTML, so keep it one block with no blank
+  lines. Example: `content/work/writing/how-i-build/`.
 - Writing shows a reading time (words / 220, rounded up, at least 1 minute), worked out
   at build time.

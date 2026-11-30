@@ -66,6 +66,8 @@ export interface PageParams {
   article?: boolean; // og:type article instead of website
   image?: string; // root-relative social image of the page's own (default: its world's card)
   wide?: boolean; // content spans the full 1100px rail, like the header and footer
+  styles?: string[]; // extra stylesheets for this page only (after site.css)
+  scripts?: string[]; // extra scripts for this page only (deferred)
 }
 
 export function layout(p: PageParams): string {
@@ -113,7 +115,9 @@ ${favicons}
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="/assets/css/tokens.css" />
-    <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />${(p.styles ?? []).map((href) => `
+    <link rel="stylesheet" href="${esc(href)}" />`).join("")}${(p.scripts ?? []).map((src) => `
+    <script src="${esc(src)}" defer></script>`).join("")}
   </head>
   <body${p.world ? ` class="world-${p.world}"` : ""}>
 ${siteHeader(p.world, p.route)}
