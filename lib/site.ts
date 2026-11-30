@@ -5,7 +5,10 @@ import { ICONS } from "./icons.ts";
 export const SITE_URL = "https://go4cas.com";
 export const SITE_NAME = "go4cas";
 
-/** One-line bio: the landing's intro line (and the entry-page author line later).
+/** Where "Reply by email" (entry pages) and the Email social link go. */
+export const EMAIL = "hello@go4cas.com";
+
+/** One-line bio: the landing's intro line and the entry-page author line.
    Wording from the Nov 2026 design handoff, pending Cas's confirmation. */
 export const BIO = "Solo builder of developer tools and AI agent infrastructure. Cape Town.";
 
@@ -15,7 +18,7 @@ export const SOCIALS: Array<{ icon: keyof typeof ICONS; href: string; label: str
   { icon: "github", href: "https://github.com/go4cas", label: "GitHub", name: "GitHub — go4cas" },
   { icon: "x", href: "https://x.com/go4cas", label: "X", name: "X — @go4cas" },
   { icon: "instagram", href: "https://instagram.com/go4cas", label: "Instagram", name: "Instagram — @go4cas" },
-  { icon: "email", href: "mailto:hello@go4cas.com", label: "Email", name: "Email — hello@go4cas.com" },
+  { icon: "email", href: `mailto:${EMAIL}`, label: "Email", name: `Email — ${EMAIL}` },
 ];
 
 /** Escape text for safe interpolation into HTML/XML text nodes and attributes. */

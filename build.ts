@@ -44,7 +44,7 @@ for (const world of WORLD_KEYS) {
       pages.push({ route: `/${world}/${section}`, html: list(world, section, sectionEntries, intro) });
     }
     for (const entry of sectionEntries) {
-      pages.push({ route: entry.route, html: article(entry, hubItem), lastmod: entry.updated ?? entry.date });
+      pages.push({ route: entry.route, html: article(entry, entries), lastmod: entry.updated ?? entry.date });
     }
   }
 }

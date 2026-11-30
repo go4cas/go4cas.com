@@ -3,7 +3,7 @@
 
 import { layout, socialLinks } from "./layout.ts";
 import { COLLECTIONS, LINK_KINDS, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
-import { BIO, esc, formatDate } from "../lib/site.ts";
+import { BIO, EMAIL, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
 
 const RECENT_WRITING_COUNT = 5;
@@ -11,22 +11,6 @@ const RECENT_WRITING_COUNT = 5;
 const time = (cls: string, date: string, prefix = "") =>
   `<time class="${cls}" datetime="${esc(date)}">${prefix}${esc(formatDate(date))}</time>`;
 const capitalise = (s: string) => s[0].toUpperCase() + s.slice(1);
-const signOff = (hub: Hub) => `<p class="sign-off">${esc(hub.creed)}</p>`;
-
-/** Short facts for a card or entry header: date, status, year, since. */
-function facts(entry: Entry): string[] {
-  const out: string[] = [];
-  if (entry.date) out.push(time("meta__date", entry.date));
-  if (entry.status) out.push(`<span class="status status--${entry.status}">${capitalise(entry.status)}</span>`);
-  if (entry.year) out.push(`<span>${entry.year}</span>`);
-  if (entry.since) out.push(`<span>Since ${entry.since}</span>`);
-  return out;
-}
-
-const tagList = (entry: Entry, cls: string) =>
-  entry.tags.length
-    ? `<ul class="tags ${cls}" aria-label="Tags">${entry.tags.map((t) => `<li class="tag">#${esc(t)}</li>`).join("")}</ul>`
-    : "";
 
 const linkEntries = (entry: Entry) =>
   (Object.keys(LINK_KINDS) as LinkKind[]).filter((k) => entry.links[k]).map((k) => [k, entry.links[k]!] as const);
@@ -202,36 +186,49 @@ export function list(world: World, section: Section, entries: Entry[], intro?: S
   });
 }
 
-/** Entry page: rendered Markdown with its facts, tags, links and back-links. */
-export function article(entry: Entry, hubItem: Hub): string {
+/** Entry page. Header: breadcrumb (World / Section), title, summary, one meta
+   line; then the optional hero image and the prose. Writing and pursuits end
+   with tags ("Filed under …"), the author line and "Keep reading"; projects put
+   a sticky facts panel beside the prose and end with "More projects".
+   `entries` is every published entry, in loadContent() order. */
+export function article(entry: Entry, entries: Entry[]): string {
   const { world, section } = entry;
-  const collection = COLLECTIONS[section];
-  const backLink = `      <a class="backlink" href="/${world}/${section}">← ${collection.label}</a>`;
-  const meta = facts(entry);
-  if (entry.updated) meta.push(time("meta__date", entry.updated, "Updated "));
-  if (entry.stack.length) meta.push(`<span>${entry.stack.map(esc).join(", ")}</span>`);
-  const metaHtml = meta.length ? `\n          <p class="article__meta">${meta.join('<span aria-hidden="true">·</span>')}</p>` : "";
-  const links = linkEntries(entry);
-  const linksHtml = links.length
-    ? `\n          <p class="article__links">${links
-        .map(([kind, url]) => `<a class="out-link" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].icon(url)}${LINK_KINDS[kind].label}</a>`)
-        .join("")}</p>`
+  const isProject = section === "projects";
+  const sectionEntries = entries.filter((e) => e.world === world && e.section === section);
+
+  const meta: string[] = [];
+  if (entry.date) meta.push(time("entry__date", entry.date));
+  if (entry.readingTime) meta.push(`<span>${readTime(entry)}</span>`);
+  if (entry.updated) meta.push(time("entry__date", entry.updated, "Updated "));
+  if (entry.since) meta.push(`<span>Since ${entry.since}</span>`);
+  const metaHtml = meta.length ? `\n          <p class="entry__meta">${meta.join(dot)}</p>` : "";
+
+  // The hero is the page's largest paint, so it loads eagerly at high priority.
+  const hero = entry.image
+    ? `\n        <div class="entry__hero"><img src="${esc(entry.image)}" alt="" width="1200" height="630" fetchpriority="high" decoding="async" /></div>`
     : "";
 
-  const main = `      <article class="article">
-        <header class="article-head">
-${backLink}
-          <p class="eyebrow">${collection.label}</p>
-          <h1 class="article__title">${esc(entry.title)}</h1>
-          <p class="article__summary">${esc(entry.summary)}</p>${metaHtml}${linksHtml}
-          ${tagList(entry, "article__tags")}
-        </header>
-        <div class="prose">
+  const head = `        <header class="entry__head">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/${world}">${WORLDS[world].label}</a></li>
+              <li><a href="/${world}/${section}">${COLLECTIONS[section].label}</a></li>
+            </ol>
+          </nav>
+          <h1 class="entry__title">${esc(entry.title)}</h1>
+          <p class="entry__summary">${esc(entry.summary)}</p>${metaHtml}
+        </header>${hero}`;
+
+  const main = isProject
+    ? projectBody(entry, head, sectionEntries.filter((e) => e !== entry))
+    : `      <article class="entry entry--${section}">
+${head}
+        <div class="prose${section === "writing" ? " prose--lead" : ""}">
 ${entry.html}
-        </div>
-        ${signOff(hubItem)}
-${backLink}
-      </article>`;
+        </div>${filedUnder(entry)}
+${authorLine(entry)}
+      </article>
+${keepReading(entry, sectionEntries, entries)}`;
 
   return layout({
     world,
@@ -240,19 +237,116 @@ ${backLink}
     route: entry.route,
     article: true,
     image: entry.image,
+    wide: true,
     main,
   });
 }
 
+/** Project page: prose beside a sticky facts panel (stacked above it on
+   phones), its H2s numbered 01, 02 …, then "More projects". */
+function projectBody(entry: Entry, head: string, others: Entry[]): string {
+  const rows: Array<[string, string]> = [
+    ["Status", `<span class="status status--${entry.status}">${capitalise(entry.status!)}</span>`],
+  ];
+  if (entry.year) rows.push(["Year", String(entry.year)]);
+  if (entry.stack.length) rows.push(["Stack", entry.stack.map(esc).join("<br />")]);
+  if (entry.role) rows.push(["Role", esc(entry.role)]);
+  const links = linkEntries(entry);
+  const buttons = links.length
+    ? `\n            <p class="facts__actions">${links
+        .map(
+          ([kind, url]) =>
+            `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].label}<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>`,
+        )
+        .join("")}</p>`
+    : "";
+  const more = others.length
+    ? `
+      <section class="entry-more" aria-labelledby="more-projects">
+        <h2 class="section-eyebrow" id="more-projects">More projects</h2>
+        <ul class="next-list">
+${others.map((e) => nextCard(e, "", `<span class="next__summary">${esc(e.summary)}</span>`)).join("\n")}
+        </ul>
+      </section>`
+    : "";
+
+  return `      <article class="entry entry--project">
+${head}
+        <div class="project">
+          <aside class="facts" aria-label="Project facts">
+            <dl class="facts__list">
+${rows.map(([k, v]) => `              <dt>${k}</dt>\n              <dd>${v}</dd>`).join("\n")}
+            </dl>${buttons}
+          </aside>
+          <div class="prose prose--numbered">
+${entry.html}
+          </div>
+        </div>
+      </article>${more}`;
+}
+
+/** Tags as plain text: "Filed under a, b". */
+const filedUnder = (entry: Entry) =>
+  entry.tags.length
+    ? `\n        <p class="filed">Filed under ${entry.tags.map((t) => `<span class="filed__tag">${esc(t)}</span>`).join(", ")}</p>`
+    : "";
+
+/** Author line: the world's portrait, name, bio and a reply-by-email button. */
+function authorLine(entry: Entry): string {
+  const subject = encodeURIComponent(`Re: ${entry.title}`);
+  return `        <aside class="author" aria-label="About the author">
+          <img class="author__img" src="${WORLDS[entry.world].avatar}" alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <p class="author__text"><span class="author__name">Cas</span> <span class="author__bio">${esc(BIO)}</span></p>
+          <a class="btn btn--outline" href="mailto:${EMAIL}?subject=${subject}">Reply by email</a>
+        </aside>`;
+}
+
+/** A "Keep reading" / "More projects" card: a label, the title, and optional extra. */
+const nextCard = (entry: Entry, label: string, extra = "", cls = "") =>
+  `          <li><a class="next${cls}" href="${entry.route}">${label}<span class="next__title">${esc(entry.title)}</span>${extra}</a></li>`;
+
+/** Keep reading: the next entry along in this world and section (the older
+   post, for writing), then the latest from the other world. */
+function keepReading(entry: Entry, sectionEntries: Entry[], entries: Entry[]): string {
+  const { world, section } = entry;
+  const worldLabel = WORLDS[world].label;
+  const next = sectionEntries[sectionEntries.indexOf(entry) + 1];
+  const other = WORLD_KEYS.find((w) => w !== world)!;
+  const otherEntries = entries.filter((e) => e.world === other);
+  // Latest = newest writing; a world with no writing offers its first entry.
+  const latest = otherEntries.filter((e) => e.date).sort((a, b) => b.date!.localeCompare(a.date!))[0] ?? otherEntries[0];
+  const cards = [
+    next &&
+      nextCard(
+        next,
+        `<span class="next__label"><span aria-hidden="true">← </span>${section === "writing" ? "Older" : "Next"} in ${worldLabel}</span>`,
+      ),
+    latest &&
+      nextCard(
+        latest,
+        `<span class="next__label">From the other world<span aria-hidden="true"> →</span></span>`,
+        "",
+        ` next--other world-${other}`,
+      ),
+  ].filter(Boolean);
+  if (!cards.length) return "";
+  return `      <section class="entry-more" aria-labelledby="keep-reading">
+        <h2 class="section-eyebrow" id="keep-reading">Keep reading</h2>
+        <ul class="next-list">
+${cards.join("\n")}
+        </ul>
+      </section>`;
+}
+
 /** 404: served by the Worker (and the dev server) for any unknown path. */
 export function notFound(): string {
-  const main = `      <article class="article">
-        <header class="article-head">
-          <p class="eyebrow">404</p>
-          <h1 class="article__title">Nothing here</h1>
-          <p class="article__summary">That page doesn't exist, or it moved.</p>
+  const main = `      <article class="entry">
+        <header class="entry__head">
+          <p class="entry__kicker">404</p>
+          <h1 class="entry__title">Nothing here</h1>
+          <p class="entry__summary">That page doesn't exist, or it moved.</p>
         </header>
         <p class="section-nav">${WORLD_KEYS.map((w) => `<a class="section-link" href="/${w}">${WORLDS[w].label}</a>`).join(" ")}<a class="section-link" href="/">Home</a></p>
       </article>`;
-  return layout({ title: "Not found", description: "Page not found.", route: "/404", main });
+  return layout({ title: "Not found", description: "Page not found.", route: "/404", wide: true, main });
 }

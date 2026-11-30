@@ -37,11 +37,12 @@ const localFile: Check = (v) =>
   typeof v === "string" && /^[\w.-]+$/.test(v) && !v.startsWith(".") ? undefined : "must be a file name in the entry's folder";
 
 /** Outbound links a project can carry, in display order. `label` is the entry
-   page's link text; `button` is the card's labelled button ("Source ↗"). */
+   page's facts-panel button ("View source ↗"); `button` is the card's shorter
+   one ("Source ↗"). */
 export const LINK_KINDS = {
-  repo: { label: "Source", button: "Source", icon: (url: string) => (new URL(url).hostname === "github.com" ? ICONS.github : ICONS.code) },
-  site: { label: "Live site", button: "Live", icon: () => ICONS.globe },
-  docs: { label: "Docs", button: "Docs", icon: () => ICONS.book },
+  repo: { label: "View source", button: "Source" },
+  site: { label: "Visit site", button: "Live" },
+  docs: { label: "Read the docs", button: "Docs" },
 };
 export type LinkKind = keyof typeof LINK_KINDS;
 const links: Check = (v) => {
@@ -95,6 +96,7 @@ export const COLLECTIONS = {
       year: { check: year },
       stack: { check: textList },
       links: { check: links },
+      role: { check: text }, // what Cas did on it, e.g. "Design + build"
       order: { check: whole },
     },
   },
@@ -112,14 +114,27 @@ export const COLLECTIONS = {
 } satisfies Record<string, Collection>;
 export type Section = keyof typeof COLLECTIONS;
 
-/** Worlds and their sections, in display order. */
-/** Each world's persona (the hub eyebrow and the landing caption) and its hub
-   portrait: a face crop of the landing half-portrait, pre-cut so the hub never
-   downloads the full-height image. */
+/** Worlds and their sections, in display order. Each world's persona (the hub
+   eyebrow and the landing caption), its hub portrait (a face crop of the
+   landing half-portrait, pre-cut so the hub never downloads the full-height
+   image) and its avatar (a 128px square of that crop, for the entry-page
+   author line). */
 export const WORLDS = {
-  work: { label: "Work", persona: "The Machine", portrait: "/assets/img/me-professional-hub.avif", sections: ["projects", "writing"] },
-  life: { label: "Life", persona: "The Man", portrait: "/assets/img/me-personal-hub.avif", sections: ["pursuits", "writing"] },
-} satisfies Record<string, { label: string; persona: string; portrait: string; sections: Section[] }>;
+  work: {
+    label: "Work",
+    persona: "The Machine",
+    portrait: "/assets/img/me-professional-hub.avif",
+    avatar: "/assets/img/me-professional-avatar.avif",
+    sections: ["projects", "writing"],
+  },
+  life: {
+    label: "Life",
+    persona: "The Man",
+    portrait: "/assets/img/me-personal-hub.avif",
+    avatar: "/assets/img/me-personal-avatar.avif",
+    sections: ["pursuits", "writing"],
+  },
+} satisfies Record<string, { label: string; persona: string; portrait: string; avatar: string; sections: Section[] }>;
 export type World = keyof typeof WORLDS;
 export const WORLD_KEYS = Object.keys(WORLDS) as World[];
 
@@ -127,7 +142,7 @@ export const WORLD_KEYS = Object.keys(WORLDS) as World[];
 export const HUB_FIELDS: Record<string, Field> = {
   title: { check: text, required: true },
   summary: { check: text, required: true }, // hub meta + the landing page descriptor
-  creed: { check: text, required: true }, // sign-off on the hub, articles and landing
+  creed: { check: text, required: true }, // the hub and the landing (not entry pages)
   feed: { check: text, required: true }, // RSS channel description
 };
 
