@@ -1,19 +1,32 @@
 /* go4cas.com design tokens — single source of truth.
-   Linked by the landing (index.html) and every generated content page. */
+   Linked by the landing (index.html) and every generated content page.
+   Contrast ratios are against --bg-base. Small text never goes below --text-low-2. */
 :root {
   --bg-base: #08080a;
   --brand-red: oklch(0.52 0.17 27);
   --brand-red-arrow: oklch(0.55 0.17 27);
-  --text-hi: #f2f2f4;
-  --text-hi-2: #e8e8ec;
-  --text-hi-3: #e8e8ea;
-  --text-mid: #b6b6bd;
-  --text-low: #9a9aa2;
-  --text-low-2: #84848d;
-  --text-low-3: #6f6f78;
-  --text-low-4: #6b6b73;
+
+  /* Text ramp: two highs, one mid, two lows. */
+  --text-hi: #f2f2f4; /* 17.9:1 — titles, headings */
+  --text-hi-2: #e8e8ec; /* 16.4:1 — prose, button labels, wordmark */
+  --text-mid: #b6b6bd; /* 9.9:1 — summaries, intros */
+  --text-low: #9a9aa2; /* 7.2:1 — meta, secondary links */
+  --text-low-2: #84848d; /* 5.4:1 — contrast floor for small text */
+
+  /* Fonts: Grotesk for everything readable or clickable; Mono only for meta
+     (dates, stack, eyebrows) and the Work creed. */
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-display: "Audiowide", sans-serif;
+
   --eyebrow-cool: oklch(0.78 0.07 235);
   --eyebrow-warm: oklch(0.8 0.09 72);
+
+  /* Project status. */
+  --status-active: oklch(0.82 0.12 150);
+  --status-shipped: oklch(0.8 0.08 235);
+  --status-archived: #84848d;
+
   --hairline: rgba(255, 255, 255, 0.14);
   --hairline-hover: rgba(255, 255, 255, 0.4);
   --surface: rgba(255, 255, 255, 0.02);
