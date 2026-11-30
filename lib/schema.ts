@@ -111,10 +111,13 @@ export const COLLECTIONS = {
 export type Section = keyof typeof COLLECTIONS;
 
 /** Worlds and their sections, in display order. */
+/** Each world's persona (the hub eyebrow and the landing caption) and its hub
+   portrait: a face crop of the landing half-portrait, pre-cut so the hub never
+   downloads the full-height image. */
 export const WORLDS = {
-  work: { label: "Work", sections: ["projects", "writing"] },
-  life: { label: "Life", sections: ["pursuits", "writing"] },
-} satisfies Record<string, { label: string; sections: Section[] }>;
+  work: { label: "Work", persona: "The Machine", portrait: "/assets/img/me-professional-hub.avif", sections: ["projects", "writing"] },
+  life: { label: "Life", persona: "The Man", portrait: "/assets/img/me-personal-hub.avif", sections: ["pursuits", "writing"] },
+} satisfies Record<string, { label: string; persona: string; portrait: string; sections: Section[] }>;
 export type World = keyof typeof WORLDS;
 export const WORLD_KEYS = Object.keys(WORLDS) as World[];
 
