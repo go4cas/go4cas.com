@@ -28,6 +28,7 @@
   --status-archived: #84848d;
 
   --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-soft: rgba(255, 255, 255, 0.1); /* header/footer rules */
   --hairline-hover: rgba(255, 255, 255, 0.4);
   --surface: rgba(255, 255, 255, 0.02);
   --surface-hover: rgba(255, 255, 255, 0.06);

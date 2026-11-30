@@ -97,7 +97,7 @@ ${block("Recent writing", writing, `\n          <a class="more-link" href="/${wo
         <a class="cross-link" href="/${other}">↔ the other world — ${WORLDS[other].label}</a>
       </article>`;
 
-  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, shell: true, main });
+  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, main });
 }
 
 /** Section list: optional intro, then every published entry in the section. */
@@ -116,7 +116,6 @@ export function list(world: World, section: Section, entries: Entry[], intro?: S
     title: `${heading} — ${WORLDS[world].label}`,
     description: intro?.summary ?? `${COLLECTIONS[section].label} from the ${world} world of go4cas.`,
     route: `/${world}/${section}`,
-    shell: true,
     main,
   });
 }
