@@ -211,14 +211,14 @@ export async function loadContent(): Promise<Content> {
   return content;
 }
 
-/** By world and section (schema order), then "soon" pieces first, then newest
-   first or by `order`, then title. */
+/** By world and section (schema order), then newest first or by `order`, then
+   title; "soon" pieces go last, after everything already written. */
 function compareEntries(a: Entry, b: Entry): number {
   const worldOrder = WORLD_KEYS.indexOf(a.world) - WORLD_KEYS.indexOf(b.world);
   const sections = WORLDS[a.world].sections as Section[];
   const sectionOrder = sections.indexOf(a.section) - sections.indexOf(b.section);
   if (worldOrder || sectionOrder) return worldOrder || sectionOrder;
-  if (a.soon !== b.soon) return a.soon ? -1 : 1;
+  if (a.soon !== b.soon) return a.soon ? 1 : -1;
   const own =
     COLLECTIONS[a.section].sort === "date"
       ? (b.date ?? "").localeCompare(a.date ?? "")
