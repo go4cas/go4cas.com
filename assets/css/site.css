@@ -616,8 +616,9 @@ a:hover {
   overflow: hidden;
   background: var(--surface);
 }
+/* The whole 1200×630 screenshot, uncropped. */
 .card--project .card__media {
-  height: 200px;
+  aspect-ratio: 1200 / 630;
   border-bottom: 1px solid var(--hairline-soft);
 }
 .card__media img {

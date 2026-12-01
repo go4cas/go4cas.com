@@ -1,4 +1,5 @@
 ---
+image: "card.webp"
 title: "Market Jury"
 summary: "AI models trade virtual money on US stocks from the same evening briefing, next to an S&P 500 benchmark, and you watch how they behave."
 status: "live"
