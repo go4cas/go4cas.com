@@ -620,13 +620,30 @@ a:hover {
   object-fit: cover;
   object-position: center 30%;
 }
-.card__facts {
+.card__top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card__logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  /* A faint ring, so a near-black tile still reads on the card. */
+  box-shadow: 0 0 0 1px var(--hairline-soft);
+}
+.card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  margin-left: auto;
 }
 .pill {
-  --pill: var(--status-archived);
+  --pill: var(--status-inactive);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -646,16 +663,16 @@ a:hover {
   border-radius: 999px;
   background: var(--pill);
 }
-/* The archived grey is the small-text floor on the page, not on the pill's
+/* The inactive grey is the small-text floor on the page, not on the pill's
    tint, so its label steps up one shade (the dot keeps the status colour). */
-.pill--archived {
+.pill--inactive {
   color: var(--text-low);
 }
-.pill--active {
-  --pill: var(--status-active);
+.pill--progress {
+  --pill: var(--status-progress);
 }
-.pill--shipped {
-  --pill: var(--status-shipped);
+.pill--live {
+  --pill: var(--status-live);
 }
 .card__actions {
   display: flex;
@@ -912,6 +929,19 @@ a:hover {
   letter-spacing: 0.24em;
   color: var(--text-low);
 }
+/* Project page with a logo: the mark leads the title. */
+.entry__brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 20px);
+}
+.entry__logo {
+  flex: none;
+  width: clamp(48px, 9vw, 64px);
+  height: clamp(48px, 9vw, 64px);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--hairline-soft);
+}
 .entry__title {
   font-size: clamp(38px, 7vw, 56px);
   font-weight: 700;
@@ -1152,14 +1182,14 @@ a:hover {
   border-radius: 999px;
   background: currentColor;
 }
-.status--active {
-  color: var(--status-active);
+.status--progress {
+  color: var(--status-progress);
 }
-.status--shipped {
-  color: var(--status-shipped);
+.status--live {
+  color: var(--status-live);
 }
-/* Archived grey steps up a shade: it's text on the panel's tint. */
-.status--archived {
+/* Inactive grey steps up a shade: it's text on the panel's tint. */
+.status--inactive {
   color: var(--text-low);
 }
 .facts__actions {

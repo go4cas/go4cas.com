@@ -60,7 +60,25 @@ const links: Check = (v) => {
   }
 };
 
-export const PROJECT_STATUSES = ["active", "shipped", "archived"] as const;
+/** Where a project stands. The card and facts panel show the state's own
+   label; its colour comes from its group: in progress (blue), live (green),
+   inactive (grey). A launching project can name when, in `launch`. */
+export const PROJECT_STATUSES = {
+  exploring: "progress",
+  building: "progress",
+  beta: "progress",
+  launching: "progress",
+  live: "live",
+  paused: "inactive",
+  archived: "inactive",
+} as const;
+export type ProjectStatus = keyof typeof PROJECT_STATUSES;
+const LAUNCH_RE = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
+const launch: Check = (v) =>
+  (typeof v === "string" || Number.isInteger(v)) && LAUNCH_RE.test(String(v)) ? undefined : "must be a year or a month, e.g. 2027 or 2027-03";
+// A logo file in the entry's folder: SVG, or a small AVIF/WebP/PNG.
+const logo: Check = (v) =>
+  localFile(v) ?? (/\.(svg|avif|webp|png)$/.test(v as string) ? undefined : "must be an .svg, .avif, .webp or .png file");
 
 /** Fields every entry accepts, whatever its collection. */
 const ENTRY_FIELDS: Record<string, Field> = {
@@ -105,7 +123,9 @@ export const COLLECTIONS = {
     sort: "order",
     fields: {
       ...ENTRY_FIELDS,
-      status: { check: oneOf(...PROJECT_STATUSES), required: true },
+      status: { check: oneOf(...Object.keys(PROJECT_STATUSES)), required: true },
+      launch: { check: launch }, // status "launching" only: when, e.g. "2027-03"
+      logo: { check: logo }, // the product's mark, shown on its card and page
       year: { check: year },
       stack: { check: textList },
       links: { check: links },

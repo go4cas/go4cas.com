@@ -25,12 +25,19 @@ The build fails with a list of every problem if a file doesn't match it.
 | World hub | `title`, `summary`, `creed`, `feed` | |
 | Section intro | `title`, `summary` | |
 | Writing | `title`, `summary`, `date` | `updated`, `tags`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
-| Projects | `title`, `summary`, `status` (`active`/`shipped`/`archived`) | `year`, `stack`, `links` (`repo`, `site`, `docs`), `role`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
+| Projects | `title`, `summary`, `status` (see below) | `launch`, `logo`, `year`, `stack`, `links` (`repo`, `site`, `docs`), `role`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 | Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
 - The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`).
   The creed shows on the landing and the hub only, not on entry pages.
+- A project's `status` is one of `exploring`, `building`, `beta`, `launching`, `live`,
+  `paused` or `archived`. Cards and project pages show that label, coloured by group:
+  in progress (exploring to launching) blue, live green, inactive (paused, archived) grey.
+  A launching project can say when with `launch: 2027` or `launch: 2027-03`
+  ("Launching Mar 2027").
+- `logo` is the product's mark, a file next to the entry's `index.md` (SVG, or a small
+  AVIF/WebP/PNG, square). It leads the project's card and its page title.
 - On a project page, `status`, `year`, `stack` and `role` fill the facts panel beside the
   prose, and its `##` headings are numbered 01, 02 … Suggested structure: Problem → What
   I built → Outcome → What's next.

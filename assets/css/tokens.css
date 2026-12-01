@@ -23,9 +23,11 @@
   --eyebrow-warm: oklch(0.8 0.09 72);
 
   /* Project status. */
-  --status-active: oklch(0.82 0.12 150);
-  --status-shipped: oklch(0.8 0.08 235);
-  --status-archived: #84848d;
+  /* Project status, by group: in progress (exploring, building, beta,
+     launching), live, inactive (paused, archived). */
+  --status-progress: oklch(0.78 0.12 250);
+  --status-live: oklch(0.82 0.12 150);
+  --status-inactive: #84848d;
 
   --hairline: rgba(255, 255, 255, 0.14);
   --hairline-soft: rgba(255, 255, 255, 0.1); /* header/footer rules */
