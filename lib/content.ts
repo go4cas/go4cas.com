@@ -69,6 +69,7 @@ export interface Entry {
   status?: ProjectStatus;
   launch?: string; // YYYY or YYYY-MM, status "launching" only
   logo?: string; // absolute path of the product's logo
+  client: boolean; // built for someone else
   year?: number;
   stack: string[];
   links: Partial<Record<LinkKind, string>>;
@@ -195,6 +196,7 @@ export async function loadContent(): Promise<Content> {
       status: fm.status as ProjectStatus | undefined,
       launch: fm.launch == null ? undefined : String(fm.launch),
       logo: fm.logo ? `${route}/${fm.logo}` : undefined,
+      client: fm.client === true,
       year: fm.year as number | undefined,
       stack: (fm.stack as string[]) ?? [],
       links: (fm.links as Entry["links"]) ?? {},

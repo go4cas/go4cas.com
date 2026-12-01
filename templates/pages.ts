@@ -66,12 +66,14 @@ const cardImage = (entry: Entry, cls: string, opts?: CardOpts) =>
     ? `\n            <div class="${cls}"><img src="${esc(entry.image)}" alt="" width="1200" height="630" ${opts?.lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>`
     : "";
 
-/** Project card: screenshot, logo beside the status pill + year, title, summary, stack, and
+/** Project card (no screenshot: that leads the project page and its share
+   card instead): logo beside the status pill + year, title, summary, stack, and
    labelled link buttons led by their icon (GitHub mark + "Source", "Live", "Docs"). */
 function projectCard(entry: Entry, opts: CardOpts): string {
   const facts = [
     entry.status ? `<span class="pill pill--${statusGroup(entry)}">${esc(statusLabel(entry))}</span>` : "",
     entry.year ? `<span class="card__year">${entry.year}</span>` : "",
+    entry.client ? `<span class="card__client">Client work</span>` : "",
   ].join("");
   const stack = entry.stack.length ? `\n            <p class="card__stack">${entry.stack.map(esc).join(" · ")}</p>` : "";
   const buttons = linkEntries(entry)
@@ -80,7 +82,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
         `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].icon(url)}${LINK_KINDS[kind].button}<span class="visually-hidden">: ${esc(entry.title)} (opens in a new tab)</span></a>`,
     )
     .join("");
-  return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media", opts)}
+  return `        <li class="card card--project">
           <div class="card__body">${badge(entry, opts)}
             ${facts || entry.logo ? `<div class="card__top">${logoImg(entry, "card__logo", 48)}${facts ? `<p class="card__facts">${facts}</p>` : ""}</div>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
             <p class="card__summary">${esc(entry.summary)}</p>${stack}${buttons ? `\n            <p class="card__actions">${buttons}</p>` : ""}
@@ -334,6 +336,7 @@ function projectBody(entry: Entry, head: string, others: Entry[]): string {
   const rows: Array<[string, string]> = [
     ["Status", `<span class="status status--${statusGroup(entry)}">${esc(statusLabel(entry))}</span>`],
   ];
+  if (entry.client) rows.push(["Type", "Client work"]);
   if (entry.year) rows.push(["Year", String(entry.year)]);
   if (entry.stack.length) rows.push(["Stack", entry.stack.map(esc).join("<br />")]);
   const links = linkEntries(entry);

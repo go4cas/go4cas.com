@@ -129,6 +129,7 @@ export const COLLECTIONS = {
       status: { check: oneOf(...Object.keys(PROJECT_STATUSES)), required: true },
       launch: { check: launch }, // status "launching" only: when, e.g. "2027-03"
       logo: { check: logo }, // the product's mark, shown on its card and page
+      client: { check: bool }, // built for someone else: labelled "Client work"
       year: { check: year },
       stack: { check: textList },
       links: { check: links },
