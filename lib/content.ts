@@ -21,6 +21,7 @@ import {
   validate,
   type Field,
   type LinkKind,
+  type ProjectStatus,
   type Section,
   type World,
 } from "./schema.ts";
@@ -64,11 +65,12 @@ export interface Entry {
   readingTime?: number; // minutes, computed at build time from the body
   tags: string[];
   // projects
-  status?: string;
+  status?: ProjectStatus;
+  launch?: string; // YYYY or YYYY-MM, status "launching" only
+  logo?: string; // absolute path of the product's logo
   year?: number;
   stack: string[];
   links: Partial<Record<LinkKind, string>>;
-  role?: string;
   // projects + pursuits
   since?: number;
   order?: number;
@@ -148,7 +150,11 @@ export async function loadContent(): Promise<Content> {
     const doc = await read(rel, COLLECTIONS[section].fields, fail, { route, files });
     if (!doc) continue;
     const fm = doc.fm;
-    const own = [fm.image, ...((fm.styles as string[]) ?? []), ...((fm.scripts as string[]) ?? [])].filter(Boolean) as string[];
+    if (fm.launch != null && fm.status !== "launching") {
+      fail('launch is only for status "launching"');
+      continue;
+    }
+    const own = [fm.image, fm.logo, ...((fm.styles as string[]) ?? []), ...((fm.scripts as string[]) ?? [])].filter(Boolean) as string[];
     const missing = own.filter((f) => !files.includes(f));
     if (missing.length) {
       missing.forEach((f) =>
@@ -180,11 +186,12 @@ export async function loadContent(): Promise<Content> {
       updated: fm.updated as string | undefined,
       readingTime: section === "writing" ? readingTime(doc.words) : undefined,
       tags: (fm.tags as string[]) ?? [],
-      status: fm.status as string | undefined,
+      status: fm.status as ProjectStatus | undefined,
+      launch: fm.launch == null ? undefined : String(fm.launch),
+      logo: fm.logo ? `${route}/${fm.logo}` : undefined,
       year: fm.year as number | undefined,
       stack: (fm.stack as string[]) ?? [],
       links: (fm.links as Entry["links"]) ?? {},
-      role: fm.role as string | undefined,
       since: fm.since as number | undefined,
       order: fm.order as number | undefined,
     });

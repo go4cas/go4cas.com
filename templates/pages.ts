@@ -2,7 +2,7 @@
 // shared entry card. Entries arrive pre-sorted from loadContent().
 
 import { layout, socialLinks } from "./layout.ts";
-import { COLLECTIONS, LINK_KINDS, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
+import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
@@ -15,6 +15,21 @@ const capitalise = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 const linkEntries = (entry: Entry) =>
   (Object.keys(LINK_KINDS) as LinkKind[]).filter((k) => entry.links[k]).map((k) => [k, entry.links[k]!] as const);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "Launching Mar 2027" ("Launching soon" without a date), "Live" … and the colour group it takes (see lib/schema.ts). */
+const statusLabel = (entry: Entry) => {
+  const [y, m] = (entry.launch ?? "").split("-");
+  const when = y ? ` ${m ? `${MONTHS[Number(m) - 1]} ` : ""}${y}` : entry.status === "launching" ? " soon" : "";
+  return capitalise(entry.status!) + when;
+};
+const statusGroup = (entry: Entry) => PROJECT_STATUSES[entry.status!];
+
+/** A product logo: decorative, since the product's name sits beside it. */
+const logoImg = (entry: Entry, cls: string, size: number, eager = false) =>
+  entry.logo
+    ? `<img class="${cls}" src="${esc(entry.logo)}" alt="" width="${size}" height="${size}"${eager ? "" : ' loading="lazy"'} decoding="async" />`
+    : "";
 
 const readTime = (entry: Entry) => (entry.readingTime ? `${entry.readingTime} min read` : "");
 const dot = '<span aria-hidden="true">·</span>';
@@ -44,11 +59,11 @@ const cardImage = (entry: Entry, cls: string) =>
     ? `\n            <div class="${cls}"><img src="${esc(entry.image)}" alt="" width="1200" height="630" loading="lazy" decoding="async" /></div>`
     : "";
 
-/** Project card: screenshot, status pill + year, title, summary, stack, and
+/** Project card: screenshot, logo beside the status pill + year, title, summary, stack, and
    labelled link buttons led by their icon (GitHub mark + "Source", "Live", "Docs"). */
 function projectCard(entry: Entry, opts: CardOpts): string {
   const facts = [
-    entry.status ? `<span class="pill pill--${entry.status}">${capitalise(entry.status)}</span>` : "",
+    entry.status ? `<span class="pill pill--${statusGroup(entry)}">${esc(statusLabel(entry))}</span>` : "",
     entry.year ? `<span class="card__year">${entry.year}</span>` : "",
   ].join("");
   const stack = entry.stack.length ? `\n            <p class="card__stack">${entry.stack.map(esc).join(" · ")}</p>` : "";
@@ -60,7 +75,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
     .join("");
   return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media")}
           <div class="card__body">${badge(entry, opts)}
-            ${facts ? `<p class="card__facts">${facts}</p>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
+            ${facts || entry.logo ? `<div class="card__top">${logoImg(entry, "card__logo", 48)}${facts ? `<p class="card__facts">${facts}</p>` : ""}</div>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
             <p class="card__summary">${esc(entry.summary)}</p>${stack}${buttons ? `\n            <p class="card__actions">${buttons}</p>` : ""}
           </div>
         </li>`;
@@ -232,7 +247,7 @@ export function article(entry: Entry, entries: Entry[]): string {
 
   const head = `        <header class="entry__head">
           ${crumbs(entry)}
-          <h1 class="entry__title">${esc(entry.title)}</h1>
+          ${entry.logo ? `<div class="entry__brand">${logoImg(entry, "entry__logo", 64, true)}<h1 class="entry__title">${esc(entry.title)}</h1></div>` : `<h1 class="entry__title">${esc(entry.title)}</h1>`}
           <p class="entry__summary">${esc(entry.summary)}</p>${metaHtml}
         </header>${hero}`;
 
@@ -299,11 +314,10 @@ const crumbs = (entry: Entry) => `<nav class="crumbs" aria-label="Breadcrumb">
    phones), its H2s numbered 01, 02 …, then "More projects". */
 function projectBody(entry: Entry, head: string, others: Entry[]): string {
   const rows: Array<[string, string]> = [
-    ["Status", `<span class="status status--${entry.status}">${capitalise(entry.status!)}</span>`],
+    ["Status", `<span class="status status--${statusGroup(entry)}">${esc(statusLabel(entry))}</span>`],
   ];
   if (entry.year) rows.push(["Year", String(entry.year)]);
   if (entry.stack.length) rows.push(["Stack", entry.stack.map(esc).join("<br />")]);
-  if (entry.role) rows.push(["Role", esc(entry.role)]);
   const links = linkEntries(entry);
   const buttons = links.length
     ? `\n            <p class="facts__actions">${links
