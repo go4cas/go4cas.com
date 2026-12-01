@@ -1,4 +1,5 @@
 ---
+image: "card.webp"
 title: "Compassionate Care"
 summary: "The whole tech side of launching a friend's online counselling practice: domain, branding, website, email, booking and Cloudflare."
 status: "live"
@@ -6,6 +7,7 @@ client: true
 stack: ["Astro", "Bun", "TypeScript", "Pages CMS", "Cloudflare Workers", "Google Workspace"]
 links:
   site: "https://compassionate.co.za/"
+logo: "logo.webp"
 order: 8
 ---
 
