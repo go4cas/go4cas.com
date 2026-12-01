@@ -3,7 +3,6 @@ title: "Building in the open"
 summary: "Why shipping early, in public, beats polishing in private."
 date: 2026-06-22
 tags: ["shipping", "product"]
-featured: true
 ---
 
 There's a particular kind of courage in shipping something before it's ready.

@@ -6,7 +6,6 @@ year: 2026
 stack: ["Bun", "TypeScript", "Cloudflare Workers"]
 links:
   repo: "https://github.com/go4cas/go4cas.com"
-featured: true
 ---
 
 ## What it is

@@ -143,6 +143,12 @@ export function landing(template: string, hubs: Partial<Record<World, Hub>>): st
   });
 }
 
+/** Work hub: the way from the hero into the full projects list. */
+const projectsCta = () => `        <p class="hub-cta">
+          <a class="btn btn--accent" href="/work/projects">${ICONS.grid}See what I'm building<span aria-hidden="true">&nbsp;→</span></a>
+        </p>
+`;
+
 /** Iron Stack teaser (Work hub only): the transparent logo beside a short
    "Launching in 2027" note. Lazy-loaded; it sits below the fold on phones. */
 function ironStackTeaser(): string {
@@ -194,7 +200,7 @@ ${hubItem.html}
             <p class="creed">${esc(hubItem.creed)}</p>
           </div>
         </header>
-${world === "work" ? ironStackTeaser() : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
+${world === "work" ? `${projectsCta()}${ironStackTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 

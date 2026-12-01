@@ -2,6 +2,7 @@
 title: "How I build"
 summary: "From idea to release: three actors, one coordinator, and a lot of carrying by hand."
 date: 2026-11-30
+featured: true
 image: card.jpg
 layout: custom
 styles: ["how-i-build.css"]
