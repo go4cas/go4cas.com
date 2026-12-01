@@ -72,6 +72,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
   const facts = [
     entry.status ? `<span class="pill pill--${statusGroup(entry)}">${esc(statusLabel(entry))}</span>` : "",
     entry.year ? `<span class="card__year">${entry.year}</span>` : "",
+    entry.client ? `<span class="card__client">Client work</span>` : "",
   ].join("");
   const stack = entry.stack.length ? `\n            <p class="card__stack">${entry.stack.map(esc).join(" · ")}</p>` : "";
   const buttons = linkEntries(entry)
@@ -334,6 +335,7 @@ function projectBody(entry: Entry, head: string, others: Entry[]): string {
   const rows: Array<[string, string]> = [
     ["Status", `<span class="status status--${statusGroup(entry)}">${esc(statusLabel(entry))}</span>`],
   ];
+  if (entry.client) rows.push(["Type", "Client work"]);
   if (entry.year) rows.push(["Year", String(entry.year)]);
   if (entry.stack.length) rows.push(["Stack", entry.stack.map(esc).join("<br />")]);
   const links = linkEntries(entry);
