@@ -372,6 +372,13 @@ a:hover {
 /* ----- Iron Stack teaser (Work hub, under the hero) -----
    The logo is a transparent cut-out, so it floats on the page; a faint
    brand-red glow behind it and a hairline panel tie it to the cards. */
+/* Work hub: the link to every project, between the hero and the teaser. */
+.hub-cta {
+  margin-top: clamp(8px, 2vh, 16px);
+}
+.hub-cta .btn {
+  font-size: 15px;
+}
 .teaser {
   position: relative;
   display: grid;

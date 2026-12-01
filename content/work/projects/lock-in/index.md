@@ -9,6 +9,7 @@ links:
   site: "https://go4cas.github.io/lockin/"
 logo: "logo.svg"
 order: 2
+featured: true
 ---
 
 ## The problem
