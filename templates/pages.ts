@@ -40,6 +40,7 @@ const dot = '<span aria-hidden="true">·</span>';
 interface CardOpts {
   level: 2 | 3;
   badge?: boolean;
+  lead?: boolean; // the first card on a list page: its image is above the fold
 }
 
 const badge = (entry: Entry, opts: CardOpts) => {
@@ -58,10 +59,11 @@ const cardTitle = (entry: Entry, opts: CardOpts, cls: string, after = "") =>
 /** The label a "soon" piece wears where its date would be. */
 const soonLabel = (cls: string) => `<span class="${cls} soon">Coming soon …</span>`;
 
-/** Card image: the entry's own `image`, lazy-loaded (cards sit below the fold). */
-const cardImage = (entry: Entry, cls: string) =>
+/** Card image: the entry's own `image`, lazy-loaded (cards sit below the fold),
+   except the lead card on a list page, which is often the largest paint. */
+const cardImage = (entry: Entry, cls: string, opts?: CardOpts) =>
   entry.image
-    ? `\n            <div class="${cls}"><img src="${esc(entry.image)}" alt="" width="1200" height="630" loading="lazy" decoding="async" /></div>`
+    ? `\n            <div class="${cls}"><img src="${esc(entry.image)}" alt="" width="1200" height="630" ${opts?.lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>`
     : "";
 
 /** Project card: screenshot, logo beside the status pill + year, title, summary, stack, and
@@ -78,7 +80,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
         `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].icon(url)}${LINK_KINDS[kind].button}<span class="visually-hidden">: ${esc(entry.title)} (opens in a new tab)</span></a>`,
     )
     .join("");
-  return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media")}
+  return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media", opts)}
           <div class="card__body">${badge(entry, opts)}
             ${facts || entry.logo ? `<div class="card__top">${logoImg(entry, "card__logo", 48)}${facts ? `<p class="card__facts">${facts}</p>` : ""}</div>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
             <p class="card__summary">${esc(entry.summary)}</p>${stack}${buttons ? `\n            <p class="card__actions">${buttons}</p>` : ""}
@@ -89,7 +91,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
 /** Pursuit card: image-led, with the title, summary and "Since" over a bottom
    gradient. Without an image, a warm-tinted panel stands in. */
 function pursuitCard(entry: Entry, opts: CardOpts): string {
-  return `        <li class="card card--pursuit">${cardImage(entry, "card__media")}
+  return `        <li class="card card--pursuit">${cardImage(entry, "card__media", opts)}
           <div class="card__body">${badge(entry, opts)}
             ${entry.since ? `<p class="card__since">Since ${entry.since}</p>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
             <p class="card__summary">${esc(entry.summary)}</p>
@@ -132,7 +134,7 @@ const CARDS: Record<Section, (entry: Entry, opts: CardOpts) => string> = {
 
 /** A grid of cards. A lone item spans the full width. */
 const cardList = (entries: Entry[], opts: CardOpts) =>
-  `<ul class="card-list${entries.length === 1 ? " card-list--single" : ""}">\n${entries.map((e) => CARDS[e.section](e, opts)).join("\n")}\n          </ul>`;
+  `<ul class="card-list${entries.length === 1 ? " card-list--single" : ""}">\n${entries.map((e, i) => CARDS[e.section](e, { ...opts, lead: opts.level === 2 && i === 0 })).join("\n")}\n          </ul>`;
 
 /** Writing as list rows (section page and the hubs' Recent writing). */
 const rowList = (entries: Entry[], opts: CardOpts) =>

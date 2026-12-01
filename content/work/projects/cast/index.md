@@ -1,4 +1,5 @@
 ---
+image: "card.webp"
 title: "Cast"
 summary: "A tiny, dependency-free JavaScript library for deterministic SVG avatars: the same seed always renders the same face, with no network."
 status: "live"

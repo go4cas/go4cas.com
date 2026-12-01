@@ -1,4 +1,5 @@
 ---
+image: "card.webp"
 title: "Audition"
 summary: "A self-hosted app that puts AI models, agents and apps through the same task, judges them blind, and crowns a champion for each role in a workflow."
 status: "building"
