@@ -3,7 +3,7 @@ title: "Compassionate Care"
 summary: "The whole tech side of launching a friend's online counselling practice: domain, branding, website, email, booking and Cloudflare."
 status: "live"
 client: true
-stack: ["Astro", "Cloudflare", "Google Workspace"]
+stack: ["Astro", "Bun", "TypeScript", "Pages CMS", "Cloudflare Workers", "Google Workspace"]
 links:
   site: "https://compassionate.co.za/"
 order: 8
@@ -27,7 +27,8 @@ herself. I took on all of the tech side.
 - **Booking.** Every "Book a Session" button opens a Google Workspace booking
   page, so clients pick a time themselves, with no separate booking system to
   pay for.
-- **Cloudflare.** The domain and its setup run through Cloudflare.
+- **Cloudflare.** The domain runs through Cloudflare, and the static site is served from Cloudflare Workers.
+- **Content she can edit.** Pages CMS, so the practice can update its own copy without touching code.
 - **Email.** Google Workspace, with a professional address on the practice's
   own domain.
 
