@@ -46,8 +46,8 @@ The build fails with a list of every problem if a file doesn't match it.
 - In Markdown, `> quote` renders as a pull quote, and an image on its own line with a
   title, `![alt](photo.jpg "Caption")`, renders as a figure with that caption.
 - In a folder entry, `![](photo.jpg)` and `image: photo.jpg` refer to files next to its
-  `index.md`. `image` is the entry's social card and its card picture: the screenshot on
-  a project card, the photo behind a pursuit card. Use a 1200×630 JPG or WebP, under
+  `index.md`. `image` is the entry's social card and the hero on its page. On a pursuit
+  it is also the photo behind its card; project cards show no image (the logo leads). Use a 1200×630 JPG or WebP, under
   ~150 KB.
 - Any folder entry can be its own interactive piece: `layout: custom` renders the body
   as-is under the breadcrumb (the body brings its own `<h1>`, and no hero image is shown),

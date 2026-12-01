@@ -66,7 +66,8 @@ const cardImage = (entry: Entry, cls: string, opts?: CardOpts) =>
     ? `\n            <div class="${cls}"><img src="${esc(entry.image)}" alt="" width="1200" height="630" ${opts?.lead ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" /></div>`
     : "";
 
-/** Project card: screenshot, logo beside the status pill + year, title, summary, stack, and
+/** Project card (no screenshot: that leads the project page and its share
+   card instead): logo beside the status pill + year, title, summary, stack, and
    labelled link buttons led by their icon (GitHub mark + "Source", "Live", "Docs"). */
 function projectCard(entry: Entry, opts: CardOpts): string {
   const facts = [
@@ -81,7 +82,7 @@ function projectCard(entry: Entry, opts: CardOpts): string {
         `<a class="btn${kind === "site" ? " btn--accent" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${LINK_KINDS[kind].icon(url)}${LINK_KINDS[kind].button}<span class="visually-hidden">: ${esc(entry.title)} (opens in a new tab)</span></a>`,
     )
     .join("");
-  return `        <li class="card card--project${entry.image ? " card--has-image" : ""}">${cardImage(entry, "card__media", opts)}
+  return `        <li class="card card--project">
           <div class="card__body">${badge(entry, opts)}
             ${facts || entry.logo ? `<div class="card__top">${logoImg(entry, "card__logo", 48)}${facts ? `<p class="card__facts">${facts}</p>` : ""}</div>\n            ` : ""}${cardTitle(entry, opts, "card__title")}
             <p class="card__summary">${esc(entry.summary)}</p>${stack}${buttons ? `\n            <p class="card__actions">${buttons}</p>` : ""}
