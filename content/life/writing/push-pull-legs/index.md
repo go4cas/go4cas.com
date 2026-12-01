@@ -51,20 +51,30 @@ all three, one after the other. It opens with explosive reps, moves into
 isometric holds, and finishes with very slow reps.
 
 <figure class="ppl-rep">
-<svg class="ppl-rep__graph" viewBox="0 0 900 190" aria-hidden="true" focusable="false">
-<line class="ppl-rep__axis" x1="20" y1="30" x2="880" y2="30" />
-<line class="ppl-rep__axis" x1="20" y1="160" x2="880" y2="160" />
-<path class="ppl-rep__ghost" d="M20 160 L28 30 L66 160 L74 30 L112 160 L120 30 L158 160 L172 30 L250 30 L272 160 L286 30 L364 30 L386 160 L400 30 L478 30 L500 160 C530 160 530 30 562 30 C594 30 594 160 624 160 C654 160 654 30 686 30 C718 30 718 160 748 160 C778 160 778 30 810 30 C842 30 842 160 872 160" />
-<path class="ppl-rep__seg ppl-rep__seg--power" pathLength="1" d="M20 160 L28 30 L66 160 L74 30 L112 160 L120 30 L158 160" />
-<path class="ppl-rep__seg ppl-rep__seg--hold" pathLength="1" d="M158 160 L172 30 L250 30 L272 160 L286 30 L364 30 L386 160 L400 30 L478 30 L500 160" />
-<path class="ppl-rep__seg ppl-rep__seg--slow" pathLength="1" d="M500 160 C530 160 530 30 562 30 C594 30 594 160 624 160 C654 160 654 30 686 30 C718 30 718 160 748 160 C778 160 778 30 810 30 C842 30 842 160 872 160" />
+<div class="ppl-curl">
+<svg class="ppl-curl__fig" viewBox="0 0 320 340" aria-hidden="true" focusable="false">
+<g class="ppl-curl__body">
+<circle cx="150" cy="52" r="24" />
+<path d="M168 46 l8 6 -8 4" />
+<path d="M150 76 L150 92 M118 104 C118 96 124 92 132 92 L168 92 C176 92 182 96 182 104 L178 196 C178 204 172 208 164 208 L136 208 C128 208 122 204 122 196 Z" />
+<path d="M136 208 L130 270 L128 326 M164 208 L170 270 L172 326 M118 326 L138 326 M162 326 L182 326" />
+</g>
+<path class="ppl-curl__range" d="M222 250 A72 72 0 0 0 174 140" />
+<path class="ppl-curl__upper" d="M160 104 L182 176" />
+<g class="ppl-curl__fore">
+<path class="ppl-curl__arm" d="M182 176 L182 248" />
+<g class="ppl-curl__bell"><path d="M164 254 L200 254" /><rect x="154" y="242" width="10" height="24" rx="3" /><rect x="200" y="242" width="10" height="24" rx="3" /></g>
+</g>
+<circle class="ppl-curl__joint" cx="182" cy="176" r="5" />
 </svg>
+<div class="ppl-curl__track" aria-hidden="true"><span class="ppl-curl__fill"></span></div>
+</div>
 <ol class="ppl-rep__phases">
 <li class="ppl-phase ppl-phase--power"><span class="ppl-phase__tag">1 · Concentric</span><strong class="ppl-phase__name">Explode</strong><span class="ppl-phase__why">Power reps: drive the weight up fast, with intent. This is where strength and size come from.</span></li>
 <li class="ppl-phase ppl-phase--hold"><span class="ppl-phase__tag">2 · Isometric · 5 s</span><strong class="ppl-phase__name">Hold</strong><span class="ppl-phase__why">Stop at the hard point and hold under load: tension without movement, and steadier joints.</span></li>
 <li class="ppl-phase ppl-phase--slow"><span class="ppl-phase__tag">3 · Eccentric</span><strong class="ppl-phase__name">Slow down</strong><span class="ppl-phase__why">Four seconds into the stretch, four seconds back. Controlled negatives build strength and are kind to the joints.</span></li>
 </ol>
-<figcaption>One TriCon set, drawn as the weight moving over time: explosive reps, then holds, then slow reps.</figcaption>
+<figcaption>One TriCon set on a dumbbell curl, sped up: three explosive reps, three holds, three slow reps.</figcaption>
 </figure>
 
 The result is a lot of time under tension with weights that don't need to be

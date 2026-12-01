@@ -1,6 +1,6 @@
-/* Push, pull, legs: the week strip, the TriCon rep graph and the three session
+/* Push, pull, legs: the week strip, the TriCon curl animation and the three session
    cards. Colours come from assets/css/tokens.css: Push warm, Pull cool, Legs
-   red. The set graph draws itself in a 12 s loop (static under reduced motion). */
+   red. The curl loops one TriCon set (static, at the hold, under reduced motion). */
 .entry--writing {
   --ppl-push: var(--eyebrow-warm);
   --ppl-pull: var(--eyebrow-cool);
@@ -86,34 +86,66 @@
   border: 1px solid var(--hairline-soft);
   background: var(--surface);
 }
-.ppl-rep__graph {
+/* The curl: an outline figure (side on, facing right). The forearm and
+   dumbbell rotate about the elbow; everything else stays still. */
+.ppl-curl {
+  max-width: 340px;
+  margin: 0 auto;
+}
+.ppl-curl__fig {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-}
-.ppl-rep__axis {
-  stroke: var(--hairline-soft);
-  stroke-width: 1;
-  stroke-dasharray: 4 6;
-}
-.ppl-rep__ghost {
   fill: none;
-  stroke: #26262c;
-  stroke-width: 6;
+  stroke: var(--text-mid);
+  stroke-width: 4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.ppl-rep__seg {
-  fill: none;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
+.ppl-curl__upper,
+.ppl-curl__arm {
+  stroke: var(--text-hi);
+  stroke-width: 9;
 }
-.ppl-rep__seg--power { stroke: var(--ppl-legs); }
-.ppl-rep__seg--hold { stroke: var(--ppl-push); }
-.ppl-rep__seg--slow { stroke: var(--ppl-pull); }
-
+.ppl-curl__bell {
+  stroke: var(--ppl-legs);
+  stroke-width: 5;
+}
+.ppl-curl__joint {
+  fill: var(--bg-base);
+  stroke: var(--text-hi);
+  stroke-width: 3;
+}
+.ppl-curl__range {
+  stroke: var(--hairline);
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+}
+.ppl-curl__fore {
+  transform-box: view-box;
+  transform-origin: 182px 176px;
+  transform: rotate(-78deg); /* the hold position: the static pose */
+}
+/* Progress through the set, coloured by phase. */
+.ppl-curl__track {
+  position: relative;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: linear-gradient(to right,
+    color-mix(in oklch, var(--ppl-legs) 35%, transparent) 0 13.2%,
+    color-mix(in oklch, var(--ppl-push) 35%, transparent) 13.2% 52.8%,
+    color-mix(in oklch, var(--ppl-pull) 35%, transparent) 52.8% 96.0%,
+    var(--hairline-soft) 96.0%);
+}
+.ppl-curl__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--ppl-legs) 0 13.2%, var(--ppl-push) 13.2% 52.8%, var(--ppl-pull) 52.8% 96.0%, var(--hairline) 96.0%);
+  transform-origin: left;
+  transform: scaleX(1);
+}
 .prose .ppl-rep__phases {
   list-style: none;
   padding: 0;
@@ -162,50 +194,66 @@
   }
 }
 
-/* The loop: explosive reps (0–10%), holds (10–46%), slow reps (46–94%), rest.
-   Each phase card lights while its stretch of the line draws. */
+/* The loop (25 s, sped up from a real set): explosive reps (0–13.2%),
+   holds (13.2%–52.8%), slow reps (52.8%–96.0%), a beat of rest. The
+   forearm, the progress bar and the phase cards share one clock. Generated
+   timings: change the reps by regenerating every keyframe below together. */
 @media (prefers-reduced-motion: no-preference) {
-  .ppl-rep__seg {
-    animation: 12s linear infinite;
+  .ppl-curl__fore {
+    animation: ppl-curl 25s ease-in-out infinite;
   }
-  .ppl-rep__seg--power { animation-name: ppl-power; }
-  .ppl-rep__seg--hold { animation-name: ppl-hold; }
-  .ppl-rep__seg--slow { animation-name: ppl-slow; }
+  .ppl-curl__fill {
+    animation: ppl-progress 25s linear infinite;
+  }
   .ppl-phase {
-    animation: 12s linear infinite;
+    animation: 25s linear infinite;
   }
   .ppl-phase--power { animation-name: ppl-on-power; }
   .ppl-phase--hold { animation-name: ppl-on-hold; }
   .ppl-phase--slow { animation-name: ppl-on-slow; }
 }
-@keyframes ppl-power {
-  0% { stroke-dashoffset: 1; }
-  10%, 96% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+@keyframes ppl-curl {
+  0% { transform: rotate(-6deg); }
+  1.4% { transform: rotate(-138deg); }
+  4.4% { transform: rotate(-6deg); }
+  5.8% { transform: rotate(-138deg); }
+  8.8% { transform: rotate(-6deg); }
+  10.2% { transform: rotate(-138deg); }
+  13.2% { transform: rotate(-6deg); }
+  15.2% { transform: rotate(-78deg); }
+  24% { transform: rotate(-78deg); }
+  26.4% { transform: rotate(-6deg); }
+  28.4% { transform: rotate(-78deg); }
+  37.2% { transform: rotate(-78deg); }
+  39.6% { transform: rotate(-6deg); }
+  41.6% { transform: rotate(-78deg); }
+  50.4% { transform: rotate(-78deg); }
+  52.8% { transform: rotate(-6deg); }
+  60% { transform: rotate(-138deg); }
+  67.2% { transform: rotate(-6deg); }
+  74.4% { transform: rotate(-138deg); }
+  81.6% { transform: rotate(-6deg); }
+  88.8% { transform: rotate(-138deg); }
+  96% { transform: rotate(-6deg); }
+  100% { transform: rotate(-6deg); }
 }
-@keyframes ppl-hold {
-  0%, 10% { stroke-dashoffset: 1; }
-  46%, 96% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes ppl-slow {
-  0%, 46% { stroke-dashoffset: 1; }
-  94%, 96% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+@keyframes ppl-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @keyframes ppl-on-power {
-  0%, 9.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  10%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 13.1% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  13.2%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 @keyframes ppl-on-hold {
-  0%, 9.9% { background: rgba(255, 255, 255, 0.03); }
-  10%, 45.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  46%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 13.1% { background: rgba(255, 255, 255, 0.03); }
+  13.2%, 52.7% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  52.8%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 @keyframes ppl-on-slow {
-  0%, 45.9% { background: rgba(255, 255, 255, 0.03); }
-  46%, 94% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  94.1%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 52.7% { background: rgba(255, 255, 255, 0.03); }
+  52.8%, 96.0% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  96.1%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 
 /* ----- The three sessions: side by side on wide screens, wider than the
