@@ -3,7 +3,7 @@
 
 import { layout, socialLinks } from "./layout.ts";
 import { COLLECTIONS, LINK_KINDS, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
-import { BIO, EMAIL, esc, formatDate } from "../lib/site.ts";
+import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
 
@@ -128,6 +128,26 @@ export function landing(template: string, hubs: Partial<Record<World, Hub>>): st
   });
 }
 
+/** Iron Stack teaser (Work hub only): the transparent logo beside a short
+   "Launching in 2027" note. Lazy-loaded; it sits below the fold on phones. */
+function ironStackTeaser(): string {
+  if (!IRON_STACK) return "";
+  const { name, label, text } = IRON_STACK;
+  const srcset = [360, 560, 880].map((w) => `/assets/img/ironstack-${w}.avif ${w}w`).join(", ");
+  return `        <aside class="teaser" aria-labelledby="teaser-title">
+          <picture class="teaser__logo">
+            <source type="image/avif" srcset="${srcset}" sizes="(min-width: 701px) min(420px, 55vw), calc(100vw - 98px)" />
+            <img src="/assets/img/ironstack-560.webp" width="560" height="343" alt="${esc(name)} logo: a skull between code brackets, with the tagline Forged in code" loading="lazy" decoding="async" />
+          </picture>
+          <div class="teaser__text">
+            <p class="teaser__label"><span class="teaser__pulse" aria-hidden="true"></span>${esc(label)}</p>
+            <h2 class="teaser__title" id="teaser-title">${esc(name)}</h2>
+            <p class="teaser__body">${esc(text)}</p>
+          </div>
+        </aside>
+`;
+}
+
 /** World hub: hero (portrait facing the text) → featured → recent writing.
    Work puts its portrait on the right, Life on the left, so the two face each
    other. Featured entries never repeat in Recent writing; empty sections are
@@ -159,7 +179,7 @@ ${hubItem.html}
             <p class="creed">${esc(hubItem.creed)}</p>
           </div>
         </header>
-${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
+${world === "work" ? ironStackTeaser() : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
