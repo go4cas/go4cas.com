@@ -112,13 +112,14 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        width: clamp(240px, 31vw, 540px);
+        --pw: clamp(240px, 31vw, 540px);
+        width: var(--pw);
         overflow: hidden;
         /* Panels are anchors (→ /work, /life); strip default link styling. */
         display: block;
         text-decoration: none;
         color: inherit;
-        /* The cross-and-fuse gesture: a plain CSS transition replaces the prototype's RAF loop. */
+        /* The fuse gesture: a plain CSS transition replaces the prototype's RAF loop. */
         transition: transform 1.05s var(--ease-cross);
       }
       .panel--left {
@@ -128,12 +129,15 @@
         right: 0;
       }
 
+      /* The portraits are the two halves of one face (The Man is its left half,
+         The Machine its right), cut down the middle. Fusing slides each half in
+         until its cut edge sits exactly on the centre line, closing the face. */
       .stage.assembled .panel--left {
-        transform: translateX(50vw);
+        transform: translateX(calc(50vw - var(--pw)));
         z-index: 8;
       }
       .stage.assembled .panel--right {
-        transform: translateX(-50vw);
+        transform: translateX(calc(var(--pw) - 50vw));
         z-index: 9;
       }
       /* Fuse-as-transition: tighten the slide to ~650ms when navigating away. */
@@ -173,14 +177,16 @@
           filter 0.6s ease;
         --s: 1.06;
       }
+      /* Each half keeps its cut edge (the centre of the face) in view, so the
+         halves meet on it however narrow the panel crops them. */
       .img--left {
-        object-position: 0% center;
-        filter: contrast(1.06) saturate(1.05) brightness(0.98);
+        object-position: 100% center;
+        filter: contrast(1.04) saturate(1.05);
         transform: scale(var(--s)) translate(calc(var(--mx) * 12px), calc(var(--my) * 12px));
       }
       .img--right {
-        object-position: 100% center;
-        filter: contrast(1.04) saturate(1.05);
+        object-position: 0% center;
+        filter: contrast(1.06) saturate(1.05) brightness(0.98);
         transform: scale(var(--s)) translate(calc(var(--mx) * -12px), calc(var(--my) * -12px));
       }
 
@@ -188,11 +194,11 @@
       @media (hover: hover) and (pointer: fine) {
         .stage:not(.assembled) .panel--left:hover .img--left {
           --s: 1.12;
-          filter: contrast(1.1) saturate(1.12) brightness(1.06);
+          filter: contrast(1.06) saturate(1.12) brightness(1.06);
         }
         .stage:not(.assembled) .panel--right:hover .img--right {
           --s: 1.12;
-          filter: contrast(1.06) saturate(1.12) brightness(1.06);
+          filter: contrast(1.1) saturate(1.12) brightness(1.06);
         }
         .stage:not(.assembled):has(.panel--left:hover) .panel--right .veil {
           opacity: 0.55;
@@ -207,12 +213,17 @@
         inset: 0;
         pointer-events: none;
         background: linear-gradient(0deg, rgba(3, 3, 4, 0.82) 0%, rgba(3, 3, 4, 0) 40%);
+        transition: box-shadow 0.4s ease;
       }
       .scrim--left {
         box-shadow: inset -28px 0 36px -26px rgba(0, 0, 0, 0.7);
       }
       .scrim--right {
         box-shadow: inset 28px 0 36px -26px rgba(0, 0, 0, 0.7);
+      }
+      /* The inner-edge shading sits on the seam once fused, so lift it. */
+      .stage.assembled .scrim {
+        box-shadow: none;
       }
 
       .veil {
@@ -237,6 +248,10 @@
       .caption--right {
         right: clamp(20px, 2.4vw, 40px);
         text-align: right;
+        /* A headline wider than the caption overflows leftwards, away from the screen edge. */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
       }
 
       .eyebrow {
@@ -417,14 +432,14 @@
           background-color 0.3s ease,
           border-color 0.3s ease;
       }
-      .world--work {
-        border-color: oklch(0.78 0.07 235 / 0.5);
-        background: oklch(0.78 0.07 235 / 0.08);
-        text-align: left;
-      }
       .world--life {
         border-color: oklch(0.8 0.09 72 / 0.5);
         background: oklch(0.8 0.09 72 / 0.08);
+        text-align: left;
+      }
+      .world--work {
+        border-color: oklch(0.78 0.07 235 / 0.5);
+        background: oklch(0.78 0.07 235 / 0.08);
         text-align: right;
       }
       .world--work:active {
@@ -495,7 +510,7 @@
       /* ----- Mobile / portrait: declutter the panels, prioritise the lockup ----- */
       @media (max-width: 700px) {
         .panel {
-          width: 30vw;
+          --pw: 30vw;
         }
         /* Panel text crowds the center lockup on narrow screens, so the labelled
          Work / Life buttons carry it there. The captions stay in the accessibility
@@ -600,30 +615,30 @@
     <main class="stage">
       <p id="fuse-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
-      <!-- LEFT — PROFESSIONAL (at rest); crosses to the right half of the fused face.
-           Real anchor to /work — the fuse is JS enhancement on top of the href. -->
-      <a class="panel panel--left" href="/work" data-world="work">
-        <img class="img img--left" src="assets/img/me-professional.avif" srcset="assets/img/me-professional-400.avif 400w, assets/img/me-professional-600.avif 600w, assets/img/me-professional.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Professional half-portrait of go4cas" />
+      <!-- LEFT — PERSONAL: the left half of the face. Fusing slides it in to the
+           centre line. Real anchor to /life — the fuse is JS enhancement on top of the href. -->
+      <a class="panel panel--left" href="/life" data-world="life">
+        <img class="img img--left" src="assets/img/me-personal.avif" srcset="assets/img/me-personal-400.avif 400w, assets/img/me-personal-600.avif 600w, assets/img/me-personal.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Personal half-portrait of go4cas" />
         <div class="scrim scrim--left" aria-hidden="true"></div>
         <div class="veil" aria-hidden="true"></div>
         <div class="caption caption--left" style="--d: 0.55s">
-          <p class="eyebrow eyebrow--cool">Professional</p>
-          <h2 class="headline">The Machine</h2>
-        </div>
-        <p class="descriptor descriptor--left" style="--d: 0.6s">{{work.summary}}<span class="creed creed--pro">{{work.creed}}</span></p>
-      </a>
-
-      <!-- RIGHT — PERSONAL (at rest); crosses to the left half of the fused face.
-           Real anchor to /life — the fuse is JS enhancement on top of the href. -->
-      <a class="panel panel--right" href="/life" data-world="life">
-        <img class="img img--right" src="assets/img/me-personal.avif" srcset="assets/img/me-personal-400.avif 400w, assets/img/me-personal-600.avif 600w, assets/img/me-personal.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Personal half-portrait of go4cas" />
-        <div class="scrim scrim--right" aria-hidden="true"></div>
-        <div class="veil" aria-hidden="true"></div>
-        <div class="caption caption--right" style="--d: 0.7s">
           <p class="eyebrow eyebrow--warm">Personal</p>
           <h2 class="headline">The Man</h2>
         </div>
-        <p class="descriptor descriptor--right" style="--d: 0.75s">{{life.summary}}<span class="creed creed--life">{{life.creed}}</span></p>
+        <p class="descriptor descriptor--left" style="--d: 0.6s">{{life.summary}}<span class="creed creed--life">{{life.creed}}</span></p>
+      </a>
+
+      <!-- RIGHT — PROFESSIONAL: the right half of the face. Fusing slides it in to
+           the centre line. Real anchor to /work — the fuse is JS enhancement on top of the href. -->
+      <a class="panel panel--right" href="/work" data-world="work">
+        <img class="img img--right" src="assets/img/me-professional.avif" srcset="assets/img/me-professional-400.avif 400w, assets/img/me-professional-600.avif 600w, assets/img/me-professional.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Professional half-portrait of go4cas" />
+        <div class="scrim scrim--right" aria-hidden="true"></div>
+        <div class="veil" aria-hidden="true"></div>
+        <div class="caption caption--right" style="--d: 0.7s">
+          <p class="eyebrow eyebrow--cool">Professional</p>
+          <h2 class="headline">The Machine</h2>
+        </div>
+        <p class="descriptor descriptor--right" style="--d: 0.75s">{{work.summary}}<span class="creed creed--pro">{{work.creed}}</span></p>
       </a>
 
       <!-- CENTER -->
@@ -637,8 +652,8 @@
         <p class="bio" style="--d: 0.6s">{{bio}}</p>
 
         <nav class="worlds" style="--d: 0.7s" aria-label="Worlds">
-          <a class="world world--work" href="/work" data-world="work"><span class="world__label">Work <span aria-hidden="true">→</span></span><span class="world__name">The Machine</span></a>
           <a class="world world--life" href="/life" data-world="life"><span class="world__label"><span aria-hidden="true">←</span> Life</span><span class="world__name">The Man</span></a>
+          <a class="world world--work" href="/work" data-world="work"><span class="world__label">Work <span aria-hidden="true">→</span></span><span class="world__name">The Machine</span></a>
         </nav>
 
         <nav class="socials" style="--d: 0.75s" aria-label="Social links">
@@ -673,8 +688,8 @@
           })
         }
 
-        // D. Fuse-as-transition — clicking a portrait plays the cross-and-fuse
-        // toward that side, then navigates. The href is the source of truth, so
+        // D. Fuse-as-transition — clicking a portrait plays the fuse,
+        // closing the two halves of the face, then navigates. The href is the source of truth, so
         // middle-click / open-in-new-tab / copy-link / no-JS all keep working.
         panels.forEach(function (panel) {
           panel.addEventListener('click', function (e) {
@@ -692,7 +707,7 @@
             var world = panel.getAttribute('data-world')
             status.textContent = 'Entering the ' + world + ' world…'
             // Centre the portraits (drop the parallax drift) so the two halves meet
-            // exactly, then cross them over.
+            // exactly, then slide them together.
             stage.style.setProperty('--mx', 0)
             stage.style.setProperty('--my', 0)
             stage.classList.add('fusing', 'assembled')
