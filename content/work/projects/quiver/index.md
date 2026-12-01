@@ -1,4 +1,5 @@
 ---
+image: "card.webp"
 title: "Quiver"
 summary: "A drop-in router, context and meta layer for Arrow.js, with composables, copy-in UI recipes and a starter app that puts them together."
 status: "live"
