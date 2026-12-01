@@ -69,6 +69,7 @@ export interface Entry {
   status?: ProjectStatus;
   launch?: string; // YYYY or YYYY-MM, status "launching" only
   logo?: string; // absolute path of the product's logo
+  logoRatio: number; // width / height, from an SVG logo's viewBox (1 otherwise)
   client: boolean; // built for someone else
   year?: number;
   stack: string[];
@@ -196,6 +197,7 @@ export async function loadContent(): Promise<Content> {
       status: fm.status as ProjectStatus | undefined,
       launch: fm.launch == null ? undefined : String(fm.launch),
       logo: fm.logo ? `${route}/${fm.logo}` : undefined,
+      logoRatio: await svgRatio(fm.logo ? `${CONTENT_DIR}/${folder}/${fm.logo}` : undefined),
       client: fm.client === true,
       year: fm.year as number | undefined,
       stack: (fm.stack as string[]) ?? [],
@@ -211,6 +213,14 @@ export async function loadContent(): Promise<Content> {
 
   content.entries.sort(compareEntries);
   return content;
+}
+
+/** Width / height of an SVG from its viewBox, so a wordmark logo keeps its
+   shape; square (1) for anything else. */
+async function svgRatio(path?: string): Promise<number> {
+  if (!path?.endsWith(".svg")) return 1;
+  const box = (await Bun.file(path).text()).match(/viewBox="[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/);
+  return box ? Number(box[1]) / Number(box[2]) : 1;
 }
 
 /** By world and section (schema order), then newest first or by `order`, then
