@@ -2,6 +2,7 @@
 title: "Lifting heavy"
 summary: "The barbell as a counterweight to a life spent in front of screens."
 featured: true
+image: "card.jpg"
 ---
 
 ## The other discipline

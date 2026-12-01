@@ -1,6 +1,7 @@
 ---
 title: "go4cas.com"
 summary: "A two-world personal site built on a zero-dependency static pipeline with Bun and TypeScript."
+image: "screenshot.jpg"
 status: "live"
 year: 2026
 stack: ["Bun", "TypeScript", "Cloudflare Workers"]

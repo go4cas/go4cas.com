@@ -12,6 +12,9 @@ styles: ["ppl.css"]
 I train three days a week. Not five, not six. Three sessions, each with one job,
 and enough rest between them that I come back stronger instead of just more tired.
 
+Each session starts and ends on foot: a brisk walk to the gym before training,
+and a brisk walk back afterwards.
+
 ## The split
 
 Push, pull, legs (PPL) splits the body by what the muscles do:
@@ -51,10 +54,10 @@ isometric holds, and finishes with very slow reps.
 <svg class="ppl-rep__graph" viewBox="0 0 900 190" aria-hidden="true" focusable="false">
 <line class="ppl-rep__axis" x1="20" y1="30" x2="880" y2="30" />
 <line class="ppl-rep__axis" x1="20" y1="160" x2="880" y2="160" />
-<path class="ppl-rep__ghost" d="M20 160 L38 30 L84 160 L102 30 L148 160 L166 30 L212 160 L232 30 L292 30 L312 160 L332 30 L392 30 L412 160 L432 30 L492 30 L512 160 L572 30 L632 160 L692 30 L752 160 L812 30 L872 160" />
-<path class="ppl-rep__seg ppl-rep__seg--power" pathLength="1" d="M20 160 L38 30 L84 160 L102 30 L148 160 L166 30 L212 160" />
-<path class="ppl-rep__seg ppl-rep__seg--hold" pathLength="1" d="M212 160 L232 30 L292 30 L312 160 L332 30 L392 30 L412 160 L432 30 L492 30 L512 160" />
-<path class="ppl-rep__seg ppl-rep__seg--slow" pathLength="1" d="M512 160 L572 30 L632 160 L692 30 L752 160 L812 30 L872 160" />
+<path class="ppl-rep__ghost" d="M20 160 L28 30 L66 160 L74 30 L112 160 L120 30 L158 160 L172 30 L250 30 L272 160 L286 30 L364 30 L386 160 L400 30 L478 30 L500 160 C530 160 530 30 562 30 C594 30 594 160 624 160 C654 160 654 30 686 30 C718 30 718 160 748 160 C778 160 778 30 810 30 C842 30 842 160 872 160" />
+<path class="ppl-rep__seg ppl-rep__seg--power" pathLength="1" d="M20 160 L28 30 L66 160 L74 30 L112 160 L120 30 L158 160" />
+<path class="ppl-rep__seg ppl-rep__seg--hold" pathLength="1" d="M158 160 L172 30 L250 30 L272 160 L286 30 L364 30 L386 160 L400 30 L478 30 L500 160" />
+<path class="ppl-rep__seg ppl-rep__seg--slow" pathLength="1" d="M500 160 C530 160 530 30 562 30 C594 30 594 160 624 160 C654 160 654 30 686 30 C718 30 718 160 748 160 C778 160 778 30 810 30 C842 30 842 160 872 160" />
 </svg>
 <ol class="ppl-rep__phases">
 <li class="ppl-phase ppl-phase--power"><span class="ppl-phase__tag">1 · Concentric</span><strong class="ppl-phase__name">Explode</strong><span class="ppl-phase__why">Power reps: drive the weight up fast, with intent. This is where strength and size come from.</span></li>
@@ -117,8 +120,8 @@ TriCon are 9 reps with 5-second holds; the rest are straight sets.
 </section>
 </div>
 
-When there's time left at the end of a session, I finish with core: hanging leg
-raises, Russian twists and planks.
+Every session ends with one or two core exercises, like hanging leg raises,
+Russian twists or planks.
 
 ## Keep score, then change it up
 

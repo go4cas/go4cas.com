@@ -1,6 +1,7 @@
 ---
 title: "Cast"
 summary: "A tiny, dependency-free JavaScript library for deterministic SVG avatars: the same seed always renders the same face, with no network."
+image: "screenshot.jpg"
 status: "live"
 year: 2026
 stack: ["JavaScript", "SVG", "Web Components"]
