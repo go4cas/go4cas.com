@@ -129,15 +129,16 @@
         right: 0;
       }
 
-      /* The portraits are the two halves of one face (The Man is its left half,
-         The Machine its right), cut down the middle. Fusing slides each half in
-         until its cut edge sits exactly on the centre line, closing the face. */
+      /* The portraits are the two halves of one face, mirrored so each looks in
+         towards the centre with its cut edge on the screen edge: The Man shows the
+         right half of the face, The Machine the left. Fusing crosses them over
+         until the cut edges meet exactly on the centre line, closing the face. */
       .stage.assembled .panel--left {
-        transform: translateX(calc(50vw - var(--pw)));
+        transform: translateX(50vw);
         z-index: 8;
       }
       .stage.assembled .panel--right {
-        transform: translateX(calc(var(--pw) - 50vw));
+        transform: translateX(-50vw);
         z-index: 9;
       }
       /* Fuse-as-transition: tighten the slide to ~650ms when navigating away. */
@@ -177,17 +178,20 @@
           filter 0.6s ease;
         --s: 1.06;
       }
-      /* Each half keeps its cut edge (the centre of the face) in view, so the
-         halves meet on it however narrow the panel crops them. */
+      /* Both photos are mirrored in CSS (scaleX(-1)): no extra image bytes and no
+         re-encoding. object-position is read before the flip, so each keeps its cut
+         edge (the centre of the face) in view however narrow the panel crops it,
+         and the halves meet on it. The flip also mirrors the parallax translate's
+         x, so its sign is inverted to keep the on-screen drift as it was. */
       .img--left {
         object-position: 100% center;
         filter: contrast(1.04) saturate(1.05);
-        transform: scale(var(--s)) translate(calc(var(--mx) * 12px), calc(var(--my) * 12px));
+        transform: scaleX(-1) scale(var(--s)) translate(calc(var(--mx) * -12px), calc(var(--my) * 12px));
       }
       .img--right {
         object-position: 0% center;
         filter: contrast(1.06) saturate(1.05) brightness(0.98);
-        transform: scale(var(--s)) translate(calc(var(--mx) * -12px), calc(var(--my) * -12px));
+        transform: scaleX(-1) scale(var(--s)) translate(calc(var(--mx) * 12px), calc(var(--my) * -12px));
       }
 
       /* Panel hover — only when NOT assembled (pure CSS, fine pointers only) */
@@ -213,17 +217,12 @@
         inset: 0;
         pointer-events: none;
         background: linear-gradient(0deg, rgba(3, 3, 4, 0.82) 0%, rgba(3, 3, 4, 0) 40%);
-        transition: box-shadow 0.4s ease;
       }
       .scrim--left {
         box-shadow: inset -28px 0 36px -26px rgba(0, 0, 0, 0.7);
       }
       .scrim--right {
         box-shadow: inset 28px 0 36px -26px rgba(0, 0, 0, 0.7);
-      }
-      /* The inner-edge shading sits on the seam once fused, so lift it. */
-      .stage.assembled .scrim {
-        box-shadow: none;
       }
 
       .veil {
@@ -615,8 +614,8 @@
     <main class="stage">
       <p id="fuse-status" class="visually-hidden" role="status" aria-live="polite"></p>
 
-      <!-- LEFT — PERSONAL: the left half of the face. Fusing slides it in to the
-           centre line. Real anchor to /life — the fuse is JS enhancement on top of the href. -->
+      <!-- LEFT — PERSONAL: the right half of the face (mirrored); crosses to the right
+           of the centre line. Real anchor to /life — the fuse is JS enhancement on top of the href. -->
       <a class="panel panel--left" href="/life" data-world="life">
         <img class="img img--left" src="assets/img/me-personal.avif" srcset="assets/img/me-personal-400.avif 400w, assets/img/me-personal-600.avif 600w, assets/img/me-personal.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Personal half-portrait of go4cas" />
         <div class="scrim scrim--left" aria-hidden="true"></div>
@@ -628,8 +627,8 @@
         <p class="descriptor descriptor--left" style="--d: 0.6s">{{life.summary}}<span class="creed creed--life">{{life.creed}}</span></p>
       </a>
 
-      <!-- RIGHT — PROFESSIONAL: the right half of the face. Fusing slides it in to
-           the centre line. Real anchor to /work — the fuse is JS enhancement on top of the href. -->
+      <!-- RIGHT — PROFESSIONAL: the left half of the face (mirrored); crosses to the
+           left of the centre line. Real anchor to /work — the fuse is JS enhancement on top of the href. -->
       <a class="panel panel--right" href="/work" data-world="work">
         <img class="img img--right" src="assets/img/me-professional.avif" srcset="assets/img/me-professional-400.avif 400w, assets/img/me-professional-600.avif 600w, assets/img/me-professional.avif 1000w" sizes="(max-width: 700px) 30vw, (max-width: 774px) 240px, (min-width: 1742px) 540px, 31vw" width="1000" height="1500" fetchpriority="high" decoding="async" alt="Professional half-portrait of go4cas" />
         <div class="scrim scrim--right" aria-hidden="true"></div>
@@ -689,7 +688,7 @@
         }
 
         // D. Fuse-as-transition — clicking a portrait plays the fuse,
-        // closing the two halves of the face, then navigates. The href is the source of truth, so
+        // crossing the two halves over to close the face, then navigates. The href is the source of truth, so
         // middle-click / open-in-new-tab / copy-link / no-JS all keep working.
         panels.forEach(function (panel) {
           panel.addEventListener('click', function (e) {
@@ -707,7 +706,7 @@
             var world = panel.getAttribute('data-world')
             status.textContent = 'Entering the ' + world + ' world…'
             // Centre the portraits (drop the parallax drift) so the two halves meet
-            // exactly, then slide them together.
+            // exactly, then cross them over.
             stage.style.setProperty('--mx', 0)
             stage.style.setProperty('--my', 0)
             stage.classList.add('fusing', 'assembled')
