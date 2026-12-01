@@ -7,7 +7,6 @@ stack: ["Bun", "Vaultbase", "Arrow.js", "Quiver"]
 links:
   repo: "https://github.com/go4cas/audition"
   site: "https://go4cas.github.io/audition/"
-role: "[ROLE]"
 logo: "logo.svg"
 order: 1
 ---

@@ -8,7 +8,6 @@ links:
   repo: "https://github.com/go4cas/quiver"
   site: "https://go4cas.github.io/quiver/"
   docs: "https://go4cas.github.io/quiver/guide/getting-started.html"
-role: "[ROLE]"
 logo: "logo.svg"
 order: 4
 ---

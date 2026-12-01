@@ -7,7 +7,6 @@ stack: ["JavaScript", "SVG", "Web Components"]
 links:
   repo: "https://github.com/go4cas/cast"
   site: "https://go4cas.github.io/cast/"
-role: "[ROLE]"
 logo: "logo.svg"
 order: 6
 ---

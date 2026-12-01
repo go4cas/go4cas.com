@@ -71,7 +71,6 @@ export interface Entry {
   year?: number;
   stack: string[];
   links: Partial<Record<LinkKind, string>>;
-  role?: string;
   // projects + pursuits
   since?: number;
   order?: number;
@@ -193,7 +192,6 @@ export async function loadContent(): Promise<Content> {
       year: fm.year as number | undefined,
       stack: (fm.stack as string[]) ?? [],
       links: (fm.links as Entry["links"]) ?? {},
-      role: fm.role as string | undefined,
       since: fm.since as number | undefined,
       order: fm.order as number | undefined,
     });

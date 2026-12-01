@@ -7,7 +7,6 @@ stack: ["Bun", "SQLite", "Arrow.js", "Quiver", "Tailwind CSS"]
 links:
   repo: "https://github.com/go4cas/market-jury"
   site: "https://jury.go4cas.com/"
-role: "[ROLE]"
 logo: "logo.svg"
 order: 3
 ---

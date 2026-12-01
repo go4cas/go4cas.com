@@ -17,10 +17,10 @@ const linkEntries = (entry: Entry) =>
   (Object.keys(LINK_KINDS) as LinkKind[]).filter((k) => entry.links[k]).map((k) => [k, entry.links[k]!] as const);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "Launching Mar 2027", "Live" … and the colour group it takes (see lib/schema.ts). */
+/** "Launching Mar 2027" ("Launching soon" without a date), "Live" … and the colour group it takes (see lib/schema.ts). */
 const statusLabel = (entry: Entry) => {
   const [y, m] = (entry.launch ?? "").split("-");
-  const when = y ? ` ${m ? `${MONTHS[Number(m) - 1]} ` : ""}${y}` : "";
+  const when = y ? ` ${m ? `${MONTHS[Number(m) - 1]} ` : ""}${y}` : entry.status === "launching" ? " soon" : "";
   return capitalise(entry.status!) + when;
 };
 const statusGroup = (entry: Entry) => PROJECT_STATUSES[entry.status!];
@@ -318,7 +318,6 @@ function projectBody(entry: Entry, head: string, others: Entry[]): string {
   ];
   if (entry.year) rows.push(["Year", String(entry.year)]);
   if (entry.stack.length) rows.push(["Stack", entry.stack.map(esc).join("<br />")]);
-  if (entry.role) rows.push(["Role", esc(entry.role)]);
   const links = linkEntries(entry);
   const buttons = links.length
     ? `\n            <p class="facts__actions">${links

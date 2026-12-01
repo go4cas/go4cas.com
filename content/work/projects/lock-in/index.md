@@ -1,13 +1,12 @@
 ---
 title: "Lock-In"
 summary: "An open-source pub quiz app: teams answer on their phones, the quiz plays on the pub's screen, and the host runs the night from one console."
-status: "building"
+status: "launching"
 year: 2026
 stack: ["Bun", "TypeScript", "Arrow.js"]
 links:
   repo: "https://github.com/go4cas/lockin"
   site: "https://go4cas.github.io/lockin/"
-role: "[ROLE]"
 logo: "logo.svg"
 order: 2
 ---

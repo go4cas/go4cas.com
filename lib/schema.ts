@@ -129,7 +129,6 @@ export const COLLECTIONS = {
       year: { check: year },
       stack: { check: textList },
       links: { check: links },
-      role: { check: text }, // what Cas did on it, e.g. "Design + build"
       order: { check: whole },
     },
   },

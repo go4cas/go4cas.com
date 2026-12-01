@@ -7,7 +7,6 @@ stack: ["JavaScript", "SVG", "Bun"]
 links:
   repo: "https://github.com/go4cas/frontrunner"
   site: "https://centered-tangle-v266.here.now/"
-role: "[ROLE]"
 logo: "logo.svg"
 order: 5
 ---
