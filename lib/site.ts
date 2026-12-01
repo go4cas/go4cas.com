@@ -12,6 +12,15 @@ export const EMAIL = "hello@go4cas.com";
    Wording from the Nov 2026 design handoff, pending Cas's confirmation. */
 export const BIO = "Solo builder of developer tools and AI agent infrastructure. Cape Town.";
 
+/** "Launching in 2027" teaser on the Work hub, under the hero. Set to null to
+   remove it. Logo: assets/img/ironstack-*.avif (360/560/880w, transparent) with
+   a WebP fallback; regenerate them from the master if the logo changes. */
+export const IRON_STACK: { name: string; label: string; text: string } | null = {
+  name: "Iron Stack",
+  label: "Launching in 2027",
+  text: "My own software organization, and the future home of the products I'm building.",
+};
+
 /** Social links, used by the landing page and every content page footer.
    `label` is the visible text in the footer; `name` labels the landing's icon links. */
 export const SOCIALS: Array<{ icon: keyof typeof ICONS; href: string; label: string; name: string }> = [
