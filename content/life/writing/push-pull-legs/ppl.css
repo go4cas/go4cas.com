@@ -1,6 +1,6 @@
 /* Push, pull, legs: the week strip, the TriCon rep graph and the three session
    cards. Colours come from assets/css/tokens.css: Push warm, Pull cool, Legs
-   red. The rep graph draws itself in a 10 s loop (static under reduced motion). */
+   red. The set graph draws itself in a 12 s loop (static under reduced motion). */
 .entry--writing {
   --ppl-push: var(--eyebrow-warm);
   --ppl-pull: var(--eyebrow-cool);
@@ -110,9 +110,9 @@
   stroke-dasharray: 1 1;
   stroke-dashoffset: 0;
 }
-.ppl-rep__seg--lower { stroke: var(--ppl-pull); }
+.ppl-rep__seg--power { stroke: var(--ppl-legs); }
 .ppl-rep__seg--hold { stroke: var(--ppl-push); }
-.ppl-rep__seg--drive { stroke: var(--ppl-legs); }
+.ppl-rep__seg--slow { stroke: var(--ppl-pull); }
 
 .prose .ppl-rep__phases {
   list-style: none;
@@ -126,7 +126,7 @@
   margin-top: 0;
 }
 .ppl-phase {
-  --c: var(--ppl-pull);
+  --c: var(--ppl-legs);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -137,7 +137,7 @@
   line-height: 1.45;
 }
 .ppl-phase--hold { --c: var(--ppl-push); }
-.ppl-phase--drive { --c: var(--ppl-legs); }
+.ppl-phase--slow { --c: var(--ppl-pull); }
 .ppl-phase__tag {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -162,50 +162,49 @@
   }
 }
 
-/* The loop: lower (0–30%), hold (30–80%), drive (80–90%), rest. Each phase
-   card lights while its segment draws. */
+/* The loop: explosive reps (0–20%), holds (20–52%), slow reps (52–92%), rest.
+   Each phase card lights while its stretch of the line draws. */
 @media (prefers-reduced-motion: no-preference) {
   .ppl-rep__seg {
-    animation: 10s linear infinite;
+    animation: 12s linear infinite;
   }
-  .ppl-rep__seg--lower { animation-name: ppl-lower; }
+  .ppl-rep__seg--power { animation-name: ppl-power; }
   .ppl-rep__seg--hold { animation-name: ppl-hold; }
-  .ppl-rep__seg--drive { animation-name: ppl-drive; }
+  .ppl-rep__seg--slow { animation-name: ppl-slow; }
   .ppl-phase {
-    animation: 10s linear infinite;
-    transition: none;
+    animation: 12s linear infinite;
   }
-  .ppl-phase--lower { animation-name: ppl-on-lower; }
+  .ppl-phase--power { animation-name: ppl-on-power; }
   .ppl-phase--hold { animation-name: ppl-on-hold; }
-  .ppl-phase--drive { animation-name: ppl-on-drive; }
+  .ppl-phase--slow { animation-name: ppl-on-slow; }
 }
-@keyframes ppl-lower {
+@keyframes ppl-power {
   0% { stroke-dashoffset: 1; }
-  30%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  20%, 96% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes ppl-hold {
-  0%, 30% { stroke-dashoffset: 1; }
-  80%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  0%, 20% { stroke-dashoffset: 1; }
+  52%, 96% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
-@keyframes ppl-drive {
-  0%, 80% { stroke-dashoffset: 1; }
-  90%, 96% { stroke-dashoffset: 0; opacity: 1; }
+@keyframes ppl-slow {
+  0%, 52% { stroke-dashoffset: 1; }
+  92%, 96% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
-@keyframes ppl-on-lower {
-  0%, 29.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  30%, 100% { background: rgba(255, 255, 255, 0.03); }
+@keyframes ppl-on-power {
+  0%, 19.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  20%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 @keyframes ppl-on-hold {
-  0%, 29.9% { background: rgba(255, 255, 255, 0.03); }
-  30%, 79.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  80%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 19.9% { background: rgba(255, 255, 255, 0.03); }
+  20%, 51.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  52%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
-@keyframes ppl-on-drive {
-  0%, 79.9% { background: rgba(255, 255, 255, 0.03); }
-  80%, 92% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+@keyframes ppl-on-slow {
+  0%, 51.9% { background: rgba(255, 255, 255, 0.03); }
+  52%, 92% { background: color-mix(in oklch, var(--c) 16%, transparent); }
   92.1%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 
