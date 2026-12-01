@@ -1,9 +1,9 @@
 ---
 title: "Compassionate Care"
-summary: "The whole tech side of launching a friend's online counselling practice: the website, booking, Cloudflare and Google Workspace."
+summary: "The whole tech side of launching a friend's online counselling practice: domain, branding, website, email, booking and Cloudflare."
 status: "live"
 client: true
-stack: ["Astro", "Cloudflare", "Google Workspace", "Google Calendar"]
+stack: ["Astro", "Cloudflare", "Google Workspace"]
 links:
   site: "https://compassionate.co.za/"
 order: 8
@@ -18,15 +18,23 @@ herself. I took on all of the tech side.
 
 ## What I built
 
-- **The website.** A single, calm page that covers who she helps, the
+- **Logo and branding.** The practice's logo and visual identity, carried
+  through the site.
+- **The website.** A single, calm, optimised page that covers who she helps, the
   services, session fees, an FAQ and how to get in touch, plus a privacy
   policy. It is clear that the practice is not an emergency service and
   lists crisis lines.
-- **Booking.** Every "Book a Session" button opens a Google Calendar booking
-  page, so clients pick a time themselves.
+- **Booking.** Every "Book a Session" button opens a Google Workspace booking
+  page, so clients pick a time themselves, with no separate booking system to
+  pay for.
 - **Cloudflare.** The domain and its setup run through Cloudflare.
-- **Email.** Google Workspace for the practice's own address.
+- **Email.** Google Workspace, with a professional address on the practice's
+  own domain.
 
 ## Outcome
 
-[OUTCOME: how the launch went, and anything else you set up]
+The practice launched with everything a new business needs to be found and
+booked: its own domain, a brand, a fast website that is live at
+[compassionate.co.za](https://compassionate.co.za/), professional email, and
+online booking, all set up and running behind Cloudflare. She can focus on
+her clients, not on the technology.
