@@ -1,0 +1,307 @@
+/* Push, pull, legs: the week strip, the TriCon rep graph and the three session
+   cards. Colours come from assets/css/tokens.css: Push warm, Pull cool, Legs
+   red. The rep graph draws itself in a 10 s loop (static under reduced motion). */
+.entry--writing {
+  --ppl-push: var(--eyebrow-warm);
+  --ppl-pull: var(--eyebrow-cool);
+  --ppl-legs: oklch(0.72 0.13 27); /* a lighter brand red, readable as text */
+  --ppl-rest: var(--text-low-2);
+}
+.prose > .ppl-week,
+.prose > .ppl-rep,
+.prose > .ppl-plan {
+  margin-top: 36px;
+}
+.prose > .ppl-week + *,
+.prose > .ppl-rep + *,
+.prose > .ppl-plan + * {
+  margin-top: 36px;
+}
+.ppl-week figcaption,
+.ppl-rep figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-low);
+}
+
+/* ----- The week ----- */
+.prose .ppl-week__days {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.prose .ppl-week__days li + li {
+  margin-top: 0;
+}
+.ppl-day {
+  --c: var(--ppl-rest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 2px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline-soft);
+  background: var(--surface);
+}
+.ppl-day--push { --c: var(--ppl-push); }
+.ppl-day--pull { --c: var(--ppl-pull); }
+.ppl-day--legs { --c: var(--ppl-legs); }
+.ppl-day:not(.ppl-day--rest) {
+  border-color: color-mix(in oklch, var(--c) 45%, transparent);
+  background: color-mix(in oklch, var(--c) 12%, transparent);
+}
+.ppl-day__d {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-low);
+}
+.ppl-day__w {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c);
+}
+.ppl-day--rest .ppl-day__w {
+  font-weight: 400;
+}
+@media (max-width: 480px) {
+  .prose .ppl-week__days {
+    gap: 4px;
+  }
+  .ppl-day__w {
+    font-size: 13px;
+  }
+}
+
+/* ----- One TriCon rep ----- */
+.ppl-rep {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline-soft);
+  background: var(--surface);
+}
+.ppl-rep__graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ppl-rep__axis {
+  stroke: var(--hairline-soft);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+.ppl-rep__ghost {
+  fill: none;
+  stroke: #26262c;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ppl-rep__seg {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+.ppl-rep__seg--lower { stroke: var(--ppl-pull); }
+.ppl-rep__seg--hold { stroke: var(--ppl-push); }
+.ppl-rep__seg--drive { stroke: var(--ppl-legs); }
+
+.prose .ppl-rep__phases {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.prose .ppl-rep__phases li + li {
+  margin-top: 0;
+}
+.ppl-phase {
+  --c: var(--ppl-pull);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-radius: 12px;
+  border-top: 3px solid var(--c);
+  background: rgba(255, 255, 255, 0.03);
+  line-height: 1.45;
+}
+.ppl-phase--hold { --c: var(--ppl-push); }
+.ppl-phase--drive { --c: var(--ppl-legs); }
+.ppl-phase__tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.ppl-phase__name {
+  font-size: 20px;
+}
+.ppl-phase__why {
+  font-size: 15px;
+  color: var(--text-mid);
+}
+@media (max-width: 640px) {
+  .ppl-rep {
+    padding: 16px;
+  }
+  .prose .ppl-rep__phases {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* The loop: lower (0–30%), hold (30–80%), drive (80–90%), rest. Each phase
+   card lights while its segment draws. */
+@media (prefers-reduced-motion: no-preference) {
+  .ppl-rep__seg {
+    animation: 10s linear infinite;
+  }
+  .ppl-rep__seg--lower { animation-name: ppl-lower; }
+  .ppl-rep__seg--hold { animation-name: ppl-hold; }
+  .ppl-rep__seg--drive { animation-name: ppl-drive; }
+  .ppl-phase {
+    animation: 10s linear infinite;
+    transition: none;
+  }
+  .ppl-phase--lower { animation-name: ppl-on-lower; }
+  .ppl-phase--hold { animation-name: ppl-on-hold; }
+  .ppl-phase--drive { animation-name: ppl-on-drive; }
+}
+@keyframes ppl-lower {
+  0% { stroke-dashoffset: 1; }
+  30%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ppl-hold {
+  0%, 30% { stroke-dashoffset: 1; }
+  80%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ppl-drive {
+  0%, 80% { stroke-dashoffset: 1; }
+  90%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ppl-on-lower {
+  0%, 29.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  30%, 100% { background: rgba(255, 255, 255, 0.03); }
+}
+@keyframes ppl-on-hold {
+  0%, 29.9% { background: rgba(255, 255, 255, 0.03); }
+  30%, 79.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  80%, 100% { background: rgba(255, 255, 255, 0.03); }
+}
+@keyframes ppl-on-drive {
+  0%, 79.9% { background: rgba(255, 255, 255, 0.03); }
+  80%, 92% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  92.1%, 100% { background: rgba(255, 255, 255, 0.03); }
+}
+
+/* ----- The three sessions: side by side on wide screens, wider than the
+   reading column; stacked below 960px. ----- */
+.ppl-plan {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 960px) {
+  .ppl-plan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(1040px, 100vw - 64px);
+    margin-inline: calc((100% - min(1040px, 100vw - 64px)) / 2);
+  }
+}
+.ppl-card {
+  --c: var(--ppl-push);
+  padding: 22px 22px 18px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklch, var(--c) 35%, transparent);
+  background:
+    radial-gradient(120% 60% at 100% 0%, color-mix(in oklch, var(--c) 14%, transparent), transparent 70%),
+    var(--surface);
+}
+.ppl-card--pull { --c: var(--ppl-pull); }
+.ppl-card--legs { --c: var(--ppl-legs); }
+.ppl-card__n {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+.prose .ppl-card__title {
+  margin-top: 4px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.ppl-card__muscles {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--text-mid);
+}
+.prose .ppl-ex {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  counter-reset: ppl;
+}
+.prose .ppl-ex li {
+  counter-increment: ppl;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline-soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.ppl-ex li::before {
+  content: counter(ppl, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-low-2);
+}
+.ppl-ex__dose {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--text-low);
+}
+.ppl-ex .is-tricon .ppl-ex__dose {
+  color: var(--c);
+}
+.ppl-chip {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--c) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  vertical-align: 1px;
+  color: var(--c);
+}
+
+/* ----- The small print ----- */
+.prose .ppl-note {
+  margin-top: 40px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--hairline-hover);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-low);
+}

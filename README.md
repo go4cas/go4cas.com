@@ -24,7 +24,7 @@ The build fails with a list of every problem if a file doesn't match it.
 | --- | --- | --- |
 | World hub | `title`, `summary`, `creed`, `feed` | |
 | Section intro | `title`, `summary` | |
-| Writing | `title`, `summary`, `date` | `updated`, `tags`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
+| Writing | `title`, `summary`, `date` (unless `soon`) | `updated`, `tags`, `featured`, `image`, `draft`, `soon`, `layout`, `styles`, `scripts` |
 | Projects | `title`, `summary`, `status` (see below) | `launch`, `logo`, `year`, `stack`, `links` (`repo`, `site`, `docs`), `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 | Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 
@@ -52,5 +52,10 @@ The build fails with a list of every problem if a file doesn't match it.
   and `styles: ["x.css"]` / `scripts: ["x.js"]` link files from the entry's folder on that
   page only (scripts are deferred). The body is raw HTML, so keep it one block with no blank
   lines. Example: `content/work/writing/how-i-build/`.
+- `soon: true` announces a piece before it's written: it's listed first, reading
+  "Coming soon …" where the date would be, with no link, no page and no feed item.
+  To publish it, write the body, add `date` and remove `soon`.
+- `styles` / `scripts` also work on a normal (Markdown) entry, for a piece that wants a
+  few bespoke visuals inside its prose. Example: `content/life/writing/push-pull-legs/`.
 - Writing shows a reading time (words / 220, rounded up, at least 1 minute), worked out
   at build time.

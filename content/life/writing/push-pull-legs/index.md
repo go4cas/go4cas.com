@@ -1,0 +1,131 @@
+---
+title: "Push, pull, legs: how I train"
+summary: "Three days a week, one simple split, and every set run on the TriCon method: lower slowly, hold, drive."
+date: 2026-12-01
+tags: ["training", "lifting"]
+featured: true
+styles: ["ppl.css"]
+# The visuals are raw HTML blocks styled by ppl.css. Keep each block free of
+# blank lines (a blank line hands the rest back to Markdown).
+---
+
+I train three days a week. Not five, not six. Three sessions, each with one job,
+and enough rest between them that I come back stronger instead of just more tired.
+
+## The split
+
+Push, pull, legs (PPL) splits the body by what the muscles do:
+
+- **Push**: chest, shoulders and triceps. Everything that pushes weight away.
+- **Pull**: back and biceps. Everything that pulls it in.
+- **Legs**: quads, hamstrings, glutes and calves.
+
+Each group gets one hard session a week and a full week to recover. The sessions
+barely overlap, so shoulders that are tired from Push don't hold back Pull.
+
+<figure class="ppl-week">
+<ol class="ppl-week__days" aria-label="A typical week">
+<li class="ppl-day ppl-day--push"><span class="ppl-day__d">Mon</span><span class="ppl-day__w">Push</span></li>
+<li class="ppl-day ppl-day--rest"><span class="ppl-day__d">Tue</span><span class="ppl-day__w">Rest</span></li>
+<li class="ppl-day ppl-day--pull"><span class="ppl-day__d">Wed</span><span class="ppl-day__w">Pull</span></li>
+<li class="ppl-day ppl-day--rest"><span class="ppl-day__d">Thu</span><span class="ppl-day__w">Rest</span></li>
+<li class="ppl-day ppl-day--legs"><span class="ppl-day__d">Fri</span><span class="ppl-day__w">Legs</span></li>
+<li class="ppl-day ppl-day--rest"><span class="ppl-day__d">Sat</span><span class="ppl-day__w">Rest</span></li>
+<li class="ppl-day ppl-day--rest"><span class="ppl-day__d">Sun</span><span class="ppl-day__w">Rest</span></li>
+</ol>
+<figcaption>A typical week. Rest days are active: walking, stretching, foam rolling, light mobility.</figcaption>
+</figure>
+
+## The method: TriCon
+
+The split decides what I train. TriCon decides how. It's a method from coach
+Gary at [Alpha Maker Coach](https://alphamakercoach.com), written for men who
+have been lifting long enough to have opinions about their joints.
+
+The idea is simple: a muscle can contract three ways, so work all three in the
+same set.
+
+<figure class="ppl-rep">
+<svg class="ppl-rep__graph" viewBox="0 0 900 190" aria-hidden="true" focusable="false">
+<line class="ppl-rep__axis" x1="20" y1="30" x2="880" y2="30" />
+<line class="ppl-rep__axis" x1="20" y1="160" x2="880" y2="160" />
+<path class="ppl-rep__ghost" d="M20 30 C130 30 210 160 320 160 L790 160 C830 160 845 30 880 30" />
+<path class="ppl-rep__seg ppl-rep__seg--lower" pathLength="1" d="M20 30 C130 30 210 160 320 160" />
+<path class="ppl-rep__seg ppl-rep__seg--hold" pathLength="1" d="M320 160 L790 160" />
+<path class="ppl-rep__seg ppl-rep__seg--drive" pathLength="1" d="M790 160 C830 160 845 30 880 30" />
+</svg>
+<ol class="ppl-rep__phases">
+<li class="ppl-phase ppl-phase--lower"><span class="ppl-phase__tag">Eccentric</span><strong class="ppl-phase__name">Lower slowly</strong><span class="ppl-phase__why">A controlled negative builds strength and is kind to the joints.</span></li>
+<li class="ppl-phase ppl-phase--hold"><span class="ppl-phase__tag">Isometric · 5 s</span><strong class="ppl-phase__name">Hold</strong><span class="ppl-phase__why">Stop and hold under load: tension without movement, and steadier joints.</span></li>
+<li class="ppl-phase ppl-phase--drive"><span class="ppl-phase__tag">Concentric</span><strong class="ppl-phase__name">Drive</strong><span class="ppl-phase__why">Move the weight with intent. This is where power and size come from.</span></li>
+</ol>
+<figcaption>One TriCon rep, drawn as time under tension.</figcaption>
+</figure>
+
+The result is a lot of time under tension with weights that don't need to be
+heavy. Yes, the creed says lift heavy. TriCon makes a moderate weight feel heavy,
+and control does the work that load used to. I leave the gym worked, not wrecked.
+
+## The sessions
+
+The TriCon programme is written as four days: push, pull, legs and an
+upper-body circuit. I run it as three and leave the circuit out. Lifts marked
+TriCon are 9 reps with 5-second holds; the rest are straight sets.
+
+<div class="ppl-plan">
+<section class="ppl-card ppl-card--push" aria-labelledby="ppl-push">
+<p class="ppl-card__n">Day 1</p>
+<h3 class="ppl-card__title" id="ppl-push">Push</h3>
+<p class="ppl-card__muscles">Chest · shoulders · triceps</p>
+<ol class="ppl-ex">
+<li><span class="ppl-ex__name">Incline dumbbell press</span><span class="ppl-ex__dose">3 × 8–10</span></li>
+<li class="is-tricon"><span class="ppl-ex__name">Cable fly, high to low <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+<li><span class="ppl-ex__name">Flat dumbbell press</span><span class="ppl-ex__dose">3 × 10–12</span></li>
+<li class="is-tricon"><span class="ppl-ex__name">Lateral raise <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+<li><span class="ppl-ex__name">Dumbbell overhead press</span><span class="ppl-ex__dose">2 × 12–15</span></li>
+<li><span class="ppl-ex__name">Rope triceps pressdown</span><span class="ppl-ex__dose">2 × 12–15</span></li>
+<li><span class="ppl-ex__name">Dumbbell skullcrusher</span><span class="ppl-ex__dose">2 × 10–12</span></li>
+</ol>
+</section>
+<section class="ppl-card ppl-card--pull" aria-labelledby="ppl-pull">
+<p class="ppl-card__n">Day 2</p>
+<h3 class="ppl-card__title" id="ppl-pull">Pull</h3>
+<p class="ppl-card__muscles">Back · biceps · traps</p>
+<ol class="ppl-ex">
+<li class="is-tricon"><span class="ppl-ex__name">Lat pulldown <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+<li class="is-tricon"><span class="ppl-ex__name">Seated cable row <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+<li><span class="ppl-ex__name">Chest-supported dumbbell row</span><span class="ppl-ex__dose">2 × 10–12</span></li>
+<li><span class="ppl-ex__name">Dumbbell curl</span><span class="ppl-ex__dose">2 × 10–12</span></li>
+<li><span class="ppl-ex__name">Incline dumbbell curl</span><span class="ppl-ex__dose">2 × 10</span></li>
+<li class="is-tricon"><span class="ppl-ex__name">Dumbbell shrug <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+</ol>
+</section>
+<section class="ppl-card ppl-card--legs" aria-labelledby="ppl-legs">
+<p class="ppl-card__n">Day 3</p>
+<h3 class="ppl-card__title" id="ppl-legs">Legs</h3>
+<p class="ppl-card__muscles">Quads · hamstrings · glutes · calves</p>
+<ol class="ppl-ex">
+<li><span class="ppl-ex__name">Romanian deadlift</span><span class="ppl-ex__dose">3 × 10–12</span></li>
+<li class="is-tricon"><span class="ppl-ex__name">Leg press <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+<li><span class="ppl-ex__name">Dumbbell reverse lunge</span><span class="ppl-ex__dose">2 × 12 a leg</span></li>
+<li class="is-tricon"><span class="ppl-ex__name">Hamstring curl <span class="ppl-chip">TriCon</span></span><span class="ppl-ex__dose">3 × 9</span></li>
+<li><span class="ppl-ex__name">Glute bridge or hip thrust</span><span class="ppl-ex__dose">3 × 15</span></li>
+<li><span class="ppl-ex__name">Standing calf raise</span><span class="ppl-ex__dose">3 × 15–20</span></li>
+</ol>
+</section>
+</div>
+
+When there's time left at the end of a session, I finish with core: hanging leg
+raises, Russian twists and planks.
+
+## Keep score, then change it up
+
+Every session goes in a log: the weight, the reps, the sets, and how I
+recovered. Progress you don't write down is progress you're guessing at.
+
+Every 30 days or so I switch something up, like a new exercise or a different
+angle, so the body keeps getting a reason to adapt. Same split, fresh stimulus.
+
+Three days, three jobs, one method. It fits around the work instead of fighting it.
+
+<p class="ppl-note">This is what works for me, not medical or training advice. If you're new to lifting or working around an injury, check with a doctor or a qualified coach first.</p>
