@@ -162,7 +162,7 @@
   }
 }
 
-/* The loop: explosive reps (0–20%), holds (20–52%), slow reps (52–92%), rest.
+/* The loop: explosive reps (0–10%), holds (10–46%), slow reps (46–94%), rest.
    Each phase card lights while its stretch of the line draws. */
 @media (prefers-reduced-motion: no-preference) {
   .ppl-rep__seg {
@@ -180,32 +180,32 @@
 }
 @keyframes ppl-power {
   0% { stroke-dashoffset: 1; }
-  20%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  10%, 96% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes ppl-hold {
-  0%, 20% { stroke-dashoffset: 1; }
-  52%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  0%, 10% { stroke-dashoffset: 1; }
+  46%, 96% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes ppl-slow {
-  0%, 52% { stroke-dashoffset: 1; }
-  92%, 96% { stroke-dashoffset: 0; opacity: 1; }
+  0%, 46% { stroke-dashoffset: 1; }
+  94%, 96% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes ppl-on-power {
-  0%, 19.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  20%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 9.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  10%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 @keyframes ppl-on-hold {
-  0%, 19.9% { background: rgba(255, 255, 255, 0.03); }
-  20%, 51.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  52%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 9.9% { background: rgba(255, 255, 255, 0.03); }
+  10%, 45.9% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  46%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 @keyframes ppl-on-slow {
-  0%, 51.9% { background: rgba(255, 255, 255, 0.03); }
-  52%, 92% { background: color-mix(in oklch, var(--c) 16%, transparent); }
-  92.1%, 100% { background: rgba(255, 255, 255, 0.03); }
+  0%, 45.9% { background: rgba(255, 255, 255, 0.03); }
+  46%, 94% { background: color-mix(in oklch, var(--c) 16%, transparent); }
+  94.1%, 100% { background: rgba(255, 255, 255, 0.03); }
 }
 
 /* ----- The three sessions: side by side on wide screens, wider than the
