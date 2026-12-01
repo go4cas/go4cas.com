@@ -2,7 +2,6 @@
 image: "card.webp"
 title: "Front Runner"
 summary: "Bar chart races from a CSV or JSON file. One HTML file, zero runtime dependencies, and it runs entirely in your browser."
-image: "screenshot.jpg"
 status: "live"
 year: 2026
 stack: ["JavaScript", "SVG", "Bun"]
