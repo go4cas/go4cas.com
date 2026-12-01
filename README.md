@@ -52,7 +52,7 @@ The build fails with a list of every problem if a file doesn't match it.
   and `styles: ["x.css"]` / `scripts: ["x.js"]` link files from the entry's folder on that
   page only (scripts are deferred). The body is raw HTML, so keep it one block with no blank
   lines. Example: `content/work/writing/how-i-build/`.
-- `soon: true` announces a piece before it's written: it's listed first, reading
+- `soon: true` announces a piece before it's written: it's listed after the written pieces, reading
   "Coming soon …" where the date would be, with no link, no page and no feed item.
   To publish it, write the body, add `date` and remove `soon`.
 - `styles` / `scripts` also work on a normal (Markdown) entry, for a piece that wants a
