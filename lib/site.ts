@@ -9,8 +9,8 @@ export const SITE_NAME = "go4cas";
 export const EMAIL = "hello@go4cas.com";
 
 /** One-line bio: the landing's intro line and the entry-page author line.
-   Wording from the Nov 2026 design handoff, pending Cas's confirmation. */
-export const BIO = "Solo builder of developer tools and AI agent infrastructure. Cape Town.";
+   Wording confirmed by Cas, 1 Dec 2026. */
+export const BIO = "Solo builder of AI and agentic tools and infrastructure. Cape Town.";
 
 /** "Launching in 2027" teaser on the Work hub, under the hero. Set to null to
    remove it. Logo: assets/img/ironstack-*.avif (360/560/880w, transparent) with
