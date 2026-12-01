@@ -25,11 +25,16 @@ const statusLabel = (entry: Entry) => {
 };
 const statusGroup = (entry: Entry) => PROJECT_STATUSES[entry.status!];
 
-/** A product logo: decorative, since the product's name sits beside it. */
-const logoImg = (entry: Entry, cls: string, size: number, eager = false) =>
-  entry.logo
-    ? `<img class="${cls}" src="${esc(entry.logo)}" alt="" width="${size}" height="${size}"${eager ? "" : ' loading="lazy"'} decoding="async" />`
-    : "";
+/** A product logo: decorative, since the product's name sits beside it.
+   Square marks sit in a size×size tile; a wide wordmark (go4cas) keeps its
+   shape at a lower height instead, so it isn't shrunk to fit a square. */
+const logoImg = (entry: Entry, cls: string, size: number, eager = false) => {
+  if (!entry.logo) return "";
+  const wide = entry.logoRatio > 1.5;
+  const h = wide ? Math.round(size / 2) : size;
+  const w = Math.round(h * entry.logoRatio);
+  return `<img class="${cls}${wide ? ` ${cls}--wide` : ""}" src="${esc(entry.logo)}" alt="" width="${w}" height="${h}"${eager ? "" : ' loading="lazy"'} decoding="async" />`;
+};
 
 const readTime = (entry: Entry) => (entry.readingTime ? `${entry.readingTime} min read` : "");
 const dot = '<span aria-hidden="true">·</span>';

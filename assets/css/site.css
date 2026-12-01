@@ -639,6 +639,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 48px; /* a wordmark or no logo still lines up with a 48px tile */
 }
 .card__logo {
   flex: none;
@@ -647,6 +648,13 @@ a:hover {
   border-radius: 12px;
   /* A faint ring, so a near-black tile still reads on the card. */
   box-shadow: 0 0 0 1px var(--hairline-soft);
+}
+/* A wordmark logo: its own shape, no tile. */
+.card__logo--wide {
+  width: auto;
+  height: 24px;
+  border-radius: 0;
+  box-shadow: none;
 }
 .card__facts {
   display: flex;
@@ -965,6 +973,12 @@ a:hover {
   height: clamp(48px, 9vw, 64px);
   border-radius: 14px;
   box-shadow: 0 0 0 1px var(--hairline-soft);
+}
+.entry__logo--wide {
+  width: auto;
+  height: clamp(24px, 4.5vw, 32px);
+  border-radius: 0;
+  box-shadow: none;
 }
 .entry__title {
   font-size: clamp(38px, 7vw, 56px);
