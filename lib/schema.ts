@@ -111,9 +111,12 @@ export const COLLECTIONS = {
     sort: "date",
     fields: {
       ...ENTRY_FIELDS,
-      date: { check: date, required: true },
+      date: { check: date }, // required, unless the piece is `soon`
       updated: { check: date },
       tags: { check: tagList },
+      // Announced but not written yet: listed as "Coming soon …" with no link,
+      // no page and no feed item. `date` is optional while it's soon.
+      soon: { check: bool },
     },
   },
   projects: {

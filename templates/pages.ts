@@ -51,7 +51,12 @@ const badge = (entry: Entry, opts: CardOpts) => {
 /** The title is a stretched link: its ::after overlay covers the whole card,
    and anything clickable inside the card sits above it. */
 const cardTitle = (entry: Entry, opts: CardOpts, cls: string, after = "") =>
-  `<h${opts.level} class="${cls}"><a class="card__link" href="${entry.route}">${esc(entry.title)}${after}</a></h${opts.level}>`;
+  entry.soon
+    ? `<h${opts.level} class="${cls}">${esc(entry.title)}</h${opts.level}>`
+    : `<h${opts.level} class="${cls}"><a class="card__link" href="${entry.route}">${esc(entry.title)}${after}</a></h${opts.level}>`;
+
+/** The label a "soon" piece wears where its date would be. */
+const soonLabel = (cls: string) => `<span class="${cls} soon">Coming soon …</span>`;
 
 /** Card image: the entry's own `image`, lazy-loaded (cards sit below the fold). */
 const cardImage = (entry: Entry, cls: string) =>
@@ -94,8 +99,10 @@ function pursuitCard(entry: Entry, opts: CardOpts): string {
 
 /** Writing in a mixed list (Featured): a compact card with its type badge. */
 function writingCard(entry: Entry, opts: CardOpts): string {
-  const meta = [entry.date ? time("meta__date", entry.date) : "", readTime(entry) ? `<span>${readTime(entry)}</span>` : ""].filter(Boolean);
-  return `        <li class="card card--writing">
+  const meta = entry.soon
+    ? [soonLabel("meta__date")]
+    : [entry.date ? time("meta__date", entry.date) : "", readTime(entry) ? `<span>${readTime(entry)}</span>` : ""].filter(Boolean);
+  return `        <li class="card card--writing${entry.soon ? " card--soon" : ""}">
           <div class="card__body">${badge(entry, opts)}
             ${cardTitle(entry, opts, "card__title")}
             <p class="card__summary">${esc(entry.summary)}</p>${meta.length ? `\n            <p class="card__meta">${meta.join(dot)}</p>` : ""}
@@ -104,15 +111,16 @@ function writingCard(entry: Entry, opts: CardOpts): string {
 }
 
 /** Writing row: date | title + summary | reading time, like a contents page.
-   Hover (or focus) adds a soft fill and "→" after the title. */
+   Hover (or focus) adds a soft fill and "→" after the title. A "soon" piece
+   reads "Coming soon …" in place of its date and isn't a link. */
 function writingRow(entry: Entry, opts: CardOpts): string {
-  return `        <li class="row">
-          ${entry.date ? time("row__date", entry.date) : "<span></span>"}
+  return `        <li class="row${entry.soon ? " row--soon" : ""}">
+          ${entry.soon ? soonLabel("row__date") : entry.date ? time("row__date", entry.date) : "<span></span>"}
           <div class="row__main">
             ${cardTitle(entry, opts, "row__title", '<span class="row__arrow" aria-hidden="true">&nbsp;→</span>')}
             <p class="row__summary">${esc(entry.summary)}</p>
           </div>
-          <span class="row__time">${readTime(entry)}</span>
+          <span class="row__time">${entry.soon ? "" : readTime(entry)}</span>
         </li>`;
 }
 
@@ -276,6 +284,8 @@ ${keepReading(entry, sectionEntries, entries)}`;
     article: true,
     image: entry.image,
     wide: true,
+    styles: entry.styles,
+    scripts: entry.scripts,
     main,
   });
 }
@@ -383,9 +393,11 @@ const nextCard = (entry: Entry, label: string, extra = "", cls = "") =>
 function keepReading(entry: Entry, sectionEntries: Entry[], entries: Entry[]): string {
   const { world, section } = entry;
   const worldLabel = WORLDS[world].label;
-  const next = sectionEntries[sectionEntries.indexOf(entry) + 1];
+  // "Soon" pieces have no page to send anyone to.
+  const readable = sectionEntries.filter((e) => !e.soon);
+  const next = readable[readable.indexOf(entry) + 1];
   const other = WORLD_KEYS.find((w) => w !== world)!;
-  const otherEntries = entries.filter((e) => e.world === other);
+  const otherEntries = entries.filter((e) => e.world === other && !e.soon);
   // Latest = newest writing; a world with no writing offers its first entry.
   const latest = otherEntries.filter((e) => e.date).sort((a, b) => b.date!.localeCompare(a.date!))[0] ?? otherEntries[0];
   const cards = [

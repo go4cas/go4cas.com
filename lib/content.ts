@@ -64,6 +64,7 @@ export interface Entry {
   updated?: string;
   readingTime?: number; // minutes, computed at build time from the body
   tags: string[];
+  soon: boolean; // announced, not written yet: listed without a link or page
   // projects
   status?: ProjectStatus;
   launch?: string; // YYYY or YYYY-MM, status "launching" only
@@ -150,6 +151,10 @@ export async function loadContent(): Promise<Content> {
     const doc = await read(rel, COLLECTIONS[section].fields, fail, { route, files });
     if (!doc) continue;
     const fm = doc.fm;
+    if (section === "writing" && fm.date == null && fm.soon !== true) {
+      fail("missing required field: date (only a `soon: true` piece can leave it out)");
+      continue;
+    }
     if (fm.launch != null && fm.status !== "launching") {
       fail('launch is only for status "launching"');
       continue;
@@ -186,6 +191,7 @@ export async function loadContent(): Promise<Content> {
       updated: fm.updated as string | undefined,
       readingTime: section === "writing" ? readingTime(doc.words) : undefined,
       tags: (fm.tags as string[]) ?? [],
+      soon: fm.soon === true,
       status: fm.status as ProjectStatus | undefined,
       launch: fm.launch == null ? undefined : String(fm.launch),
       logo: fm.logo ? `${route}/${fm.logo}` : undefined,
@@ -205,12 +211,14 @@ export async function loadContent(): Promise<Content> {
   return content;
 }
 
-/** By world and section (schema order), then newest first or by `order`, then title. */
+/** By world and section (schema order), then "soon" pieces first, then newest
+   first or by `order`, then title. */
 function compareEntries(a: Entry, b: Entry): number {
   const worldOrder = WORLD_KEYS.indexOf(a.world) - WORLD_KEYS.indexOf(b.world);
   const sections = WORLDS[a.world].sections as Section[];
   const sectionOrder = sections.indexOf(a.section) - sections.indexOf(b.section);
   if (worldOrder || sectionOrder) return worldOrder || sectionOrder;
+  if (a.soon !== b.soon) return a.soon ? -1 : 1;
   const own =
     COLLECTIONS[a.section].sort === "date"
       ? (b.date ?? "").localeCompare(a.date ?? "")

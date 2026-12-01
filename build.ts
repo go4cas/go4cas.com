@@ -43,7 +43,8 @@ for (const world of WORLD_KEYS) {
     if (sectionEntries.length || intro) {
       pages.push({ route: `/${world}/${section}`, html: list(world, section, sectionEntries, intro) });
     }
-    for (const entry of sectionEntries) {
+    // A "soon" piece is listed on its world's pages but has no page of its own yet.
+    for (const entry of sectionEntries.filter((e) => !e.soon)) {
       pages.push({ route: entry.route, html: article(entry, entries), lastmod: entry.updated ?? entry.date });
     }
   }
@@ -54,13 +55,13 @@ await Promise.all(STATIC_PASSTHROUGH.map((path) => cp(path, `${DIST}/${path}`, {
 // Bun.write creates parent directories as needed.
 await Promise.all(pages.map(({ route, html }) => Bun.write(`${DIST}${route}/index.html`, html)));
 await Bun.write(`${DIST}/404.html`, notFound());
-const files = entries.flatMap((e) => e.files.map((src) => [src, `${DIST}${e.route}/${src.split("/").pop()}`]));
+const files = entries.filter((e) => !e.soon).flatMap((e) => e.files.map((src) => [src, `${DIST}${e.route}/${src.split("/").pop()}`]));
 await Promise.all(files.map(([src, dest]) => cp(src, dest)));
 
 // RSS — always emit a valid feed per world (stable URL even if empty).
 const buildDate = new Date();
 for (const world of WORLD_KEYS) {
-  const writing = entries.filter((e) => e.world === world && e.section === "writing");
+  const writing = entries.filter((e) => e.world === world && e.section === "writing" && !e.soon);
   await Bun.write(`${DIST}/${world}/writing/rss.xml`, buildFeed(hubs[world]!, writing, buildDate));
 }
 await Bun.write(`${DIST}/sitemap.xml`, buildSitemap(pages));

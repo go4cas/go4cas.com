@@ -848,6 +848,16 @@ a:hover {
   line-height: 1.5;
   color: var(--text-mid);
 }
+/* A "soon" piece: no link, no hover; "Coming soon …" in the world's accent. */
+.soon {
+  color: var(--accent, var(--text-low));
+}
+.row--soon:hover {
+  background: none;
+}
+.row--soon .row__title {
+  color: var(--text-mid);
+}
 /* Mobile: stack date and reading time on one meta line above the title. */
 @media (max-width: 700px) {
   .row {
