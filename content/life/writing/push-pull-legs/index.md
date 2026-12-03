@@ -53,19 +53,22 @@ isometric holds, and finishes with very slow reps.
 <figure class="ppl-rep">
 <div class="ppl-curl">
 <svg class="ppl-curl__fig" viewBox="0 0 320 340" aria-hidden="true" focusable="false">
-<g class="ppl-curl__body">
-<circle cx="150" cy="52" r="24" />
-<path d="M168 46 l8 6 -8 4" />
-<path d="M150 76 L150 92 M118 104 C118 96 124 92 132 92 L168 92 C176 92 182 96 182 104 L178 196 C178 204 172 208 164 208 L136 208 C128 208 122 204 122 196 Z" />
-<path d="M136 208 L130 270 L128 326 M164 208 L170 270 L172 326 M118 326 L138 326 M162 326 L182 326" />
+<path class="ppl-curl__body" d="M112 22 C96 16 80 14 56 16 M100 70 C88 140 86 230 94 334" />
+<path class="ppl-curl__range" d="M153 317 A128 128 0 0 0 226 95" />
+<path class="ppl-curl__skin" d="M160 190 L160 72 C163 44 148 20 124 20 C104 21 97 42 101 64 C95 104 100 146 120 190 A20 20 0 0 0 160 190 Z" />
+<g class="ppl-curl__bicep">
+<path class="ppl-curl__belly" d="M160 92 L155 92 L155 178 L160 178 C188 162 188 108 160 92 Z" />
+<path d="M160 92 C188 108 188 162 160 178" />
 </g>
-<path class="ppl-curl__range" d="M222 250 A72 72 0 0 0 174 140" />
-<path class="ppl-curl__upper" d="M160 104 L182 176" />
+<path class="ppl-curl__detail" d="M102 58 C112 84 128 98 152 104" />
 <g class="ppl-curl__fore">
-<path class="ppl-curl__arm" d="M182 176 L182 248" />
-<g class="ppl-curl__bell"><path d="M164 254 L200 254" /><rect x="154" y="242" width="10" height="24" rx="3" /><rect x="200" y="242" width="10" height="24" rx="3" /></g>
+<path class="ppl-curl__bar" d="M92 290 L190 290" />
+<rect class="ppl-curl__plate" x="80" y="266" width="14" height="48" rx="4" />
+<rect class="ppl-curl__plate" x="188" y="266" width="14" height="48" rx="4" />
+<path class="ppl-curl__skin" d="M120 190 C117 228 122 254 128 272 L154 272 C162 250 172 216 160 190" />
+<rect class="ppl-curl__skin" x="122" y="268" width="40" height="34" rx="12" />
+<path class="ppl-curl__detail" d="M150 279 h12 M150 291 h12" />
 </g>
-<circle class="ppl-curl__joint" cx="182" cy="176" r="5" />
 </svg>
 <div class="ppl-curl__track" aria-hidden="true"><span class="ppl-curl__fill"></span></div>
 </div>

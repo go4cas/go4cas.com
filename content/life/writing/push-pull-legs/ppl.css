@@ -81,13 +81,16 @@
 
 /* ----- One TriCon rep ----- */
 .ppl-rep {
+  --ppl-panel: color-mix(in srgb, #fff 2%, var(--bg-base)); /* --surface, opaque */
   padding: 24px;
   border-radius: 16px;
   border: 1px solid var(--hairline-soft);
   background: var(--surface);
 }
-/* The curl: an outline figure (side on, facing right). The forearm and
-   dumbbell rotate about the elbow; everything else stays still. */
+/* The curl: an outline of an arm (side on, facing right). The forearm,
+   hand and dumbbell rotate about the elbow; the biceps swells as it shortens.
+   Shapes are filled with the panel colour so the forearm passes behind the
+   upper arm. */
 .ppl-curl {
   max-width: 340px;
   margin: 0 auto;
@@ -97,24 +100,33 @@
   width: 100%;
   height: auto;
   fill: none;
-  stroke: var(--text-mid);
+  stroke: var(--text-hi);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.ppl-curl__upper,
-.ppl-curl__arm {
-  stroke: var(--text-hi);
-  stroke-width: 9;
+.ppl-curl__skin,
+.ppl-curl__plate {
+  fill: var(--ppl-panel);
 }
-.ppl-curl__bell {
-  stroke: var(--ppl-legs);
-  stroke-width: 5;
-}
-.ppl-curl__joint {
-  fill: var(--bg-base);
-  stroke: var(--text-hi);
+.ppl-curl__detail {
+  stroke: var(--text-mid);
   stroke-width: 3;
+}
+.ppl-curl__belly {
+  fill: var(--ppl-panel);
+  stroke: none;
+}
+.ppl-curl__body {
+  stroke: var(--text-low-2);
+  stroke-width: 3;
+}
+.ppl-curl__bar,
+.ppl-curl__plate {
+  stroke: var(--ppl-legs);
+}
+.ppl-curl__bar {
+  stroke-width: 6;
 }
 .ppl-curl__range {
   stroke: var(--hairline);
@@ -123,8 +135,13 @@
 }
 .ppl-curl__fore {
   transform-box: view-box;
-  transform-origin: 182px 176px;
+  transform-origin: 140px 190px;
   transform: rotate(-78deg); /* the hold position: the static pose */
+}
+.ppl-curl__bicep {
+  transform-box: view-box;
+  transform-origin: 160px 135px;
+  transform: scaleX(1.25);
 }
 /* Progress through the set, coloured by phase. */
 .ppl-curl__track {
@@ -196,11 +213,15 @@
 
 /* The loop (25 s, sped up from a real set): explosive reps (0–13.2%),
    holds (13.2%–52.8%), slow reps (52.8%–96.0%), a beat of rest. The
-   forearm, the progress bar and the phase cards share one clock. Generated
-   timings: change the reps by regenerating every keyframe below together. */
+   forearm, the biceps, the progress bar and the phase cards share one
+   clock. Generated timings: change the reps by regenerating every keyframe
+   below together (the biceps scale follows the forearm angle). */
 @media (prefers-reduced-motion: no-preference) {
   .ppl-curl__fore {
     animation: ppl-curl 25s ease-in-out infinite;
+  }
+  .ppl-curl__bicep {
+    animation: ppl-bicep 25s ease-in-out infinite;
   }
   .ppl-curl__fill {
     animation: ppl-progress 25s linear infinite;
@@ -236,6 +257,31 @@
   88.8% { transform: rotate(-138deg); }
   96% { transform: rotate(-6deg); }
   100% { transform: rotate(-6deg); }
+}
+@keyframes ppl-bicep {
+  0% { transform: scaleX(1); }
+  1.4% { transform: scaleX(1.45); }
+  4.4% { transform: scaleX(1); }
+  5.8% { transform: scaleX(1.45); }
+  8.8% { transform: scaleX(1); }
+  10.2% { transform: scaleX(1.45); }
+  13.2% { transform: scaleX(1); }
+  15.2% { transform: scaleX(1.25); }
+  24% { transform: scaleX(1.25); }
+  26.4% { transform: scaleX(1); }
+  28.4% { transform: scaleX(1.25); }
+  37.2% { transform: scaleX(1.25); }
+  39.6% { transform: scaleX(1); }
+  41.6% { transform: scaleX(1.25); }
+  50.4% { transform: scaleX(1.25); }
+  52.8% { transform: scaleX(1); }
+  60% { transform: scaleX(1.45); }
+  67.2% { transform: scaleX(1); }
+  74.4% { transform: scaleX(1.45); }
+  81.6% { transform: scaleX(1); }
+  88.8% { transform: scaleX(1.45); }
+  96% { transform: scaleX(1); }
+  100% { transform: scaleX(1); }
 }
 @keyframes ppl-progress {
   from { transform: scaleX(0); }
