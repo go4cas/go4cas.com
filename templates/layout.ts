@@ -3,6 +3,7 @@
 import { ICONS } from "../lib/icons.ts";
 import { COLLECTIONS, WORLDS, WORLD_KEYS, type Section, type World } from "../lib/schema.ts";
 import { esc, SITE_NAME, SITE_URL, SOCIALS } from "../lib/site.ts";
+import { PIXELATE_JS } from "../lib/pixelate.ts";
 
 /** Opens off-site links in a new tab. */
 const external = (href: string) => (href.startsWith("http") ? ' target="_blank" rel="noopener"' : "");
@@ -68,18 +69,55 @@ export interface PageParams {
   wide?: boolean; // content spans the full 1100px rail, like the header and footer
   styles?: string[]; // extra stylesheets for this page only (after site.css)
   scripts?: string[]; // extra scripts for this page only (deferred)
-  fuseTarget?: boolean; // opts in to the landing's cross-document fade (the hubs)
+  fuseTarget?: boolean; // pixelates in after the landing's fuse (the hubs)
 }
 
-/** Cross-document view transition the landing's fuse gesture crossfades into.
-   Both pages must opt in, so it is inlined on the landing and the hubs only. */
-const FUSE_TRANSITION = `
+/** The landing's fuse pixelates the home page out and sets a sessionStorage flag;
+   a hub that finds the flag starts hidden and pixelates back in through the same
+   mosaics, shrinking (lib/pixelate.ts). Inlined on the hubs only: the head part
+   hides the page before first paint, the body part runs the steps. Reduced motion
+   never sets the flag. A CSS safety net shows the page after 2s should the script
+   not finish. */
+const FUSE_TRANSITION_HEAD = `
     <style>
-      @media (prefers-reduced-motion: no-preference) {
-        @view-transition { navigation: auto; }
-        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
-      }
-    </style>`;
+      html.px-in body { opacity: 0; animation: go4-px-safety 0s 2s forwards; }
+      @keyframes go4-px-safety { to { opacity: 1; filter: none; } }
+    </style>
+    <script>
+      try {
+        if (sessionStorage.getItem("go4-px") && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("px-in");
+        sessionStorage.removeItem("go4-px");
+      } catch (e) {}
+    </script>`;
+
+const FUSE_TRANSITION_BODY = `
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        if (!root.classList.contains('px-in')) return
+        var body = document.body
+        // Pixelate-in: the landing's steps in reverse, down to near-sharp.
+        var IN_STEPS = [48, 32, 24, 16, 12, 8, 6, 4, 2]
+        var STEP_MS = 50
+      ${PIXELATE_JS}
+        var pixels = go4Pixelate(IN_STEPS)
+        function finish() {
+          body.style.filter = ''
+          body.style.opacity = ''
+          root.classList.remove('px-in')
+          pixels.remove()
+        }
+        pixels.ready.then(function () {
+          pixels.run(body, STEP_MS, function (i) {
+            if (i === 0) body.style.opacity = '1'
+          }, finish)
+        })
+        // A page restored from the back/forward cache mid-run shows as finished.
+        addEventListener('pageshow', function (e) {
+          if (e.persisted) finish()
+        })
+      })()
+    </script>`;
 
 export function layout(p: PageParams): string {
   const title = esc(`${p.title} — ${SITE_NAME}`);
@@ -128,14 +166,14 @@ ${favicons}
     <link rel="stylesheet" href="/assets/css/tokens.css" />
     <link rel="stylesheet" href="/assets/css/site.css" />${(p.styles ?? []).map((href) => `
     <link rel="stylesheet" href="${esc(href)}" />`).join("")}${(p.scripts ?? []).map((src) => `
-    <script src="${esc(src)}" defer></script>`).join("")}${p.fuseTarget ? FUSE_TRANSITION : ""}
+    <script src="${esc(src)}" defer></script>`).join("")}${p.fuseTarget ? FUSE_TRANSITION_HEAD : ""}
   </head>
   <body${p.world ? ` class="world-${p.world}"` : ""}>
 ${siteHeader(p.world, p.route)}
     <main class="page${p.wide ? " page--wide" : ""}">
 ${p.main}
     </main>
-${siteFooter()}
+${siteFooter()}${p.fuseTarget ? FUSE_TRANSITION_BODY : ""}
   </body>
 </html>
 `;
