@@ -681,6 +681,9 @@
         // as retro, ending big enough that the face is only a handful of blocks.
         var OUT_STEPS = [4, 6, 8, 12, 16, 24, 32, 48]
         var STEP_MS = 50
+        // From the click to the first pixel: the 650ms fuse slide plus a ~550ms hold
+        // on the closed face.
+        var FUSE_HOLD_MS = 1200
         var pixels
 
       {{pixelate}}
@@ -725,13 +728,14 @@
             stage.style.setProperty('--my', 0)
             stage.classList.add('fusing', 'assembled')
 
-            // As the two halves close, pixelate the fused face out (blocks growing),
-            // fade to the page background, then navigate. The flag tells the hub to
+            // Once the halves have closed (~650ms slide) and the fused face has held
+            // for a beat (FUSE_HOLD_MS), pixelate it out (blocks growing), fade to
+            // the page background, then navigate. The flag tells the hub to
             // pixelate itself back in. The mosaics are built now, during the slide.
             if (pixels) pixels.remove()
             pixels = go4Pixelate(OUT_STEPS)
             var slid = new Promise(function (resolve) {
-              setTimeout(resolve, 520)
+              setTimeout(resolve, FUSE_HOLD_MS)
             })
             Promise.all([slid, pixels.ready]).then(function () {
               pixels.run(stage, STEP_MS, function (i) {
