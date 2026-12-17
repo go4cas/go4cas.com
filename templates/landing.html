@@ -151,8 +151,9 @@
       .stage.fusing .center {
         animation: go4-fadeOut 0.3s ease forwards;
       }
-      /* Fallback fade to the page background, for browsers without cross-document
-         view transitions (those crossfade straight into the destination instead). */
+      /* Pixelate-out: after the fuse, JS steps the stage through a mosaic filter
+         (lib/pixelate.ts), growing the blocks, then fades it to the page background.
+         The hub pixelates back in (FUSE_TRANSITION_* in templates/layout.ts). */
       .stage::after {
         content: '';
         position: absolute;
@@ -161,7 +162,7 @@
         background: var(--bg-base);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.35s ease;
+        transition: opacity 0.22s ease;
       }
       .stage.fading::after {
         opacity: 1;
@@ -602,18 +603,6 @@
         }
       }
 
-      /* ----- Fuse into the hub: a cross-document view transition (the hubs opt in
-         too), crossfading the fused portrait into the destination page. ----- */
-      @media (prefers-reduced-motion: no-preference) {
-        @view-transition {
-          navigation: auto;
-        }
-        ::view-transition-old(root),
-        ::view-transition-new(root) {
-          animation-duration: 0.6s;
-        }
-      }
-
       /* ----- Reduced motion: no entrance animation, no slide, no parallax drift ----- */
       @media (prefers-reduced-motion: reduce) {
         *,
@@ -687,7 +676,14 @@
         var panels = document.querySelectorAll('a[data-world]')
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
-        var crossDocumentTransitions = 'CSSViewTransitionRule' in window
+
+        // Pixelate-out: block sizes (CSS px), one per STEP_MS. Few, chunky steps read
+        // as retro, ending big enough that the face is only a handful of blocks.
+        var OUT_STEPS = [4, 6, 8, 12, 16, 24, 32, 48]
+        var STEP_MS = 50
+        var pixels
+
+      {{pixelate}}
 
         // B. Pointer parallax — drift the two portraits in opposing directions.
         // Skipped for touch/coarse pointers and when reduced motion is requested.
@@ -718,6 +714,8 @@
               window.location.href = href
               return
             }
+            // Already on the way out: a second click doesn't restart the transition.
+            if (stage.classList.contains('fusing')) return
 
             var world = panel.getAttribute('data-world')
             status.textContent = 'Entering the ' + world + ' world…'
@@ -727,25 +725,31 @@
             stage.style.setProperty('--my', 0)
             stage.classList.add('fusing', 'assembled')
 
-            // Once the ~650ms slide has played, fade into the destination: a
-            // cross-document view transition where supported (see @view-transition),
-            // otherwise a fade to the page background before navigating.
-            setTimeout(function () {
-              if (crossDocumentTransitions) {
+            // As the two halves close, pixelate the fused face out (blocks growing),
+            // fade to the page background, then navigate. The flag tells the hub to
+            // pixelate itself back in. The mosaics are built now, during the slide.
+            if (pixels) pixels.remove()
+            pixels = go4Pixelate(OUT_STEPS)
+            var slid = new Promise(function (resolve) {
+              setTimeout(resolve, 520)
+            })
+            Promise.all([slid, pixels.ready]).then(function () {
+              pixels.run(stage, STEP_MS, function (i) {
+                if (i === OUT_STEPS.length - 2) stage.classList.add('fading')
+              }, function () {
+                try {
+                  sessionStorage.setItem('go4-px', '1')
+                } catch (err) {}
                 window.location.href = href
-                return
-              }
-              stage.classList.add('fading')
-              setTimeout(function () {
-                window.location.href = href
-              }, 350)
-            }, 700)
+              })
+            })
           })
         })
 
         // C. Reset on return — back-nav (incl. bfcache restore) shows the resting split.
         window.addEventListener('pageshow', function () {
           stage.classList.remove('assembled', 'fusing', 'fading')
+          stage.style.filter = ''
           status.textContent = ''
         })
       })()

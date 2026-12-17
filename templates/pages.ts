@@ -6,6 +6,7 @@ import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type Lin
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
+import { PIXELATE_JS } from "../lib/pixelate.ts";
 
 const RECENT_WRITING_COUNT = 5;
 
@@ -148,11 +149,13 @@ const rowList = (entries: Entry[], opts: CardOpts) =>
   `<ul class="row-list">\n${entries.map((e) => writingRow(e, opts)).join("\n")}\n          </ul>`;
 
 /** Landing page: the hand-crafted templates/landing.html, with its few pieces of
-   shared copy ({{bio}}, {{work.summary}}, {{life.creed}}, {{socials}} …) filled in. */
+   shared copy ({{bio}}, {{work.summary}}, {{life.creed}}, {{socials}} …) and the
+   pixelate transition's script ({{pixelate}}) filled in. */
 export function landing(template: string, hubs: Partial<Record<World, Hub>>): string {
   return template.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, key: string) => {
     if (key === "socials") return socialLinks("          ").trimStart();
     if (key === "bio") return esc(BIO);
+    if (key === "pixelate") return PIXELATE_JS;
     const [world, field] = key.split(".") as [World, "summary" | "creed"];
     const value = hubs[world]?.[field];
     if (value === undefined) throw new Error(`templates/landing.html: unknown placeholder {{${key}}}`);
