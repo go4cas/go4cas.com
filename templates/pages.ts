@@ -178,7 +178,7 @@ function ironStackTeaser(): string {
   return `        <aside class="teaser" aria-labelledby="teaser-title">
           <picture class="teaser__logo">
             <source type="image/avif" srcset="${srcset}" sizes="(min-width: 701px) min(420px, 55vw), calc(100vw - 98px)" />
-            <img src="/assets/img/ironstack-560.webp" width="560" height="343" alt="${esc(name)} logo: a skull between code brackets, with the tagline Forged in code" loading="lazy" decoding="async" />
+            <img src="/assets/img/ironstack-560.webp" width="560" height="339" alt="${esc(name)} logo: a skull on an anvil between code brackets, with the tagline Forged in code" loading="lazy" decoding="async" />
           </picture>
           <div class="teaser__text">
             <p class="teaser__label"><span class="teaser__pulse" aria-hidden="true"></span>${esc(label)}</p>
