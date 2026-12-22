@@ -2,7 +2,7 @@
 image: "card.webp"
 logo: "logo.svg"
 title: "go4cas.com"
-order: 7
+order: 8
 summary: "A two-world personal site built on a zero-dependency static pipeline with Bun and TypeScript."
 status: "live"
 year: 2026
