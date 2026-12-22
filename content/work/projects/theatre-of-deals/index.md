@@ -9,7 +9,7 @@ links:
   repo: "https://github.com/go4cas/theatreofdeals"
   site: "https://theatreofdeals.com/"
 logo: "logo.svg"
-order: 4
+order: 3
 ---
 
 ## The idea

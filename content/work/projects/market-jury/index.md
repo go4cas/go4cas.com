@@ -9,7 +9,7 @@ links:
   repo: "https://github.com/go4cas/market-jury"
   site: "https://jury.go4cas.com/"
 logo: "logo.svg"
-order: 3
+order: 4
 ---
 
 ## The idea
