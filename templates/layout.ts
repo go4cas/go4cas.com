@@ -69,12 +69,13 @@ export interface PageParams {
   wide?: boolean; // content spans the full 1100px rail, like the header and footer
   styles?: string[]; // extra stylesheets for this page only (after site.css)
   scripts?: string[]; // extra scripts for this page only (deferred)
-  fuseTarget?: boolean; // pixelates in after the landing's fuse (the hubs)
+  fuseTarget?: boolean; // pixelates in after a pixelate-out (the hubs, the road, project pages)
+  pixelOut?: boolean; // links marked data-px pixelate the page out before they go
 }
 
 /** The landing's fuse pixelates the home page out and sets a sessionStorage flag;
    a hub that finds the flag starts hidden and pixelates back in through the same
-   mosaics, shrinking (lib/pixelate.ts). Inlined on the hubs only: the head part
+   mosaics, shrinking (lib/pixelate.ts). Inlined on fuseTarget pages only: the head part
    hides the page before first paint, the body part runs the steps. Reduced motion
    never sets the flag. A CSS safety net shows the page after 2s should the script
    not finish. */
@@ -90,32 +91,66 @@ const FUSE_TRANSITION_HEAD = `
       } catch (e) {}
     </script>`;
 
-const FUSE_TRANSITION_BODY = `
+/** The body half: pixelate in (fuseTarget), and pixelate out for links marked
+   data-px (pixelOut), setting the same flag so the next page pixelates back in.
+   Modified clicks, reduced motion and no-JS all just follow the link. */
+const transitionBody = (pxIn: boolean, pxOut: boolean) => `
     <script>
       ;(function () {
         var root = document.documentElement
-        if (!root.classList.contains('px-in')) return
         var body = document.body
-        // Pixelate-in: the landing's steps in reverse, down to near-sharp.
-        var IN_STEPS = [48, 32, 24, 16, 12, 8, 6, 4, 2]
         var STEP_MS = 50
-      ${PIXELATE_JS}
-        var pixels = go4Pixelate(IN_STEPS)
-        function finish() {
+      ${PIXELATE_JS}${pxIn ? `
+        if (root.classList.contains('px-in')) {
+          // Pixelate-in: the landing's steps in reverse, down to near-sharp.
+          var pixelsIn = go4Pixelate([48, 32, 24, 16, 12, 8, 6, 4, 2])
+          var finishIn = function () {
+            body.style.filter = ''
+            body.style.opacity = ''
+            root.classList.remove('px-in')
+            pixelsIn.remove()
+          }
+          pixelsIn.ready.then(function () {
+            pixelsIn.run(body, STEP_MS, function (i) {
+              if (i === 0) body.style.opacity = '1'
+            }, finishIn)
+          })
+          // A page restored from the back/forward cache mid-run shows as finished.
+          addEventListener('pageshow', function (e) {
+            if (e.persisted) finishIn()
+          })
+        }` : ""}${pxOut ? `
+        // Pixelate-out: the landing's steps, blocks growing, then a fade.
+        var OUT_STEPS = [4, 6, 8, 12, 16, 24, 32, 48]
+        var leaving = false
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[data-px]')
+          if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+          e.preventDefault()
+          if (leaving) return
+          leaving = true
+          var href = a.href
+          var pixelsOut = go4Pixelate(OUT_STEPS)
+          pixelsOut.ready.then(function () {
+            body.style.transition = 'opacity 0.1s linear'
+            pixelsOut.run(body, STEP_MS, function (i) {
+              if (i === OUT_STEPS.length - 2) body.style.opacity = '0'
+            }, function () {
+              try {
+                sessionStorage.setItem('go4-px', '1')
+              } catch (err) {}
+              location.href = href
+            })
+          })
+        })
+        // Back to this page: show it whole again.
+        addEventListener('pageshow', function () {
+          leaving = false
           body.style.filter = ''
           body.style.opacity = ''
-          root.classList.remove('px-in')
-          pixels.remove()
-        }
-        pixels.ready.then(function () {
-          pixels.run(body, STEP_MS, function (i) {
-            if (i === 0) body.style.opacity = '1'
-          }, finish)
-        })
-        // A page restored from the back/forward cache mid-run shows as finished.
-        addEventListener('pageshow', function (e) {
-          if (e.persisted) finish()
-        })
+          body.style.transition = ''
+        })` : ""}
       })()
     </script>`;
 
@@ -173,7 +208,7 @@ ${siteHeader(p.world, p.route)}
     <main class="page${p.wide ? " page--wide" : ""}">
 ${p.main}
     </main>
-${siteFooter()}${p.fuseTarget ? FUSE_TRANSITION_BODY : ""}
+${siteFooter()}${p.fuseTarget || p.pixelOut ? transitionBody(!!p.fuseTarget, !!p.pixelOut) : ""}
   </body>
 </html>
 `;

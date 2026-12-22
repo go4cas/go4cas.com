@@ -1,7 +1,7 @@
 // go4cas.com static build. Run with: bun run build.ts
 //
 //   load+validate content → clean dist/ → copy static passthrough →
-//   render landing/hubs/lists/entries/404 → copy entry files →
+//   render landing/hubs/lists/entries/road/404 → copy entry files →
 //   write RSS feeds + sitemap → log summary.
 //
 // The shipped output is plain HTML/CSS/JS with zero runtime dependencies.
@@ -10,7 +10,7 @@ import { rm, cp } from "node:fs/promises";
 import { loadContent } from "./lib/content.ts";
 import { buildFeed, buildSitemap } from "./lib/feeds.ts";
 import { WORLDS, WORLD_KEYS, type Section } from "./lib/schema.ts";
-import { landing, hub, list, article, notFound } from "./templates/pages.ts";
+import { landing, hub, list, article, road, notFound } from "./templates/pages.ts";
 
 const DIST = "dist";
 
@@ -49,6 +49,8 @@ for (const world of WORLD_KEYS) {
     }
   }
 }
+// The road to Live: every project on one 3D board (templates/pages.ts road()).
+pages.push({ route: "/work/road", html: road(entries) });
 
 await rm(DIST, { recursive: true, force: true });
 await Promise.all(STATIC_PASSTHROUGH.map((path) => cp(path, `${DIST}/${path}`, { recursive: true })));

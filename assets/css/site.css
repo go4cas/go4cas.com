@@ -467,6 +467,68 @@ a:hover {
   }
 }
 
+/* ----- Road to Live teaser (Work hub, after the Iron Stack teaser) -----
+   The whole panel is one link to /work/road: a still of the 3D board beside
+   a short note. */
+.road-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  margin-top: 16px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  transition: border-color 0.25s ease;
+}
+.road-teaser:hover {
+  border-color: var(--hairline-hover);
+  text-decoration: none;
+}
+.road-teaser__img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 11 / 6;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.road-teaser__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.road-teaser__title {
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-hi);
+}
+.road-teaser__body {
+  max-width: 38ch;
+  color: var(--text-mid);
+  font-size: clamp(16px, 1.4vw, 17px);
+}
+.road-teaser__go {
+  font-weight: 500;
+  color: var(--accent);
+}
+.road-teaser:hover .road-teaser__go {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .road-teaser {
+    grid-template-columns: 1fr;
+  }
+}
+/* Projects list: the way to the road, under the intro. */
+.list-road {
+  margin-top: 22px;
+}
+
 .hub-section {
   padding-top: clamp(24px, 4vh, 40px);
 }
