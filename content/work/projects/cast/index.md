@@ -9,7 +9,7 @@ links:
   repo: "https://github.com/go4cas/cast"
   site: "https://go4cas.github.io/cast/"
 logo: "logo.svg"
-order: 6
+order: 7
 ---
 
 ## The idea

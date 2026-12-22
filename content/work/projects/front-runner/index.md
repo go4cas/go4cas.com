@@ -9,7 +9,7 @@ links:
   repo: "https://github.com/go4cas/frontrunner"
   site: "https://centered-tangle-v266.here.now/"
 logo: "logo.svg"
-order: 5
+order: 6
 ---
 
 ## The idea

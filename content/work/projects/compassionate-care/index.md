@@ -8,7 +8,7 @@ stack: ["Astro", "Bun", "TypeScript", "Pages CMS", "Cloudflare Workers", "Google
 links:
   site: "https://compassionate.co.za/"
 logo: "logo.webp"
-order: 8
+order: 9
 ---
 
 ## The brief
