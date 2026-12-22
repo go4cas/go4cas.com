@@ -13,5 +13,6 @@ export const ICONS = {
   book: svg(`width="18" height="18" ${stroke}`, `<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />`),
   grid: svg(stroke, `<rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" />`),
   pen: svg(stroke, `<path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />`),
+  road: svg(stroke, `<path d="M5 21c0-4 4-5 7-6s6-3 6-6-3-5-6-5" /><circle cx="12" cy="4" r="1.5" /><circle cx="5" cy="21" r="0.5" />`),
   compass: svg(stroke, `<circle cx="12" cy="12" r="9" /><path d="m15 9-2 6-4 2 2-6 4-2z" />`),
 };

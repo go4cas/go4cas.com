@@ -36,6 +36,11 @@ The build fails with a list of every problem if a file doesn't match it.
   in progress (exploring to launching) blue, live green, inactive (paused, archived) grey.
   A launching project can say when with `launch: 2027` or `launch: 2027-03`
   ("Launching Mar 2027"); without it, the label reads "Launching soon".
+- Every project also stands on the Road to Live (`/work/road`), a 3D board of the
+  projects by status (`assets/js/road.js`, three.js self-hosted in `assets/js/vendor/`).
+  The list under it updates on its own; the still poster, hub teaser and share card do
+  not. After a project changes status or one is added, rebuild, serve `dist/` on :8765
+  and run `node scripts/make-road-poster.mjs` to refresh them.
 - `client: true` marks work built for someone else: the card shows a "Client work" tag
   and the facts panel a "Type: Client work" row.
 - `logo` is the product's mark, a file next to the entry's `index.md` (SVG, or a small

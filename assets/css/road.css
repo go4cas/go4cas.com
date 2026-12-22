@@ -1,0 +1,411 @@
+/* The road to Live (/work/road). Linked on that page only; the hub teaser's
+   styles live in site.css. The stage shows the poster until the 3D has drawn its
+   first frame (.is-3d), then the poster fades out under the canvas. */
+.road {
+  padding: clamp(40px, 8vh, 80px) 0 64px;
+}
+.road [hidden] {
+  display: none !important;
+}
+.road__head {
+  display: grid;
+  gap: 22px;
+  max-width: 760px;
+}
+.road__head .list-intro {
+  margin: 0;
+}
+
+/* ----- Stage ----- */
+.road-stage {
+  position: relative;
+  margin-top: clamp(28px, 5vh, 44px);
+  aspect-ratio: 11 / 6;
+  max-height: 78vh;
+  min-height: 420px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: #050507;
+  isolation: isolate;
+  scroll-margin-top: 130px; /* clear the sticky header (117px on phones) */
+}
+.road-stage__poster,
+.road-stage__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.road-stage__poster img {
+  object-fit: cover;
+  transition: opacity 0.6s ease;
+}
+.road-stage__start {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 56px 20px 28px;
+  text-align: center;
+  background: linear-gradient(to top, rgba(5, 5, 7, 0.9), transparent);
+}
+.road-stage__go {
+  font-size: 16px;
+  padding: 12px 20px;
+  background: color-mix(in oklch, var(--accent) 22%, #050507);
+  backdrop-filter: blur(4px);
+}
+.road-stage__go:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+.road-stage__nogl {
+  max-width: 40ch;
+  color: var(--text-mid);
+}
+.road-stage.is-3d .road-stage__poster img {
+  opacity: 0;
+}
+.road-stage.is-3d .road-stage__start {
+  display: none;
+}
+
+/* ----- The 3D layer (built by assets/js/road.js) ----- */
+.road-3d__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: none;
+  opacity: 0;
+}
+.road-stage.is-3d .road-3d__canvas {
+  opacity: 1;
+}
+.road-3d__canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.road-3d__labels,
+.road-3d__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.road-3d__label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 5px 7px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: rgba(3, 3, 4, 0.75);
+  font: 12px/1 var(--font-mono);
+  color: var(--text-hi-2);
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.road-3d__label.is-on {
+  border-color: var(--brand-red-arrow);
+  color: var(--text-hi);
+}
+.road-3d__note {
+  position: absolute;
+  font: 12px/1.35 var(--font-mono);
+  color: var(--text-low);
+  white-space: nowrap;
+}
+.road-3d__note b {
+  display: block;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-hi-2);
+}
+.road-3d__hint {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font: 12px/1.4 var(--font-mono);
+  color: var(--text-low);
+  pointer-events: none;
+}
+.road-3d__ctl {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.road-3d__btn,
+.road-st {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: rgba(10, 10, 13, 0.85);
+  font: 500 14px/1 var(--font-sans);
+  color: var(--text-hi-2);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.road-3d__btn:hover,
+.road-st:hover {
+  border-color: var(--hairline-hover);
+}
+.road-3d__btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--text-hi);
+}
+.road-3d__btn:focus-visible,
+.road-st:focus-visible,
+.road-card__x:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.road-stage.is-poster .road-3d__hint,
+.road-stage.is-poster .road-3d__ctl {
+  display: none;
+}
+
+/* Project card */
+.road-card {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgba(8, 8, 11, 0.94);
+  backdrop-filter: blur(6px);
+}
+.road-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 28px;
+}
+.road-card__logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 8px;
+  background: #0c0c10;
+  object-fit: contain;
+}
+.road-card__title {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-hi);
+}
+.road-card__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 12px/1 var(--font-mono);
+  color: var(--text-mid);
+}
+.road-card__pill i,
+.road-st b i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.road-card__sum {
+  margin: 10px 0 14px;
+  font-size: 15px;
+  color: var(--text-mid);
+}
+.road-card__x {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  color: var(--text-low);
+  cursor: pointer;
+}
+
+/* The logic panel: the stage flow as a statechart */
+.road-logic {
+  position: absolute;
+  right: 12px;
+  top: 66px;
+  width: 300px;
+  max-height: calc(100% - 80px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: rgba(8, 8, 11, 0.94);
+  backdrop-filter: blur(6px);
+}
+.road-logic__lead {
+  margin-bottom: 10px;
+  font: 12px/1.4 var(--font-mono);
+  color: var(--text-low);
+}
+.road-st {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  line-height: 1.3;
+  background: var(--surface);
+}
+.road-st.is-on {
+  border-color: var(--brand-red-arrow);
+  background: oklch(0.52 0.17 27 / 0.14);
+}
+.road-st.is-zero {
+  opacity: 0.6;
+}
+.road-st b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.road-st__n {
+  float: right;
+  font: 12px var(--font-mono);
+  color: var(--text-low);
+}
+.road-st small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--text-low);
+}
+.road-st__arr {
+  padding: 6px 0;
+  text-align: center;
+  font: 12px/1 var(--font-mono);
+  color: var(--text-low-2);
+}
+.road-st__side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ----- The list: the same board in plain HTML ----- */
+.road-list {
+  padding-top: clamp(40px, 6vh, 56px);
+}
+.road-list__stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-top: 18px;
+}
+.road-list__stage {
+  padding: 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.road-list__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-hi);
+}
+.road-list__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.road-list__text,
+.road-list__none {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text-mid);
+}
+.road-list__none {
+  color: var(--text-low);
+}
+.road-list__projects {
+  list-style: none;
+  margin-top: 10px;
+}
+.road-list__projects a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--text-hi-2);
+}
+.road-list__projects a:hover {
+  color: var(--accent);
+}
+.road-list__logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.road-list__logo--wide {
+  width: auto;
+  height: 14px;
+}
+
+@media (max-width: 700px) {
+  .road-stage {
+    aspect-ratio: auto;
+    height: 70vh;
+    height: 70svh;
+    max-height: none;
+  }
+  .road-3d__hint {
+    display: none;
+  }
+  .road-3d__ctl {
+    left: 10px;
+    right: 10px;
+    justify-content: flex-start;
+  }
+  .road-card {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+  }
+  .road-logic {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 10px;
+    width: auto;
+    max-height: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road-stage__poster img {
+    transition: none;
+  }
+}

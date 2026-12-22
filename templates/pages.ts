@@ -2,7 +2,7 @@
 // shared entry card. Entries arrive pre-sorted from loadContent().
 
 import { layout, socialLinks } from "./layout.ts";
-import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type Section, type World } from "../lib/schema.ts";
+import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type ProjectStatus, type Section, type World } from "../lib/schema.ts";
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
@@ -189,6 +189,110 @@ function ironStackTeaser(): string {
 `;
 }
 
+/** The road poster: a still of the 3D scene (scripts/make-road-poster.ts),
+   landscape on wider screens, portrait on phones. */
+const ROAD_POSTER_W = [1100, 1600, 2200];
+const roadPoster = (cls: string, sizes: string, eager: boolean, portrait: boolean) => {
+  const set = (ext: string) => ROAD_POSTER_W.map((w) => `/assets/img/road-${w}.${ext} ${w}w`).join(", ");
+  const tall = portrait
+    ? `\n            <source media="(max-width: 700px)" type="image/avif" srcset="/assets/img/road-portrait-780.avif" width="780" height="1346" />
+            <source media="(max-width: 700px)" type="image/webp" srcset="/assets/img/road-portrait-780.webp" width="780" height="1346" />`
+    : "";
+  return `<picture class="${cls}">${tall}
+            <source type="image/avif" srcset="${set("avif")}" sizes="${sizes}" />
+            <img src="/assets/img/road-1100.webp" srcset="${set("webp")}" sizes="${sizes}" width="2200" height="1200" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+          </picture>`;
+};
+
+/** Road to Live teaser (Work hub only): a still of the road, linking to it. */
+const roadTeaser = () => `        <a class="road-teaser" href="/work/road" data-px>
+          ${roadPoster("road-teaser__img", "(min-width: 701px) min(560px, 50vw), calc(100vw - 40px)", false, false)}
+          <span class="road-teaser__text">
+            <span class="teaser__label">Play with it</span>
+            <span class="road-teaser__title">The road to Live</span>
+            <span class="road-teaser__body">Every project as a pawn on a board game road, from first pegs in the ground to open for business. Spin it round in 3D.</span>
+            <span class="road-teaser__go">See the road<span aria-hidden="true">&nbsp;→</span></span>
+          </span>
+        </a>
+`;
+
+/** Stages in road order, each with a line of board-game copy. Shared with the
+   3D scene through the page's JSON. */
+const ROAD_STAGES: Array<[ProjectStatus, string]> = [
+  ["exploring", "Pegs in the ground: is it worth building?"],
+  ["building", "Scaffold up, getting it to run."],
+  ["beta", "It works, mostly. People are trying it."],
+  ["launching", "Ribbon on, getting ready to ship."],
+  ["live", "Open for business."],
+  ["paused", "Pulled into the lay-by, on hold."],
+  ["archived", "Retired to the scrapyard."],
+];
+
+/** The road to Live (/work/road): every project as a pawn on a board game road
+   through its stages. A still poster shows first; the 3D (three.js, self-hosted,
+   ~150 KB gzipped) loads only when asked for. The list below is the same
+   picture in plain HTML: the keyboard path, and the fallback without WebGL. */
+export function road(entries: Entry[]): string {
+  const projects = entries.filter((e) => e.world === "work" && e.section === "projects" && !e.soon && e.status);
+  const data = {
+    stages: Object.fromEntries(ROAD_STAGES.map(([k, text]) => [k, { name: capitalise(k), text }])),
+    iron: IRON_STACK ? { title: IRON_STACK.name, summary: IRON_STACK.text, label: IRON_STACK.label, logo: "/assets/img/ironstack-560.webp" } : null,
+    projects: projects.map((e) => ({ slug: e.slug, title: e.title, summary: e.summary, status: e.status, label: statusLabel(e), logo: e.logo ?? null, url: e.route })),
+  };
+  // JSON in a script element: only "</" could end it early.
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const stage = ([k, text]: [ProjectStatus, string]) => {
+    const here = projects.filter((e) => e.status === k);
+    const items = here.length
+      ? `\n              <ul class="road-list__projects">${here
+          .map((e) => `\n                <li><a href="${e.route}" data-px>${logoImg(e, "road-list__logo", 28)}${esc(e.title)}</a></li>`)
+          .join("")}\n              </ul>`
+      : `\n              <p class="road-list__none">Nobody here right now.</p>`;
+    return `\n            <li class="road-list__stage">
+              <h3 class="road-list__name"><span class="road-list__dot status--${PROJECT_STATUSES[k]}" aria-hidden="true"></span>${capitalise(k)}</h3>
+              <p class="road-list__text">${esc(text)}</p>${items}
+            </li>`;
+  };
+  const main = `      <article class="road">
+        <header class="road__head">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/work">Work</a></li>
+              <li><a href="/work/projects">Projects</a></li>
+            </ol>
+          </nav>
+          <h1 class="list-title">The road to Live</h1>
+          <p class="list-intro">A board game for how my projects travel. Each one is a pawn standing at its stage, a red pawn walks the whole road on a loop, and the road ends at the next stop${IRON_STACK ? `: ${esc(IRON_STACK.name)}` : ""}.</p>
+        </header>
+        <div class="road-stage" id="road-stage">
+          ${roadPoster("road-stage__poster", "(min-width: 1140px) 1100px, calc(100vw - 40px)", true, true)}
+          <div class="road-stage__start">
+            <button class="btn btn--accent road-stage__go" id="road-go" type="button">${ICONS.road}Explore it in 3D</button>
+            <p class="road-stage__nogl" id="road-nogl" hidden>This browser can't draw the 3D road, so the stages are listed below.</p>
+          </div>
+        </div>
+        <section class="road-list" aria-labelledby="road-list-title">
+          <h2 class="section-eyebrow" id="road-list-title">Projects by stage</h2>
+          <ol class="road-list__stages">${ROAD_STAGES.map(stage).join("")}
+          </ol>
+        </section>
+        <script type="application/json" id="road-data">${json}</script>
+      </article>`;
+  return layout({
+    world: "work",
+    title: "The road to Live — Work",
+    description: "Every go4cas project as a pawn on a board game road through its stages, from Exploring to Live. Interactive 3D.",
+    route: "/work/road",
+    image: "/assets/img/og-road.jpg",
+    wide: true,
+    styles: ["/assets/css/road.css"],
+    scripts: ["/assets/js/road.js"],
+    fuseTarget: true,
+    pixelOut: true,
+    main,
+  });
+}
+
 /** World hub: hero (portrait facing the text) → featured → recent writing.
    Work puts its portrait on the right, Life on the left, so the two face each
    other. Featured entries never repeat in Recent writing; empty sections are
@@ -220,20 +324,22 @@ ${hubItem.html}
             <p class="creed">${esc(hubItem.creed)}</p>
           </div>
         </header>
-${world === "work" ? `${projectsCta()}${ironStackTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
+${world === "work" ? `${projectsCta()}${ironStackTeaser()}${roadTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
-  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, fuseTarget: true, main });
+  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, fuseTarget: true, pixelOut: world === "work", main });
 }
 
 /** Section list: optional intro, then every published entry in the section. */
 export function list(world: World, section: Section, entries: Entry[], intro?: SectionIntro): string {
   const heading = intro?.title ?? COLLECTIONS[section].label;
   const introHtml = intro ? `\n          <div class="prose list-intro">\n${intro.html}\n          </div>` : "";
+  const road = world === "work" && section === "projects";
+  const roadLink = road ? `\n          <p class="list-road"><a class="btn btn--outline" href="/work/road" data-px>${ICONS.road}See the road<span aria-hidden="true">&nbsp;→</span></a></p>` : "";
   const main = `      <div class="list">
         <header class="list-head">
-          <h1 class="list-title">${esc(heading)}</h1>${introHtml}
+          <h1 class="list-title">${esc(heading)}</h1>${introHtml}${roadLink}
         </header>
         ${section === "writing" ? rowList(entries, { level: 2 }) : cardList(entries, { level: 2 })}
       </div>`;
@@ -244,6 +350,7 @@ export function list(world: World, section: Section, entries: Entry[], intro?: S
     description: intro?.summary ?? `${COLLECTIONS[section].label} from the ${world} world of go4cas.`,
     route: `/${world}/${section}`,
     wide: true,
+    pixelOut: road,
     main,
   });
 }
@@ -298,6 +405,7 @@ ${keepReading(entry, sectionEntries, entries)}`;
     wide: true,
     styles: entry.styles,
     scripts: entry.scripts,
+    fuseTarget: isProject, // the road pixelates into project pages
     main,
   });
 }
