@@ -56,7 +56,7 @@ function siteFooter(): string {
     </footer>`;
 }
 
-const FAVICON_SIZES = [16, 32, 48, 192, 512];
+const FAVICON_SIZES = [16, 32, 48, 192];
 
 export interface PageParams {
   world?: World; // sets --accent (via body class), og:image, header section links + active world
@@ -191,7 +191,7 @@ export function layout(p: PageParams): string {
 
     <link rel="icon" href="/assets/favicon/favicon.ico" sizes="32x32" />
 ${favicons}
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
