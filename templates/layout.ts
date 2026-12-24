@@ -56,7 +56,7 @@ function siteFooter(): string {
     </footer>`;
 }
 
-const FAVICON_SIZES = [16, 32, 48, 192, 512];
+const FAVICON_SIZES = [16, 32, 48, 192];
 
 export interface PageParams {
   world?: World; // sets --accent (via body class), og:image, header section links + active world
