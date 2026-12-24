@@ -70,19 +70,6 @@ world_card() { # portrait_png  crop_offset  accent  label  outfile
 world_card "$CACHE/pro.png" 300 "$COOL" "WORK" "$OUT/og-work.jpg"
 world_card "$CACHE/per.png" 250 "$WARM" "LIFE" "$OUT/og-life.jpg"
 
-# --- Landing card: split face (human left | machine right), centred lockup over a scrim ---
-# personal fills the left half, professional the right half; a centre scrim carries the type.
-magick "$CACHE/per.png" -resize 600x -gravity North -crop 600x630+0+560 +repage "$CACHE/home-l.png"
-magick "$CACHE/pro.png" -resize 600x -gravity North -crop 600x630+0+700 +repage "$CACHE/home-r.png"
-magick -size 860x630 radial-gradient:"${SCRIM}f2"-"${SCRIM}00" "$CACHE/home-scrim.png"
-magick -background none -font "$FM" -pointsize 22 -kerning 6 -fill "$MUTED" label:'One human · Two worlds' "$CACHE/tag-c.png"
-magick -size 1200x630 xc:"$BG_E" \
-  \( "$CACHE/home-l.png" \) -gravity West -geometry +0+0 -composite \
-  \( "$CACHE/home-r.png" \) -gravity East -geometry +0+0 -composite \
-  \( "$CACHE/home-scrim.png" \) -gravity Center -geometry +0+0 -composite \
-  \( "$CACHE/wordmark.png" \) -gravity Center -geometry +0-26 -composite \
-  \( "$CACHE/tag-c.png" \) -gravity Center -geometry +0+66 -composite \
-  -quality 88 "$OUT/og-home.jpg"
-echo "  wrote $OUT/og-home.jpg"
+# The landing card (og-home.jpg) is made by scripts/make-og-home.mjs.
 
 echo "done."
