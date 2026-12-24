@@ -19,25 +19,34 @@ const OUT = new URL('../assets/icons/', import.meta.url).pathname
 const TAB = new URL('../assets/favicon/', import.meta.url).pathname
 
 // Each portrait is half a face. Mirrored and joined at the cut edge they make the
-// landing page's fused face: The Machine on the left, The Man on the right.
-// `lift` brightens the shadows, which otherwise go black at icon size.
-async function half(file, lift) {
-  const { data, info } = await sharp(IMG + file).flop().removeAlpha().raw().toBuffer({ resolveWithObject: true })
-  for (let i = 0; i < data.length; i++) data[i] = Math.round(255 * (data[i] / 255) ** (1 / lift))
-  return { input: data, raw: { width: info.width, height: info.height, channels: info.channels } }
-}
+// landing page's fused face: The Machine on the left, The Man on the right. The join is
+// already blended in the portraits (scripts/blend-portraits.mjs).
+const half = (file) => sharp(IMG + file).flop().removeAlpha().raw().toBuffer({ resolveWithObject: true })
+
+// The lifts brighten the shadows, which otherwise go black at icon size. The Machine is
+// darker and needs more, so the lift eases from one to the other across the middle of the
+// face. A step at the join would bring back a visible line.
+const EASE = 150
 
 async function fuse(machineLift, manLift) {
-  const machine = await half('me-professional.avif', machineLift)
-  const man = await half('me-personal.avif', manLift)
-  const seam = machine.raw.width
-  const png = await sharp({
-    create: { width: seam + man.raw.width, height: machine.raw.height, channels: 3, background: '#030304' },
-  })
-    .composite([{ ...machine, left: 0, top: 0 }, { ...man, left: seam, top: 0 }])
-    .png()
-    .toBuffer()
-  return { png, seam }
+  const [machine, man] = await Promise.all([half('me-professional.avif'), half('me-personal.avif')])
+  const seam = machine.info.width
+  const width = seam + man.info.width
+  const height = machine.info.height
+  const raw = { width, height, channels: 3 }
+  const data = Buffer.alloc(width * height * 3)
+  for (let x = 0; x < width; x++) {
+    const [from, fx] = x < seam ? [machine, x] : [man, x - seam]
+    const t = Math.min(1, Math.max(0, (x - seam + EASE) / (2 * EASE)))
+    const lift = machineLift + (manLift - machineLift) * t * t * (3 - 2 * t)
+    for (let y = 0; y < height; y++) {
+      for (let c = 0; c < 3; c++) {
+        const v = from.data[(y * from.info.width + fx) * 3 + c]
+        data[(y * width + x) * 3 + c] = Math.round(255 * (v / 255) ** (1 / lift))
+      }
+    }
+  }
+  return { png: await sharp(data, { raw }).png().toBuffer(), seam }
 }
 
 const crop = ({ png, seam }, { size, top }) =>
