@@ -1,11 +1,11 @@
-/* The values page (/work/values). One panel, ruled by hairlines, two rows of five
-   icon tiles. An open tile (.is-open, set by assets/js/values.js) takes room from
+/* The values page (/work/values). One panel, ruled by hairlines: icon tiles in
+   rows of 4, 2 and 4, with a logo at each end of the middle row. An open tile (.is-open, set by assets/js/values.js) takes room from
    its row, so nothing is covered and the page never moves: each row is
    always as tall as its tallest card, example included.
    Each value opens its own way; those are at the end, one block each. */
 .values {
   --pad: 24px;
-  --open: 384px; /* an open tile */
+  --open: 400px; /* an open tile */
   --icon: 64px;
   --icon-open: 44px;
   --d: 0.42s; /* how long the tile takes to open */
@@ -24,6 +24,27 @@
 .values__row {
   display: flex;
   gap: 1px;
+}
+
+/* The logos: still, quiet cells that give way like the rest of their row. */
+.values__logo {
+  flex: 1 1 0px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: var(--tile);
+  container-type: inline-size;
+}
+.values__wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 15cqi, 38px); /* 24px up: large text, so the red passes contrast */
+  line-height: 1;
+  color: var(--text-hi-2);
+}
+.values__logo img {
+  display: block;
+  width: min(74cqi, 200px);
+  height: auto;
 }
 
 /* ----- A tile ----- */
@@ -75,7 +96,7 @@
   left: calc(var(--pad) - 4px); /* the drawings sit ~4px inside their box */
   width: var(--icon-open);
   height: var(--icon-open);
-  color: var(--text-hi);
+  color: var(--brand-red);
   transition-duration: var(--d);
   transition-timing-function: var(--ease);
 }
@@ -95,12 +116,13 @@
   transition: opacity 0.25s ease calc(var(--d) * 0.4);
 }
 
+/* Brand red needs large text to pass contrast (3:1), so never below 24px. */
 .value__title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
-  color: var(--text-hi);
+  color: var(--brand-red);
 }
 .value__btn {
   border: 0;
@@ -193,12 +215,9 @@
 @media (max-width: 1000px) {
   .values {
     --pad: 18px;
-    --open: 248px;
+    --open: 272px;
     --icon: 48px;
     --icon-open: 40px;
-  }
-  .value__title {
-    font-size: 20px;
   }
   .value__desc {
     font-size: 14px;
@@ -218,6 +237,10 @@
   }
   .values__row {
     display: contents;
+  }
+  .values__logo {
+    grid-area: var(--row) / var(--col);
+    min-height: 128px;
   }
   .value {
     display: grid;
@@ -253,9 +276,6 @@
   .value__icon,
   .value__text {
     transition: none;
-  }
-  .value__title {
-    font-size: 22px;
   }
   .value__desc {
     font-size: 15px;
@@ -538,6 +558,10 @@
   }
   .values__row {
     display: contents;
+  }
+  .values__logo {
+    grid-area: auto;
+    min-height: 128px;
   }
   .value {
     grid-area: auto;
