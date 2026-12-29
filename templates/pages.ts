@@ -339,7 +339,7 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
 
 /** Values page (/<world>/values): the grid under a title and one line. */
 export function valuesPage(world: World, values: Values, entries: Entry[]): string {
-  const main = `      <div class="list">
+  const main = `      <div class="list list--values">
         <header class="list-head">
           <h1 class="list-title">${esc(values.title)}</h1>
           <p class="list-intro">${esc(values.summary)}</p>

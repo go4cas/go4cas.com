@@ -211,6 +211,62 @@
   white-space: nowrap;
 }
 
+/* Desktops: the whole page, header to footer, fits a laptop window. The open
+   card is wide and low, its icon beside the title, and the rows take up the
+   height a bigger window has to spare. */
+@media (min-width: 1001px) {
+  .list--values {
+    padding: 28px 0;
+  }
+  .list--values .list-title {
+    font-size: 40px;
+  }
+  .list--values .list-intro {
+    margin-top: 8px;
+  }
+  .values {
+    --pad: 20px;
+    --open: min(480px, 42vw);
+    --icon: 52px;
+    --icon-open: 36px;
+    margin-top: 22px;
+  }
+  .values__row {
+    min-height: clamp(0px, (100vh - 330px) / 3, 240px);
+  }
+  .values__logo img {
+    width: min(74cqi, 176px);
+  }
+  .value__text {
+    padding-top: var(--pad);
+  }
+  .value__title {
+    padding-left: calc(var(--icon-open) + 10px);
+    line-height: var(--icon-open);
+  }
+  .value__taglines {
+    margin-top: 10px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 790px) {
+  .list--values {
+    padding: 12px 0;
+  }
+  .list--values .list-title {
+    font-size: 34px;
+  }
+  .values {
+    --pad: 14px;
+    margin-top: 12px;
+  }
+  .value__desc {
+    margin-top: 4px;
+  }
+  .value__taglines {
+    margin-top: 6px;
+  }
+}
+
 /* Tablets: the same rows, tighter. Two open tiles still leave the rest visible. */
 @media (max-width: 1000px) {
   .values {
