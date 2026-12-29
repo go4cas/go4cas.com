@@ -1,5 +1,5 @@
 ---
-# The values on the Work page, in this order. `id` picks the icon and the way the
+# The Values page (/work/values), in this order. `id` picks the icon and the way the
 # card opens (lib/values.ts, assets/css/values.css), so leave it as it is.
 #
 # To add a real example to a value, give it an `example` (one or two sentences)
@@ -12,6 +12,7 @@
 #
 # A value without one shows nothing in its place.
 title: "Values"
+summary: "The ten values behind how I work. Open one and it acts out what it says."
 values:
   - id: move-fast
     title: "Move fast"

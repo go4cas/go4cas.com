@@ -1,6 +1,6 @@
-/* The values grid on the Work hub. One panel, ruled by hairlines, two rows of five
+/* The values page (/work/values). One panel, ruled by hairlines, two rows of five
    icon tiles. An open tile (.is-open, set by assets/js/values.js) takes room from
-   its row, so nothing is covered and the page below never moves: each row is
+   its row, so nothing is covered and the page never moves: each row is
    always as tall as its tallest card, example included.
    Each value opens its own way; those are at the end, one block each. */
 .values {
@@ -15,7 +15,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1px;
-  margin-top: 20px;
+  margin-top: clamp(28px, 5vh, 44px);
   overflow: hidden;
   border: 1px solid var(--hairline);
   border-radius: 16px;

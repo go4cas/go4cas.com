@@ -12,7 +12,7 @@ Everything lives under `content/`, and the path decides the URL:
 
 ```
 content/<world>/index.md                    /work, /life (world hub)
-content/<world>/values.md                   optional values grid on the hub (Work has one)
+content/<world>/values.md                   the world's values page, /work/values
 content/<world>/<section>/index.md          optional intro for /work/projects etc.
 content/<world>/<section>/<slug>.md         an entry, e.g. /work/writing/<slug>
 content/<world>/<section>/<slug>/index.md   an entry with its own files (images…)
@@ -29,7 +29,7 @@ The build fails with a list of every problem if a file doesn't match it.
 | Projects | `title`, `summary`, `status` (see below) | `launch`, `logo`, `client`, `year`, `stack`, `links` (`repo`, `site`, `docs`), `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 | Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 
-- `content/work/values.md` holds the ten values: `id`, `title`, `description` and three
+- `content/work/values.md` is the Values page: `id`, `title`, `description` and three
   `taglines` each. To give one a real example, add `example: "…"` (one or two sentences)
   and optionally `project: <slug>` to link the project it comes from. No example, nothing
   shown. The `id` picks the icon (`lib/values.ts`) and how the card opens

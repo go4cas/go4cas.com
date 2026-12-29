@@ -3,7 +3,7 @@
 // collected (not thrown one-at-a-time) so an author can fix everything in one pass.
 //
 //   <world>/index.md                    world hub
-//   <world>/values.md                   optional values grid on the hub
+//   <world>/values.md                   the world's values page
 //   <world>/<section>/index.md          optional section intro
 //   <world>/<section>/<slug>.md         entry
 //   <world>/<section>/<slug>/index.md   entry with its own files (images etc.)
@@ -44,6 +44,7 @@ export interface Hub {
 
 export interface Values {
   title: string;
+  summary: string;
   values: Value[];
 }
 
@@ -123,7 +124,7 @@ export async function loadContent(): Promise<Content> {
       continue;
     }
     if (parts.length === 2) {
-      if (section === ("values.md" as string)) {
+      if (section === ("values.md" as string) && "values" in WORLDS[world]) {
         const doc = await read(rel, VALUES_FIELDS, fail);
         if (doc) content.values[world] = doc.fm as unknown as Values;
       } else if (section !== ("index.md" as string)) fail("unexpected file (a world folder holds index.md, values.md and section folders)");

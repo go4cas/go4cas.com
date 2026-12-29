@@ -154,8 +154,9 @@ export type Section = keyof typeof COLLECTIONS;
 /** Worlds and their sections, in display order. Each world's persona (the hub
    eyebrow and the landing caption), its hub portrait (a face crop of the
    landing half-portrait, pre-cut so the hub never downloads the full-height
-   image) and its avatar (a 128px square of that crop, for the entry-page
-   author line). */
+   image), its avatar (a 128px square of that crop, for the entry-page
+   author line), and `values`: the header link to its values page, for a world
+   that has one (content/<world>/values.md). */
 export const WORLDS = {
   work: {
     label: "Work",
@@ -163,6 +164,7 @@ export const WORLDS = {
     portrait: "/assets/img/me-professional-hub.avif",
     avatar: "/assets/img/me-professional-avatar.avif",
     sections: ["projects", "writing"],
+    values: "Values",
   },
   life: {
     label: "Life",
@@ -171,7 +173,7 @@ export const WORLDS = {
     avatar: "/assets/img/me-personal-avatar.avif",
     sections: ["pursuits", "writing"],
   },
-} satisfies Record<string, { label: string; persona: string; portrait: string; avatar: string; sections: Section[] }>;
+} satisfies Record<string, { label: string; persona: string; portrait: string; avatar: string; sections: Section[]; values?: string }>;
 export type World = keyof typeof WORLDS;
 export const WORLD_KEYS = Object.keys(WORLDS) as World[];
 
@@ -189,7 +191,7 @@ export const SECTION_FIELDS: Record<string, Field> = {
   summary: { check: text, required: true },
 };
 
-/** One value on a hub's values grid. `example` (and the `project` it comes from)
+/** One value on a world's values page. `example` (and the `project` it comes from)
    is optional: without it the card shows nothing in its place. */
 export interface Value {
   id: ValueId; // picks the icon and the opening animation
@@ -219,9 +221,10 @@ const valueList: Check = (v) => {
   return problems.length ? `has problems (${problems.join("; ")})` : undefined;
 };
 
-/** content/<world>/values.md: the optional values grid on the hub. */
+/** content/<world>/values.md: the world's values page (/<world>/values). */
 export const VALUES_FIELDS: Record<string, Field> = {
-  title: { check: text, required: true }, // section heading
+  title: { check: text, required: true },
+  summary: { check: text, required: true }, // the page's intro line and meta description
   values: { check: valueList, required: true },
 };
 

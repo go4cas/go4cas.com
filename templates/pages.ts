@@ -164,9 +164,10 @@ export function landing(template: string, hubs: Partial<Record<World, Hub>>): st
   });
 }
 
-/** Work hub: the way from the hero into the full projects list. */
-const projectsCta = () => `        <p class="hub-cta">
+/** Work hub: the ways on from the hero, to the projects and the values. */
+const hubCta = () => `        <p class="hub-cta">
           <a class="btn btn--accent" href="/work/projects">${ICONS.grid}See what I'm building<span aria-hidden="true">&nbsp;→</span></a>
+          <a class="btn btn--outline" href="/work/values">${ICONS.compass}See what I stand for<span aria-hidden="true">&nbsp;→</span></a>
         </p>
 `;
 
@@ -308,7 +309,7 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
               <div class="value value--${v.id}" role="listitem" style="--col: ${(i % 2) + 1}; --row: ${Math.floor(i / 2) + 1}">
                 ${valueIcon(v.id)}
                 <div class="value__body"><div class="value__text">
-                  <h3 class="value__title"><button class="value__btn" type="button" aria-describedby="value-${v.id}">${esc(v.title)}</button></h3>
+                  <h2 class="value__title"><button class="value__btn" type="button" aria-describedby="value-${v.id}">${esc(v.title)}</button></h2>
                   <p class="value__desc" id="value-${v.id}">${esc(v.description)}</p>
                   <ul class="value__taglines">${v.taglines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${v.example ? `
                   <p class="value__example">${esc(v.example)}${link}</p>` : ""}
@@ -325,11 +326,32 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
           </div>`;
 }
 
-/** World hub: hero (portrait facing the text) → featured → values → recent writing.
+/** Values page (/<world>/values): the grid under a title and one line. */
+export function valuesPage(world: World, values: Values, entries: Entry[]): string {
+  const main = `      <div class="list">
+        <header class="list-head">
+          <h1 class="list-title">${esc(values.title)}</h1>
+          <p class="list-intro">${esc(values.summary)}</p>
+        </header>
+        ${valuesGrid(values, entries)}
+      </div>`;
+  return layout({
+    world,
+    title: `${values.title} — ${WORLDS[world].label}`,
+    description: values.summary,
+    route: `/${world}/values`,
+    wide: true,
+    styles: ["/assets/css/values.css"],
+    scripts: ["/assets/js/values.js"],
+    main,
+  });
+}
+
+/** World hub: hero (portrait facing the text) → featured → recent writing.
    Work puts its portrait on the right, Life on the left, so the two face each
    other. Featured entries never repeat in Recent writing; empty sections are
    left out, and a lone item renders as a full-width row instead of a grid. */
-export function hub(hubItem: Hub, entries: Entry[], values?: Values): string {
+export function hub(hubItem: Hub, entries: Entry[]): string {
   const { world } = hubItem;
   const { persona, portrait } = WORLDS[world];
   const featured = entries.filter((e) => e.featured);
@@ -356,8 +378,7 @@ ${hubItem.html}
             <p class="creed">${esc(hubItem.creed)}</p>
           </div>
         </header>
-${world === "work" ? `${projectsCta()}${ironStackTeaser()}${roadTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
-${values ? block(esc(values.title), valuesGrid(values, entries)) : ""}
+${world === "work" ? `${hubCta()}${ironStackTeaser()}${roadTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
@@ -369,8 +390,6 @@ ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n  
     wide: true,
     fuseTarget: true,
     pixelOut: world === "work",
-    styles: values && ["/assets/css/values.css"],
-    scripts: values && ["/assets/js/values.js"],
     main,
   });
 }
