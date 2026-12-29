@@ -19,7 +19,7 @@ const DIST = "dist";
 const STATIC_PASSTHROUGH = ["assets", "site.webmanifest"];
 
 const start = performance.now();
-const { hubs, intros, entries, draftsSkipped, errors } = await loadContent();
+const { hubs, values, intros, entries, draftsSkipped, errors } = await loadContent();
 for (const world of WORLD_KEYS) {
   if (!hubs[world]) errors.push(`✗ content/${world}/index.md is missing (it holds the world's title, creed and feed copy)`);
 }
@@ -35,7 +35,7 @@ const pages: Array<{ route: string; html: string; lastmod?: string }> = [
 for (const world of WORLD_KEYS) {
   const hubItem = hubs[world]!;
   const worldEntries = entries.filter((e) => e.world === world);
-  pages.push({ route: hubItem.route, html: hub(hubItem, worldEntries) });
+  pages.push({ route: hubItem.route, html: hub(hubItem, worldEntries, values[world]) });
 
   for (const section of WORLDS[world].sections as Section[]) {
     const sectionEntries = worldEntries.filter((e) => e.section === section);

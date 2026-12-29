@@ -4,6 +4,7 @@
 // is one entry here plus a folder under content/<world>/.
 
 import { ICONS } from "./icons.ts";
+import { VALUE_IDS, type ValueId } from "./values.ts";
 
 /** Returns an error message, or undefined when the value is valid. */
 export type Check = (value: unknown) => string | undefined;
@@ -186,6 +187,42 @@ export const HUB_FIELDS: Record<string, Field> = {
 export const SECTION_FIELDS: Record<string, Field> = {
   title: { check: text, required: true },
   summary: { check: text, required: true },
+};
+
+/** One value on a hub's values grid. `example` (and the `project` it comes from)
+   is optional: without it the card shows nothing in its place. */
+export interface Value {
+  id: ValueId; // picks the icon and the opening animation
+  title: string;
+  description: string;
+  taglines: string[];
+  example?: string;
+  project?: string; // slug of a published project in the same world
+}
+const VALUE_FIELDS: Record<keyof Value, Field> = {
+  id: { check: oneOf(...VALUE_IDS), required: true },
+  title: { check: text, required: true },
+  description: { check: text, required: true },
+  taglines: { check: (v) => textList(v) ?? ((v as string[]).length === 3 ? undefined : "must have three lines"), required: true },
+  example: { check: text },
+  project: { check: text },
+};
+const valueList: Check = (v) => {
+  if (!Array.isArray(v) || !v.length) return "must be a list of values";
+  const problems = v.flatMap((item, i) => {
+    if (!item || typeof item !== "object") return [`${i + 1}: must be a map`];
+    const own = validate(item, VALUE_FIELDS);
+    if (v.findIndex((other) => other?.id === item.id) !== i) own.push("id is used twice");
+    if (item.project != null && item.example == null) own.push("project needs an example");
+    return own.map((p) => `${item.id ?? i + 1}: ${p}`);
+  });
+  return problems.length ? `has problems (${problems.join("; ")})` : undefined;
+};
+
+/** content/<world>/values.md: the optional values grid on the hub. */
+export const VALUES_FIELDS: Record<string, Field> = {
+  title: { check: text, required: true }, // section heading
+  values: { check: valueList, required: true },
 };
 
 /** Every problem with a frontmatter block: unknown keys, missing or invalid fields. */

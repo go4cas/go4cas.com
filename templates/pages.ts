@@ -4,8 +4,9 @@
 import { layout, socialLinks } from "./layout.ts";
 import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type ProjectStatus, type Section, type World } from "../lib/schema.ts";
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
-import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
+import type { Entry, Hub, SectionIntro, Values } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
+import { valueIcon } from "../lib/values.ts";
 import { PIXELATE_JS } from "../lib/pixelate.ts";
 
 const RECENT_WRITING_COUNT = 5;
@@ -293,11 +294,42 @@ export function road(entries: Entry[]): string {
   });
 }
 
-/** World hub: hero (portrait facing the text) → featured → recent writing.
+/** Values grid (content/<world>/values.md): two rows of five icon tiles. A tile
+   opens on hover, tap or focus (assets/js/values.js) and each opens its own way
+   (assets/css/values.css). All the text is in the page and readable by a screen
+   reader whether or not the tile is open.
+   --col and --row place the tile on phones, where the rows dissolve into pairs. */
+const VALUES_PER_ROW = 5;
+function valuesGrid({ values }: Values, entries: Entry[]): string {
+  const tile = (v: Values["values"][number], i: number) => {
+    const project = v.project && entries.find((e) => e.section === "projects" && e.slug === v.project);
+    const link = project ? ` <a class="value__link" href="${project.route}">${esc(project.title)}<span aria-hidden="true">&nbsp;→</span></a>` : "";
+    return `
+              <div class="value value--${v.id}" role="listitem" style="--col: ${(i % 2) + 1}; --row: ${Math.floor(i / 2) + 1}">
+                ${valueIcon(v.id)}
+                <div class="value__body"><div class="value__text">
+                  <h3 class="value__title"><button class="value__btn" type="button" aria-describedby="value-${v.id}">${esc(v.title)}</button></h3>
+                  <p class="value__desc" id="value-${v.id}">${esc(v.description)}</p>
+                  <ul class="value__taglines">${v.taglines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${v.example ? `
+                  <p class="value__example">${esc(v.example)}${link}</p>` : ""}
+                </div></div>
+              </div>`;
+  };
+  const rows: string[] = [];
+  for (let i = 0; i < values.length; i += VALUES_PER_ROW) {
+    rows.push(`
+            <div class="values__row" role="presentation">${values.slice(i, i + VALUES_PER_ROW).map((v, j) => tile(v, i + j)).join("")}
+            </div>`);
+  }
+  return `<div class="values" id="values" role="list">${rows.join("")}
+          </div>`;
+}
+
+/** World hub: hero (portrait facing the text) → featured → values → recent writing.
    Work puts its portrait on the right, Life on the left, so the two face each
    other. Featured entries never repeat in Recent writing; empty sections are
    left out, and a lone item renders as a full-width row instead of a grid. */
-export function hub(hubItem: Hub, entries: Entry[]): string {
+export function hub(hubItem: Hub, entries: Entry[], values?: Values): string {
   const { world } = hubItem;
   const { persona, portrait } = WORLDS[world];
   const featured = entries.filter((e) => e.featured);
@@ -325,10 +357,22 @@ ${hubItem.html}
           </div>
         </header>
 ${world === "work" ? `${projectsCta()}${ironStackTeaser()}${roadTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
+${values ? block(esc(values.title), valuesGrid(values, entries)) : ""}
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
-  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, fuseTarget: true, pixelOut: world === "work", main });
+  return layout({
+    world,
+    title: hubItem.title,
+    description: hubItem.summary,
+    route: hubItem.route,
+    wide: true,
+    fuseTarget: true,
+    pixelOut: world === "work",
+    styles: values && ["/assets/css/values.css"],
+    scripts: values && ["/assets/js/values.js"],
+    main,
+  });
 }
 
 /** Section list: optional intro, then every published entry in the section. */

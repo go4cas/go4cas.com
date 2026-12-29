@@ -1,0 +1,86 @@
+---
+# The values on the Work page, in this order. `id` picks the icon and the way the
+# card opens (lib/values.ts, assets/css/values.css), so leave it as it is.
+#
+# To add a real example to a value, give it an `example` (one or two sentences)
+# and, if you like, the `project` it comes from (a folder name in projects/):
+#
+#   - id: move-fast
+#     ...
+#     example: "What happened."
+#     project: lock-in
+#
+# A value without one shows nothing in its place.
+title: "Values"
+values:
+  - id: move-fast
+    title: "Move fast"
+    description: "Momentum matters more than a perfect plan. I get a working version in front of people quickly."
+    taglines:
+      - "Done is a feature."
+      - "Ship it before it gets cold."
+      - "Fast, then right."
+  - id: iterate-often
+    title: "Iterate often"
+    description: "Nothing I build is ever finished. I let each version tell me what the next one needs."
+    taglines:
+      - "Version one is a question."
+      - "Ugly first. Beautiful later."
+      - "Ship, learn, repeat."
+  - id: innovate-early
+    title: "Innovate early"
+    description: "The best time to try an idea is before it’s obvious. I pick up new tools as they land and put them to work."
+    taglines:
+      - "Beta is my comfort zone."
+      - "If it’s stable, I’m late."
+      - "Build on the edge."
+  - id: stay-simple
+    title: "Stay simple"
+    description: "Fewer moving parts means fewer things to break. If I can’t explain it in a sentence, I cut it back until I can."
+    taglines:
+      - "Less, but working."
+      - "Zero dependencies, zero regrets."
+      - "Complexity is debt."
+  - id: spend-smart
+    title: "Spend smart"
+    description: "Every cent has to earn its place. I self-host what I can before I pay for something shiny."
+    taglines:
+      - "Free tier, full power."
+      - "Frugal by design."
+      - "Spend on what matters, skip what doesn’t."
+  - id: show-proof
+    title: "Show proof"
+    description: "A guess isn’t good enough to act on. I put the facts on the table before I fix or decide anything."
+    taglines:
+      - "Logs or it didn’t happen."
+      - "Evidence first, opinions later."
+      - "Trust, but test."
+  - id: serve-users
+    title: "Serve users"
+    description: "Every feature lands on a real person. Years in customer support taught me to build for them, not for me."
+    taglines:
+      - "Someone has to use this."
+      - "Built for humans."
+      - "Support tickets are love letters."
+  - id: automate-chores
+    title: "Automate chores"
+    description: "My time belongs on the interesting problems. If a task keeps coming back, I build something to do it for me."
+    taglines:
+      - "Boring is a bug."
+      - "Do it twice, script it once."
+      - "Work smarter, then let it work."
+  - id: sweat-details
+    title: "Sweat details"
+    description: "Working isn’t enough. I keep refining until it looks sharp, right down to the last pixel."
+    taglines:
+      - "Polish is a promise."
+      - "Craft is in the corners."
+      - "It should feel as good as it works."
+  - id: keep-learning
+    title: "Keep learning"
+    description: "Going solo means I’m the whole team. I put real time into picking up new skills and sharpening the ones I have."
+    taglines:
+      - "Student for life."
+      - "New tools, every week."
+      - "The day I stop learning, I stop building."
+---
