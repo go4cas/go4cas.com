@@ -10,7 +10,7 @@ import { rm, cp } from "node:fs/promises";
 import { loadContent } from "./lib/content.ts";
 import { buildFeed, buildSitemap } from "./lib/feeds.ts";
 import { WORLDS, WORLD_KEYS, type Section } from "./lib/schema.ts";
-import { landing, hub, list, article, road, notFound } from "./templates/pages.ts";
+import { landing, hub, list, article, road, valuesPage, notFound } from "./templates/pages.ts";
 
 const DIST = "dist";
 
@@ -19,9 +19,10 @@ const DIST = "dist";
 const STATIC_PASSTHROUGH = ["assets", "site.webmanifest"];
 
 const start = performance.now();
-const { hubs, intros, entries, draftsSkipped, errors } = await loadContent();
+const { hubs, values, intros, entries, draftsSkipped, errors } = await loadContent();
 for (const world of WORLD_KEYS) {
   if (!hubs[world]) errors.push(`✗ content/${world}/index.md is missing (it holds the world's title, creed and feed copy)`);
+  if ("values" in WORLDS[world] && !values[world]) errors.push(`✗ content/${world}/values.md is missing (the header links to its page)`);
 }
 if (errors.length) {
   console.error(`\nBuild failed — content validation errors:\n\n  ${errors.join("\n  ")}\n`);
@@ -48,6 +49,9 @@ for (const world of WORLD_KEYS) {
       pages.push({ route: entry.route, html: article(entry, entries), lastmod: entry.updated ?? entry.date });
     }
   }
+}
+for (const world of WORLD_KEYS) {
+  if (values[world]) pages.push({ route: `/${world}/values`, html: valuesPage(world, values[world], entries) });
 }
 // The road to Live: every project on one 3D board (templates/pages.ts road()).
 pages.push({ route: "/work/road", html: road(entries) });

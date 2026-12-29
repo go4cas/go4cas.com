@@ -4,6 +4,7 @@
 // is one entry here plus a folder under content/<world>/.
 
 import { ICONS } from "./icons.ts";
+import { VALUE_IDS, type ValueId } from "./values.ts";
 
 /** Returns an error message, or undefined when the value is valid. */
 export type Check = (value: unknown) => string | undefined;
@@ -153,8 +154,9 @@ export type Section = keyof typeof COLLECTIONS;
 /** Worlds and their sections, in display order. Each world's persona (the hub
    eyebrow and the landing caption), its hub portrait (a face crop of the
    landing half-portrait, pre-cut so the hub never downloads the full-height
-   image) and its avatar (a 128px square of that crop, for the entry-page
-   author line). */
+   image), its avatar (a 128px square of that crop, for the entry-page
+   author line), and `values`: the header link to its values page, for a world
+   that has one (content/<world>/values.md). */
 export const WORLDS = {
   work: {
     label: "Work",
@@ -162,6 +164,7 @@ export const WORLDS = {
     portrait: "/assets/img/me-professional-hub.avif",
     avatar: "/assets/img/me-professional-avatar.avif",
     sections: ["projects", "writing"],
+    values: "Values",
   },
   life: {
     label: "Life",
@@ -170,7 +173,7 @@ export const WORLDS = {
     avatar: "/assets/img/me-personal-avatar.avif",
     sections: ["pursuits", "writing"],
   },
-} satisfies Record<string, { label: string; persona: string; portrait: string; avatar: string; sections: Section[] }>;
+} satisfies Record<string, { label: string; persona: string; portrait: string; avatar: string; sections: Section[]; values?: string }>;
 export type World = keyof typeof WORLDS;
 export const WORLD_KEYS = Object.keys(WORLDS) as World[];
 
@@ -186,6 +189,43 @@ export const HUB_FIELDS: Record<string, Field> = {
 export const SECTION_FIELDS: Record<string, Field> = {
   title: { check: text, required: true },
   summary: { check: text, required: true },
+};
+
+/** One value on a world's values page. `example` (and the `project` it comes from)
+   is optional: without it the card shows nothing in its place. */
+export interface Value {
+  id: ValueId; // picks the icon and the opening animation
+  title: string;
+  description: string;
+  taglines: string[];
+  example?: string;
+  project?: string; // slug of a published project in the same world
+}
+const VALUE_FIELDS: Record<keyof Value, Field> = {
+  id: { check: oneOf(...VALUE_IDS), required: true },
+  title: { check: text, required: true },
+  description: { check: text, required: true },
+  taglines: { check: (v) => textList(v) ?? ((v as string[]).length === 3 ? undefined : "must have three lines"), required: true },
+  example: { check: text },
+  project: { check: text },
+};
+const valueList: Check = (v) => {
+  if (!Array.isArray(v) || !v.length) return "must be a list of values";
+  const problems = v.flatMap((item, i) => {
+    if (!item || typeof item !== "object") return [`${i + 1}: must be a map`];
+    const own = validate(item, VALUE_FIELDS);
+    if (v.findIndex((other) => other?.id === item.id) !== i) own.push("id is used twice");
+    if (item.project != null && item.example == null) own.push("project needs an example");
+    return own.map((p) => `${item.id ?? i + 1}: ${p}`);
+  });
+  return problems.length ? `has problems (${problems.join("; ")})` : undefined;
+};
+
+/** content/<world>/values.md: the world's values page (/<world>/values). */
+export const VALUES_FIELDS: Record<string, Field> = {
+  title: { check: text, required: true },
+  summary: { check: text, required: true }, // the page's intro line and meta description
+  values: { check: valueList, required: true },
 };
 
 /** Every problem with a frontmatter block: unknown keys, missing or invalid fields. */

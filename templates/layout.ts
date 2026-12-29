@@ -19,6 +19,13 @@ export function socialLinks(indent: string): string {
 const current = (href: string, route: string) =>
   route === href ? ' aria-current="page"' : route.startsWith(`${href}/`) ? ' aria-current="true"' : "";
 
+/** The link to a world's values page, after its sections. */
+const valuesLink = (world: World, route: string) => {
+  const w = WORLDS[world];
+  const href = `/${world}/values`;
+  return "values" in w ? `\n          <a class="nav-link" href="${href}"${current(href, route)}>${w.values}</a>` : "";
+};
+
 /** Site header: wordmark, the world's section links, and the Work | Life switch.
    Outside a world (landing, 404) there are no section links and no world is active. */
 function siteHeader(world: World | undefined, route: string): string {
@@ -28,7 +35,7 @@ function siteHeader(world: World | undefined, route: string): string {
           const href = `/${world}/${s}`;
           return `\n          <a class="nav-link" href="${href}"${current(href, route)}>${COLLECTIONS[s].label}</a>`;
         })
-        .join("")
+        .join("") + valuesLink(world, route)
     : "";
   const worlds = WORLD_KEYS.map(
     (w) => `\n            <a class="switch__opt switch__opt--${w}" href="/${w}"${current(`/${w}`, route)}>${WORLDS[w].label}</a>`,

@@ -3,6 +3,7 @@
 // collected (not thrown one-at-a-time) so an author can fix everything in one pass.
 //
 //   <world>/index.md                    world hub
+//   <world>/values.md                   the world's values page
 //   <world>/<section>/index.md          optional section intro
 //   <world>/<section>/<slug>.md         entry
 //   <world>/<section>/<slug>/index.md   entry with its own files (images etc.)
@@ -16,6 +17,7 @@ import {
   HUB_FIELDS,
   SECTION_FIELDS,
   SLUG_RE,
+  VALUES_FIELDS,
   WORLDS,
   WORLD_KEYS,
   validate,
@@ -23,6 +25,7 @@ import {
   type LinkKind,
   type ProjectStatus,
   type Section,
+  type Value,
   type World,
 } from "./schema.ts";
 import { esc } from "./site.ts";
@@ -37,6 +40,12 @@ export interface Hub {
   feed: string;
   html: string;
   route: string;
+}
+
+export interface Values {
+  title: string;
+  summary: string;
+  values: Value[];
 }
 
 export interface SectionIntro {
@@ -81,6 +90,7 @@ export interface Entry {
 
 export interface Content {
   hubs: Partial<Record<World, Hub>>;
+  values: Partial<Record<World, Values>>;
   intros: Map<string, SectionIntro>; // keyed "<world>/<section>"
   entries: Entry[]; // sorted: by world, section, then the collection's own order
   draftsSkipped: number;
@@ -88,7 +98,7 @@ export interface Content {
 }
 
 export async function loadContent(): Promise<Content> {
-  const content: Content = { hubs: {}, intros: new Map(), entries: [], draftsSkipped: 0, errors: [] };
+  const content: Content = { hubs: {}, values: {}, intros: new Map(), entries: [], draftsSkipped: 0, errors: [] };
   const paths = (await Array.fromAsync(new Glob("**/*").scan({ cwd: CONTENT_DIR })))
     .map((p) => p.replaceAll("\\", "/"))
     .sort();
@@ -114,7 +124,10 @@ export async function loadContent(): Promise<Content> {
       continue;
     }
     if (parts.length === 2) {
-      if (section !== ("index.md" as string)) fail("unexpected file (a world folder holds index.md and section folders)");
+      if (section === ("values.md" as string) && "values" in WORLDS[world]) {
+        const doc = await read(rel, VALUES_FIELDS, fail);
+        if (doc) content.values[world] = doc.fm as unknown as Values;
+      } else if (section !== ("index.md" as string)) fail("unexpected file (a world folder holds index.md, values.md and section folders)");
       else {
         const doc = await read(rel, HUB_FIELDS, fail);
         if (doc) content.hubs[world] = { world, ...(doc.fm as Omit<Hub, "world">), html: doc.html, route: `/${world}` };
@@ -209,6 +222,15 @@ export async function loadContent(): Promise<Content> {
 
   for (const folder of folderFiles.keys()) {
     if (!usedFolders.has(folder)) content.errors.push(`✗ ${CONTENT_DIR}/${folder}/: files without an index.md`);
+  }
+
+  // An example's project must be a page the card can link to.
+  for (const [world, { values }] of Object.entries(content.values)) {
+    for (const { id, project } of values) {
+      if (project && !content.entries.some((e) => e.world === world && e.section === "projects" && e.slug === project)) {
+        content.errors.push(`✗ ${CONTENT_DIR}/${world}/values.md: ${id}: no published project "${project}"`);
+      }
+    }
   }
 
   content.entries.sort(compareEntries);

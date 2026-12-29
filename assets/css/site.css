@@ -169,6 +169,34 @@ a:hover {
   margin-left: 0;
 }
 
+/* Phones: the world switch sits beside the wordmark, and the section links get
+   the second line to themselves. */
+@media (max-width: 600px) {
+  .site-nav {
+    display: contents;
+  }
+  .site-nav > .switch,
+  .site-nav > .switch:first-child {
+    order: 1;
+    margin-left: auto;
+  }
+  .site-head .bar {
+    justify-content: flex-start;
+    gap: 4px 0;
+  }
+  .site-head .bar:has(.nav-link)::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+  }
+  .nav-link {
+    order: 3;
+  }
+  .nav-link:not(.nav-link ~ .nav-link) {
+    margin-left: -14px; /* its text lines up with the wordmark */
+  }
+}
+
 /* ----- Hub ----- */
 .hub,
 .list {
@@ -372,8 +400,11 @@ a:hover {
 /* ----- Iron Stack teaser (Work hub, under the hero) -----
    The logo is a transparent cut-out, so it floats on the page; a faint
    brand-red glow behind it and a hairline panel tie it to the cards. */
-/* Work hub: the link to every project, between the hero and the teaser. */
+/* Work hub: links to the projects and the values, between the hero and the teaser. */
 .hub-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: clamp(8px, 2vh, 16px);
 }
 .hub-cta .btn {

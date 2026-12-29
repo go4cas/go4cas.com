@@ -4,8 +4,9 @@
 import { layout, socialLinks } from "./layout.ts";
 import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type ProjectStatus, type Section, type World } from "../lib/schema.ts";
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
-import type { Entry, Hub, SectionIntro } from "../lib/content.ts";
+import type { Entry, Hub, SectionIntro, Values } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
+import { valueIcon } from "../lib/values.ts";
 import { PIXELATE_JS } from "../lib/pixelate.ts";
 
 const RECENT_WRITING_COUNT = 5;
@@ -163,9 +164,10 @@ export function landing(template: string, hubs: Partial<Record<World, Hub>>): st
   });
 }
 
-/** Work hub: the way from the hero into the full projects list. */
-const projectsCta = () => `        <p class="hub-cta">
+/** Work hub: the ways on from the hero, to the projects and the values. */
+const hubCta = () => `        <p class="hub-cta">
           <a class="btn btn--accent" href="/work/projects">${ICONS.grid}See what I'm building<span aria-hidden="true">&nbsp;→</span></a>
+          <a class="btn btn--outline" href="/work/values">${ICONS.compass}See what I stand for<span aria-hidden="true">&nbsp;→</span></a>
         </p>
 `;
 
@@ -293,6 +295,69 @@ export function road(entries: Entry[]): string {
   });
 }
 
+/** Values grid (content/<world>/values.md): rows of 4, 2 and 4 icon tiles, the
+   middle row between the go4cas and Iron Stack logos. A tile opens on hover, tap or focus (assets/js/values.js) and each opens its own way
+   (assets/css/values.css). All the text is in the page and readable by a screen
+   reader whether or not the tile is open.
+   --col and --row place the cells on phones, where the rows dissolve into pairs
+   and the two logos make a pair of their own. */
+const VALUES_ROWS = [4, 2, 4];
+const LOGO_PAIR = 2; // on phones, the logos follow this many pairs of values
+const goLogo = `<span class="values__wordmark">go<span class="wordmark__4">4</span><span class="wordmark__cas">cas</span></span>`;
+const ironStackLogo = `<picture><source type="image/avif" srcset="/assets/img/ironstack-360.avif 360w, /assets/img/ironstack-560.avif 560w" sizes="200px" /><img src="/assets/img/ironstack-560.webp" width="560" height="339" alt="" decoding="async" /></picture>`;
+function valuesGrid({ values }: Values, entries: Entry[]): string {
+  const cell = (pair: number, i: number) => `--col: ${(i % 2) + 1}; --row: ${pair + 1}`;
+  // Decoration: both names are written out elsewhere on the site.
+  const logo = (html: string, i: number) => `
+              <div class="values__logo" role="presentation" aria-hidden="true" style="${cell(LOGO_PAIR, i)}">${html}</div>`;
+  const tile = (v: Values["values"][number], i: number) => {
+    const project = v.project && entries.find((e) => e.section === "projects" && e.slug === v.project);
+    const link = project ? ` <a class="value__link" href="${project.route}">${esc(project.title)}<span aria-hidden="true">&nbsp;→</span></a>` : "";
+    return `
+              <div class="value value--${v.id}" role="listitem" style="${cell(Math.floor(i / 2) + (i / 2 >= LOGO_PAIR ? 1 : 0), i)}">
+                ${valueIcon(v.id)}
+                <div class="value__body"><div class="value__text">
+                  <h2 class="value__title"><button class="value__btn" type="button" aria-describedby="value-${v.id}">${esc(v.title)}</button></h2>
+                  <p class="value__desc" id="value-${v.id}">${esc(v.description)}</p>
+                  <ul class="value__taglines">${v.taglines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${v.example ? `
+                  <p class="value__example">${esc(v.example)}${link}</p>` : ""}
+                </div></div>
+              </div>`;
+  };
+  const rows: string[] = [];
+  for (let i = 0; i < values.length; ) {
+    const size = VALUES_ROWS[rows.length] ?? 4;
+    const tiles = values.slice(i, i + size).map((v, j) => tile(v, i + j)).join("");
+    rows.push(`
+            <div class="values__row" role="presentation">${size === 2 ? logo(goLogo, 0) + tiles + logo(ironStackLogo, 1) : tiles}
+            </div>`);
+    i += size;
+  }
+  return `<div class="values" id="values" role="list">${rows.join("")}
+          </div>`;
+}
+
+/** Values page (/<world>/values): the grid under a title and one line. */
+export function valuesPage(world: World, values: Values, entries: Entry[]): string {
+  const main = `      <div class="list list--values">
+        <header class="list-head">
+          <h1 class="list-title">${esc(values.title)}</h1>
+          <p class="list-intro">${esc(values.summary)}</p>
+        </header>
+        ${valuesGrid(values, entries)}
+      </div>`;
+  return layout({
+    world,
+    title: `${values.title} — ${WORLDS[world].label}`,
+    description: values.summary,
+    route: `/${world}/values`,
+    wide: true,
+    styles: ["/assets/css/values.css"],
+    scripts: ["/assets/js/values.js"],
+    main,
+  });
+}
+
 /** World hub: hero (portrait facing the text) → featured → recent writing.
    Work puts its portrait on the right, Life on the left, so the two face each
    other. Featured entries never repeat in Recent writing; empty sections are
@@ -324,11 +389,20 @@ ${hubItem.html}
             <p class="creed">${esc(hubItem.creed)}</p>
           </div>
         </header>
-${world === "work" ? `${projectsCta()}${ironStackTeaser()}${roadTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
+${world === "work" ? `${hubCta()}${ironStackTeaser()}${roadTeaser()}` : ""}${featured.length ? block("Featured", cardList(featured, { level: 3, badge: true })) : ""}
 ${writing.length ? block("Recent writing", rowList(writing, { level: 3 }), `\n            <a class="more-link" href="/${world}/writing">All writing →</a>`) : ""}
       </article>`;
 
-  return layout({ world, title: hubItem.title, description: hubItem.summary, route: hubItem.route, wide: true, fuseTarget: true, pixelOut: world === "work", main });
+  return layout({
+    world,
+    title: hubItem.title,
+    description: hubItem.summary,
+    route: hubItem.route,
+    wide: true,
+    fuseTarget: true,
+    pixelOut: world === "work",
+    main,
+  });
 }
 
 /** Section list: optional intro, then every published entry in the section. */
