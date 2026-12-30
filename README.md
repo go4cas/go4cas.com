@@ -25,7 +25,7 @@ The build fails with a list of every problem if a file doesn't match it.
 | --- | --- | --- |
 | World hub | `title`, `summary`, `creed`, `feed` | |
 | Section intro | `title`, `summary` | |
-| Writing | `title`, `summary`, `date` (unless `soon`) | `updated`, `tags`, `featured`, `image`, `draft`, `soon`, `layout`, `styles`, `scripts` |
+| Writing | `title`, `summary`, `date` (unless `soon`) | `updated`, `tags`, `featured`, `image`, `draft`, `soon`, `valueIcons`, `layout`, `styles`, `scripts` |
 | Projects | `title`, `summary`, `status` (see below) | `launch`, `logo`, `client`, `year`, `stack`, `links` (`repo`, `site`, `docs`), `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 | Pursuits | `title`, `summary` | `since`, `order`, `featured`, `image`, `draft`, `layout`, `styles`, `scripts` |
 
@@ -70,6 +70,7 @@ The build fails with a list of every problem if a file doesn't match it.
 - `soon: true` announces a piece before it's written: it's listed after the written pieces, reading
   "Coming soon …" where the date would be, with no link, no page and no feed item.
   To publish it, write the body, add `date` and remove `soon`.
+- `valueIcons: true` puts the ten value icons in a small grey row above a piece's text.
 - `styles` / `scripts` also work on a normal (Markdown) entry, for a piece that wants a
   few bespoke visuals inside its prose. Example: `content/life/writing/push-pull-legs/`.
 - Writing shows a reading time (words / 220, rounded up, at least 1 minute), worked out

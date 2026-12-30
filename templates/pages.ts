@@ -6,7 +6,7 @@ import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type Lin
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro, Values } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
-import { EGG_ICON, valueIcon } from "../lib/values.ts";
+import { EGG_ICON, VALUE_IDS, valueIcon } from "../lib/values.ts";
 import { PIXELATE_JS } from "../lib/pixelate.ts";
 
 const RECENT_WRITING_COUNT = 5;
@@ -479,7 +479,7 @@ export function article(entry: Entry, entries: Entry[]): string {
           ${crumbs(entry)}
           ${entry.logo ? `<div class="entry__brand">${logoImg(entry, "entry__logo", 64, true)}<h1 class="entry__title">${esc(entry.title)}</h1></div>` : `<h1 class="entry__title">${esc(entry.title)}</h1>`}
           <p class="entry__summary">${esc(entry.summary)}</p>${metaHtml}
-        </header>${hero}`;
+        </header>${hero}${entry.valueIcons ? valueStrip : ""}`;
 
   const main = isProject
     ? projectBody(entry, head, sectionEntries.filter((e) => e !== entry))
@@ -585,6 +585,10 @@ ${entry.html}
         </div>
       </article>${more}`;
 }
+
+/** `valueIcons: true`: the ten value icons in one quiet row. Decoration only. */
+const valueStrip = `
+        <div class="value-strip" aria-hidden="true">${VALUE_IDS.map(valueIcon).join("")}</div>`;
 
 /** Tags as plain text: "Filed under a, b". */
 const filedUnder = (entry: Entry) =>
