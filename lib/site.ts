@@ -22,12 +22,12 @@ export const IRON_STACK: { name: string; label: string; text: string } | null = 
 };
 
 /** Social links, used by the landing page and every content page footer.
-   `label` is the visible text in the footer; `name` labels the landing's icon links. */
-export const SOCIALS: Array<{ icon: keyof typeof ICONS; href: string; label: string; name: string }> = [
-  { icon: "github", href: "https://github.com/go4cas", label: "GitHub", name: "GitHub — go4cas" },
-  { icon: "x", href: "https://x.com/go4cas", label: "X", name: "X — @go4cas" },
-  { icon: "instagram", href: "https://instagram.com/go4cas", label: "Instagram", name: "Instagram — @go4cas" },
-  { icon: "email", href: `mailto:${EMAIL}`, label: "Email", name: `Email — ${EMAIL}` },
+   Shown as icons only; `name` is the label screen readers announce. */
+export const SOCIALS: Array<{ icon: keyof typeof ICONS; href: string; name: string }> = [
+  { icon: "github", href: "https://github.com/go4cas", name: "GitHub — go4cas" },
+  { icon: "x", href: "https://x.com/go4cas", name: "X — @go4cas" },
+  { icon: "instagram", href: "https://instagram.com/go4cas", name: "Instagram — @go4cas" },
+  { icon: "email", href: `mailto:${EMAIL}`, name: `Email — ${EMAIL}` },
 ];
 
 /** Escape text for safe interpolation into HTML/XML text nodes and attributes. */
