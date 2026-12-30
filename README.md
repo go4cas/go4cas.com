@@ -35,6 +35,7 @@ The build fails with a list of every problem if a file doesn't match it.
   shown. The `id` picks the icon (`lib/values.ts`) and how the card opens
   (`assets/css/values.css`).
   `eggTitle` and `eggText` are the page's easter egg; remove both to remove it.
+  Each value's `egg` is its line under the egg's "Show more".
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
 - The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`).
   The creed shows on the landing and the hub only, not on entry pages.

@@ -339,17 +339,26 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
 
 /** The easter egg beside the values title: cracks open to explain the cards
    (assets/js/values.js). Hidden without scripts, when every card is open anyway. */
-const easterEgg = ({ eggTitle, eggText }: Values) =>
-  eggTitle && eggText
+const easterEgg = ({ eggTitle, eggText, values }: Values) => {
+  const told = values.filter((v) => v.egg);
+  const more = told.length
+    ? `
+              <button class="egg__more" type="button" aria-expanded="false" aria-controls="egg-list">Show more</button>
+              <dl class="egg__list" id="egg-list" hidden>${told.map((v) => `
+                <div><dt>${esc(v.title)}</dt><dd>${esc(v.egg)}</dd></div>`).join("")}
+              </dl>`
+    : "";
+  return eggTitle && eggText
     ? `
           <div class="egg">
             <button class="egg__btn" type="button" aria-expanded="false" aria-controls="egg-note" aria-label="Easter egg">${EGG_ICON}</button>
             <div class="egg__note" id="egg-note" hidden>
               <p class="egg__title">${esc(eggTitle)}</p>
-              <p class="egg__text">${esc(eggText)}</p>
+              <p class="egg__text">${esc(eggText)}</p>${more}
             </div>
           </div>`
     : "";
+};
 
 /** Values page (/<world>/values): the grid under a title and one line. */
 export function valuesPage(world: World, values: Values, entries: Entry[]): string {
