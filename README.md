@@ -34,6 +34,7 @@ The build fails with a list of every problem if a file doesn't match it.
   and optionally `project: <slug>` to link the project it comes from. No example, nothing
   shown. The `id` picks the icon (`lib/values.ts`) and how the card opens
   (`assets/css/values.css`).
+  `eggTitle` and `eggText` are the page's easter egg; remove both to remove it.
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
 - The hub's `summary` and `creed` also fill the landing page (`templates/landing.html`).
   The creed shows on the landing and the hub only, not on entry pages.

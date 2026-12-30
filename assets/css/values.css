@@ -211,6 +211,103 @@
   white-space: nowrap;
 }
 
+/* ----- The easter egg, at the far end of the title's line ----- */
+.list--values .list-head {
+  position: relative;
+}
+.egg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5; /* its note hangs over the grid */
+}
+.egg__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px; /* the egg, not its tap area, meets the grid's edge */
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-low-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease;
+}
+.egg__btn:hover {
+  color: var(--text-hi);
+}
+.egg__btn[aria-expanded="true"] {
+  color: var(--brand-red);
+}
+.egg__btn:focus-visible {
+  outline: 2px solid var(--text-hi);
+}
+.egg__icon {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 90%;
+}
+.egg__btn:hover .egg__icon {
+  animation: egg-wobble 0.7s ease-in-out;
+}
+.egg__top {
+  transform-origin: 10px 25px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.egg__btn[aria-expanded="true"] .egg__top {
+  transform: translate(-2px, -8px) rotate(-16deg);
+}
+@keyframes egg-wobble {
+  20% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
+.egg__note {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: 18px 20px;
+  border: 1px solid var(--hairline-hover);
+  border-radius: 14px;
+  background: #16161a;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+  animation: egg-note 0.3s var(--ease-ui);
+}
+@keyframes egg-note {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.egg__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-hi);
+}
+.egg__text {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-mid);
+}
+
 /* Desktops: the whole page, header to footer, fits a laptop window. The open
    card is wide and low, its icon beside the title, and the rows take up the
    height a bigger window has to spare. */
@@ -595,7 +692,8 @@
 /* ===== Without motion, or without scripts ===== */
 @media (prefers-reduced-motion: reduce) {
   .values *,
-  .values *::after {
+  .values *::after,
+  .egg * {
     animation: none !important;
     transition: none !important;
   }
@@ -607,6 +705,9 @@
 }
 /* No script to open them: every card is simply open. */
 @media (scripting: none) {
+  .egg {
+    display: none;
+  }
   .values {
     --open: 100%;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));

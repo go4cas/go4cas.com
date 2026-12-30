@@ -89,4 +89,23 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && grid.querySelector('.is-open')) show(null)
   })
+
+  // The easter egg: click cracks it, and Escape, a second click or a click
+  // anywhere else puts it back together. Hovering the cards leaves it open.
+  var egg = document.querySelector('.egg')
+  if (!egg) return
+  var eggBtn = egg.querySelector('.egg__btn')
+  var crack = function (open) {
+    eggBtn.setAttribute('aria-expanded', open)
+    egg.querySelector('.egg__note').hidden = !open
+  }
+  eggBtn.addEventListener('click', function () {
+    crack(eggBtn.getAttribute('aria-expanded') !== 'true')
+  })
+  document.addEventListener('pointerdown', function (e) {
+    if (!egg.contains(e.target)) crack(false)
+  })
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') crack(false)
+  })
 })()

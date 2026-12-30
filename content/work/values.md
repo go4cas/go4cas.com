@@ -12,7 +12,11 @@
 #
 # A value without one shows nothing in its place.
 title: "Values"
-summary: "The ten values behind how I work. Open one and it acts out what it says."
+summary: "The ten values behind how I work."
+# The easter egg beside the title, and what it says when you crack it.
+# Remove both lines to remove the egg.
+eggTitle: "You found the easter egg."
+eggText: "No two cards open the same way, because each one acts out its value. Try Automate chores, then sit back and watch."
 values:
   - id: move-fast
     title: "Move fast"

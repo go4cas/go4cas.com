@@ -45,6 +45,8 @@ export interface Hub {
 export interface Values {
   title: string;
   summary: string;
+  eggTitle?: string;
+  eggText?: string;
   values: Value[];
 }
 

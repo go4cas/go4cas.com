@@ -6,7 +6,7 @@ import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type Lin
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro, Values } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
-import { valueIcon } from "../lib/values.ts";
+import { EGG_ICON, valueIcon } from "../lib/values.ts";
 import { PIXELATE_JS } from "../lib/pixelate.ts";
 
 const RECENT_WRITING_COUNT = 5;
@@ -337,12 +337,26 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
           </div>`;
 }
 
+/** The easter egg beside the values title: cracks open to explain the cards
+   (assets/js/values.js). Hidden without scripts, when every card is open anyway. */
+const easterEgg = ({ eggTitle, eggText }: Values) =>
+  eggTitle && eggText
+    ? `
+          <div class="egg">
+            <button class="egg__btn" type="button" aria-expanded="false" aria-controls="egg-note" aria-label="Easter egg">${EGG_ICON}</button>
+            <div class="egg__note" id="egg-note" hidden>
+              <p class="egg__title">${esc(eggTitle)}</p>
+              <p class="egg__text">${esc(eggText)}</p>
+            </div>
+          </div>`
+    : "";
+
 /** Values page (/<world>/values): the grid under a title and one line. */
 export function valuesPage(world: World, values: Values, entries: Entry[]): string {
   const main = `      <div class="list list--values">
         <header class="list-head">
           <h1 class="list-title">${esc(values.title)}</h1>
-          <p class="list-intro">${esc(values.summary)}</p>
+          <p class="list-intro">${esc(values.summary)}</p>${easterEgg(values)}
         </header>
         ${valuesGrid(values, entries)}
       </div>`;

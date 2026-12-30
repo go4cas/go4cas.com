@@ -225,6 +225,8 @@ const valueList: Check = (v) => {
 export const VALUES_FIELDS: Record<string, Field> = {
   title: { check: text, required: true },
   summary: { check: text, required: true }, // the page's intro line and meta description
+  eggTitle: { check: text }, // the easter egg's popover: shown when both are set
+  eggText: { check: text },
   values: { check: valueList, required: true },
 };
 
