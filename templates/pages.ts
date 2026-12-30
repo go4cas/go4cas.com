@@ -315,9 +315,9 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
     const link = project ? ` <a class="value__link" href="${project.route}">${esc(project.title)}<span aria-hidden="true">&nbsp;→</span></a>` : "";
     return `
               <div class="value value--${v.id}" role="listitem" style="${cell(Math.floor(i / 2) + (i / 2 >= LOGO_PAIR ? 1 : 0), i)}">
+                <h2 class="value__head"><button class="value__btn" type="button" aria-describedby="value-${v.id}"><span class="value__title">${esc(v.title)}</span></button></h2>
                 ${valueIcon(v.id)}
                 <div class="value__body"><div class="value__text">
-                  <h2 class="value__title"><button class="value__btn" type="button" aria-describedby="value-${v.id}">${esc(v.title)}</button></h2>
                   <p class="value__desc" id="value-${v.id}">${esc(v.description)}</p>
                   <ul class="value__taglines">${v.taglines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${v.example ? `
                   <p class="value__example">${esc(v.example)}${link}</p>` : ""}
