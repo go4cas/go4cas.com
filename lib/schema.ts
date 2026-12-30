@@ -198,6 +198,7 @@ export interface Value {
   title: string;
   description: string;
   taglines: string[];
+  egg?: string; // how its card opens, told by the easter egg's "Show more"
   example?: string;
   project?: string; // slug of a published project in the same world
 }
@@ -206,6 +207,7 @@ const VALUE_FIELDS: Record<keyof Value, Field> = {
   title: { check: text, required: true },
   description: { check: text, required: true },
   taglines: { check: (v) => textList(v) ?? ((v as string[]).length === 3 ? undefined : "must have three lines"), required: true },
+  egg: { check: text },
   example: { check: text },
   project: { check: text },
 };
@@ -225,6 +227,8 @@ const valueList: Check = (v) => {
 export const VALUES_FIELDS: Record<string, Field> = {
   title: { check: text, required: true },
   summary: { check: text, required: true }, // the page's intro line and meta description
+  eggTitle: { check: text }, // the easter egg's popover: shown when both are set
+  eggText: { check: text },
   values: { check: valueList, required: true },
 };
 

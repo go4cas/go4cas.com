@@ -23,4 +23,8 @@ const PARTS = {
 export type ValueId = keyof typeof PARTS;
 export const VALUE_IDS = Object.keys(PARTS) as ValueId[];
 
+/** The easter egg, in the same style: a cracked egg whose top lifts off. */
+const CRACK = "M10.2 25l5.6 4 5.5-4.5 5.4 4.5 5.5-4.5 5.6.5";
+export const EGG_ICON = `<svg class="egg__icon" viewBox="0 0 48 48" aria-hidden="true"><g class="egg__top"><path d="M10.2 25C11 16 17 6 24 6s13 10 13.8 19"/><path d="${CRACK}"/></g><path d="M10.2 25c-1 10 5 17 13.8 17s14.8-7 13.8-17"/><path d="${CRACK}"/></svg>`;
+
 export const valueIcon = (id: ValueId) => `<svg class="value__icon" viewBox="0 0 48 48" aria-hidden="true">${PARTS[id]}</svg>`;

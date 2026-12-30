@@ -11,6 +11,13 @@
   --d: 0.42s; /* how long the tile takes to open */
   --ease: var(--ease-ui);
   --tile: #0a0a0c;
+  /* A closed tile centres its icon with the small title under it. */
+  --icon-top: calc(50% - var(--icon) / 2 - 13px);
+  --title-small: 0.58; /* of the open title's 24px: 14px */
+  /* Where the open title sits, and the height it takes from the text below. */
+  --title-top: calc(var(--pad) + var(--icon-open) + 18px);
+  --title-left: var(--pad);
+  --title-h: 29px;
   --ahead: calc(100% + 28px); /* how far Innovate early's spark flies */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -71,7 +78,7 @@
 }
 .value__icon {
   position: absolute;
-  top: calc(50% - var(--icon) / 2);
+  top: var(--icon-top);
   left: calc(50% - var(--icon) / 2);
   z-index: 1;
   width: var(--icon);
@@ -107,7 +114,7 @@
 /* Set at the open width even while closed, so the lines never re-wrap. */
 .value__text {
   width: var(--open);
-  padding: calc(var(--pad) + var(--icon-open) + 18px) var(--pad) var(--pad);
+  padding: calc(var(--title-top) + var(--title-h)) var(--pad) var(--pad);
   opacity: 0;
   transition: opacity 0.12s ease;
 }
@@ -116,34 +123,67 @@
   transition: opacity 0.25s ease calc(var(--d) * 0.4);
 }
 
-/* Brand red needs large text to pass contrast (3:1), so never below 24px. */
+/* The title: small, light and centred under the icon while closed. Opening, it
+   grows into place in brand red, which needs large text to pass contrast (3:1),
+   so never below 24px. Drawn at its open size and scaled down, so it can move
+   without re-laying out the tile. */
 .value__title {
+  position: absolute;
+  top: calc(50% + var(--icon) / 2 + 1px);
+  left: 50%;
+  z-index: 1;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.2;
+  line-height: var(--title-h);
+  white-space: nowrap;
+  color: var(--text-low);
+  transform: translateX(calc(var(--title-small) * -50%)) scale(var(--title-small));
+  transform-origin: 0 0;
+  transition:
+    top 0.3s var(--ease-ui),
+    left 0.3s var(--ease-ui),
+    transform 0.3s var(--ease-ui),
+    opacity 0.2s ease,
+    font-weight 0.3s ease,
+    color 0.3s ease;
+}
+.value.is-open .value__title {
+  top: var(--title-top);
+  left: var(--title-left);
+  font-weight: 600;
   color: var(--brand-red);
+  transform: none;
+  transition-duration: var(--d);
+  transition-timing-function: var(--ease);
 }
-.value__btn {
-  border: 0;
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  scroll-margin-top: 220px; /* tabbing here clears the sticky header, icon included */
-}
-.value__btn:focus {
-  outline: none; /* the tile wears the ring */
+/* Two open tiles squeeze the rest of their row too narrow for a title. */
+@media (min-width: 701px) {
+  .values__row:has(.is-open ~ .is-open) .value:not(.is-open) .value__title {
+    opacity: 0;
+  }
 }
 /* The button is the whole tile. */
-.value__btn::after {
-  content: "";
+.value__head {
   position: absolute;
   inset: 0;
   z-index: 2;
+  margin: 0;
+}
+.value__btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  scroll-margin-top: 140px; /* tabbing here clears the sticky header */
+}
+.value__btn:focus {
+  outline: none; /* the tile wears the ring */
 }
 .value__desc {
   margin-top: 8px;
@@ -211,6 +251,153 @@
   white-space: nowrap;
 }
 
+/* ----- The easter egg, at the far end of the title's line ----- */
+.list--values .list-head {
+  position: relative;
+}
+.egg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5; /* its note hangs over the grid */
+}
+.egg__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px; /* the egg, not its tap area, meets the grid's edge */
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-low-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease;
+}
+.egg__btn:hover {
+  color: var(--text-hi);
+}
+.egg__btn[aria-expanded="true"] {
+  color: var(--brand-red);
+}
+.egg__btn:focus-visible {
+  outline: 2px solid var(--text-hi);
+}
+.egg__icon {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 90%;
+}
+.egg__btn:hover .egg__icon {
+  animation: egg-wobble 0.7s ease-in-out;
+}
+.egg__top {
+  transform-origin: 10px 25px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.egg__btn[aria-expanded="true"] .egg__top {
+  transform: translate(-2px, -8px) rotate(-16deg);
+}
+@keyframes egg-wobble {
+  20% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(8deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
+.egg__note {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: 18px 20px;
+  border: 1px solid var(--hairline-hover);
+  border-radius: 14px;
+  background: #16161a;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+  animation: egg-note 0.3s var(--ease-ui);
+}
+@keyframes egg-note {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.egg__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-hi);
+}
+.egg__text {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-mid);
+}
+.egg__more {
+  min-height: 44px;
+  margin: 2px 0 -12px;
+  border: 0;
+  background: none;
+  font: 500 15px/1 var(--font-sans);
+  color: var(--accent);
+  cursor: pointer;
+}
+.egg__more:hover {
+  text-decoration: underline;
+}
+.egg__more:focus-visible {
+  outline: 2px solid var(--text-hi);
+  border-radius: 4px;
+}
+/* How each card opens, one line per value. */
+.egg__list {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  line-height: 1.45;
+  animation: egg-note 0.3s var(--ease-ui);
+}
+.egg__list[hidden] {
+  display: none;
+}
+.egg__list dt {
+  font-weight: 600;
+  color: var(--text-hi-2);
+}
+.egg__list dd {
+  font-weight: 400;
+  color: var(--text-mid);
+}
+@media (min-width: 701px) {
+  .egg__note.is-long {
+    width: 500px;
+    max-height: calc(100vh - 160px); /* short windows scroll the note, not the page */
+    overflow-y: auto;
+  }
+  .egg__list div {
+    display: grid;
+    grid-template-columns: 124px 1fr;
+    gap: 12px;
+  }
+}
+
 /* Desktops: the whole page, header to footer, fits a laptop window. The open
    card is wide and low, its icon beside the title, and the rows take up the
    height a bigger window has to spare. */
@@ -229,6 +416,9 @@
     --open: min(480px, 42vw);
     --icon: 52px;
     --icon-open: 36px;
+    --title-top: var(--pad);
+    --title-left: calc(var(--pad) + var(--icon-open) + 10px);
+    --title-h: var(--icon-open);
     margin-top: 22px;
   }
   .values__row {
@@ -236,13 +426,6 @@
   }
   .values__logo img {
     width: min(74cqi, 176px);
-  }
-  .value__text {
-    padding-top: var(--pad);
-  }
-  .value__title {
-    padding-left: calc(var(--icon-open) + 10px);
-    line-height: var(--icon-open);
   }
   .value__taglines {
     margin-top: 10px;
@@ -322,7 +505,11 @@
     min-height: 0;
     background: none;
   }
+  .value.is-aside .value__title {
+    opacity: 0;
+  }
   .value.is-aside .value__icon {
+    --icon-top: calc(50% - var(--icon) / 2);
     color: var(--text-low-2);
   }
   .value__body {
@@ -330,8 +517,13 @@
     min-height: 0;
   }
   .value__icon,
-  .value__text {
+  .value__text,
+  .value__title {
     transition: none;
+  }
+  /* The tile changes width at once here, so the title grows where it lands. */
+  .value.is-open .value__title {
+    transition-property: transform, font-weight, color;
   }
   .value__desc {
     font-size: 15px;
@@ -401,6 +593,9 @@
 .value--innovate-early.is-open {
   transition-delay: 0.3s;
 }
+.value--innovate-early.is-open .value__title {
+  transition-delay: 0.3s;
+}
 .value--innovate-early.is-open .value__text {
   transition-delay: 0.6s;
 }
@@ -410,7 +605,7 @@
 }
 @keyframes value-spark {
   0% {
-    top: calc(50% - var(--icon) / 2);
+    top: var(--icon-top);
     left: calc(50% - var(--icon) / 2);
     width: var(--icon);
     height: var(--icon);
@@ -431,6 +626,8 @@
 .value--stay-simple.is-open,
 .value--stay-simple .value__icon,
 .value--stay-simple .value__text,
+.value--stay-simple .value__title,
+.value--stay-simple.is-open .value__title,
 .value--stay-simple.is-open .value__icon,
 .value--stay-simple.is-open .value__text {
   transition: none;
@@ -441,11 +638,14 @@
 .value--spend-smart.is-open,
 .value--spend-smart .value__icon,
 .value--spend-smart .value__text,
+.value--spend-smart .value__title,
+.value--spend-smart.is-open .value__title,
 .value--spend-smart.is-open .value__icon,
 .value--spend-smart.is-open .value__text {
   transition: none;
 }
 .value--spend-smart.is-open .value__icon,
+.value--spend-smart.is-open .value__title,
 .value--spend-smart.is-open .value__text {
   animation: value-fade 0.7s ease-out;
 }
@@ -466,7 +666,7 @@
 }
 @keyframes value-glass {
   0% {
-    top: calc(50% - var(--icon) / 2);
+    top: var(--icon-top);
     left: calc(50% - var(--icon) / 2);
     width: var(--icon);
     height: var(--icon);
@@ -595,7 +795,8 @@
 /* ===== Without motion, or without scripts ===== */
 @media (prefers-reduced-motion: reduce) {
   .values *,
-  .values *::after {
+  .values *::after,
+  .egg * {
     animation: none !important;
     transition: none !important;
   }
@@ -607,6 +808,9 @@
 }
 /* No script to open them: every card is simply open. */
 @media (scripting: none) {
+  .egg {
+    display: none;
+  }
   .values {
     --open: 100%;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -629,6 +833,17 @@
     left: calc(var(--pad) - 4px);
     width: var(--icon-open);
     height: var(--icon-open);
+  }
+  .value .value__icon,
+  .value .value__title {
+    transition: none;
+  }
+  .value__title {
+    top: var(--title-top);
+    left: var(--title-left);
+    font-weight: 600;
+    color: var(--brand-red);
+    transform: none;
   }
   .value__text,
   .value__taglines li {
