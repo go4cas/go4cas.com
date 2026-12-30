@@ -157,6 +157,9 @@
   transition-duration: var(--d);
   transition-timing-function: var(--ease);
 }
+.value.is-open .value__caps {
+  text-transform: uppercase;
+}
 /* Two open tiles squeeze the rest of their row too narrow for a title. */
 @media (min-width: 701px) {
   .values__row:has(.is-open ~ .is-open) .value:not(.is-open) .value__title {
@@ -844,6 +847,9 @@
     font-weight: 600;
     color: var(--brand-red);
     transform: none;
+  }
+  .value__caps {
+    text-transform: uppercase;
   }
   .value__text,
   .value__taglines li {

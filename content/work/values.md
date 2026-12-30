@@ -11,6 +11,8 @@
 #     project: lock-in
 #
 # A value without one shows nothing in its place.
+#
+# `caps` is the word of the title that turns to capitals when the card opens.
 title: "Values"
 summary: "The ten values behind how I work."
 # The easter egg beside the title, and what it says when you crack it.
@@ -21,6 +23,7 @@ eggText: "No two cards open the same way, because each one acts out its value. T
 values:
   - id: move-fast
     title: "Move fast"
+    caps: "fast"
     description: "Momentum matters more than a perfect plan. I get a working version in front of people quickly."
     taglines:
       - "Done is a feature."
@@ -29,6 +32,7 @@ values:
     egg: "Snaps open before you can blink."
   - id: iterate-often
     title: "Iterate often"
+    caps: "Iterate"
     description: "Nothing I build is ever finished. I let each version tell me what the next one needs."
     taglines:
       - "Version one is a question."
@@ -37,6 +41,7 @@ values:
     egg: "Redraws its loop until it gets it right."
   - id: innovate-early
     title: "Innovate early"
+    caps: "Innovate"
     description: "The best time to try an idea is before it’s obvious. I pick up new tools as they land and put them to work."
     taglines:
       - "Beta is my comfort zone."
@@ -45,6 +50,7 @@ values:
     egg: "The spark flies ahead and the card catches up."
   - id: stay-simple
     title: "Stay simple"
+    caps: "simple"
     description: "Fewer moving parts means fewer things to break. If I can’t explain it in a sentence, I cut it back until I can."
     taglines:
       - "Less, but working."
@@ -53,6 +59,7 @@ values:
     egg: "No animation at all."
   - id: spend-smart
     title: "Spend smart"
+    caps: "smart"
     description: "Every cent has to earn its place. I self-host what I can before I pay for something shiny."
     taglines:
       - "Free tier, full power."
@@ -61,6 +68,7 @@ values:
     egg: "One fade, the cheapest animation there is."
   - id: show-proof
     title: "Show proof"
+    caps: "proof"
     description: "A guess isn’t good enough to act on. I put the facts on the table before I fix or decide anything."
     taglines:
       - "Logs or it didn’t happen."
@@ -69,6 +77,7 @@ values:
     egg: "Nothing to read until the magnifying glass has checked it."
   - id: serve-users
     title: "Serve users"
+    caps: "Serve"
     description: "Every feature lands on a real person. Years in customer support taught me to build for them, not for me."
     taglines:
       - "Someone has to use this."
@@ -77,6 +86,7 @@ values:
     egg: "The stickman turns to face you."
   - id: automate-chores
     title: "Automate chores"
+    caps: "Automate"
     description: "My time belongs on the interesting problems. If a task keeps coming back, I build something to do it for me."
     taglines:
       - "Boring is a bug."
@@ -85,6 +95,7 @@ values:
     egg: "Opens the next card by itself."
   - id: sweat-details
     title: "Sweat details"
+    caps: "details"
     description: "Working isn’t enough. I keep refining until it looks sharp, right down to the last pixel."
     taglines:
       - "Polish is a promise."
@@ -93,6 +104,7 @@ values:
     egg: "Lands slightly off, then nudges itself into line."
   - id: keep-learning
     title: "Keep learning"
+    caps: "learning"
     description: "Going solo means I’m the whole team. I put real time into picking up new skills and sharpening the ones I have."
     taglines:
       - "Student for life."

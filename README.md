@@ -34,6 +34,7 @@ The build fails with a list of every problem if a file doesn't match it.
   and optionally `project: <slug>` to link the project it comes from. No example, nothing
   shown. The `id` picks the icon (`lib/values.ts`) and how the card opens
   (`assets/css/values.css`).
+  `caps` is the word of the title that turns to capitals when the card opens.
   `eggTitle` and `eggText` are the page's easter egg; remove both to remove it.
   Each value's `egg` is its line under the egg's "Show more".
 - Writing sorts newest first; projects and pursuits by `order` (lowest first), then title.
