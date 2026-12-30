@@ -76,6 +76,7 @@ export interface Entry {
   readingTime?: number; // minutes, computed at build time from the body
   tags: string[];
   soon: boolean; // announced, not written yet: listed without a link or page
+  valueIcons: boolean; // the ten value icons in a row above the text
   // projects
   status?: ProjectStatus;
   launch?: string; // YYYY or YYYY-MM, status "launching" only
@@ -209,6 +210,7 @@ export async function loadContent(): Promise<Content> {
       readingTime: section === "writing" ? readingTime(doc.words) : undefined,
       tags: (fm.tags as string[]) ?? [],
       soon: fm.soon === true,
+      valueIcons: fm.valueIcons === true,
       status: fm.status as ProjectStatus | undefined,
       launch: fm.launch == null ? undefined : String(fm.launch),
       logo: fm.logo ? `${route}/${fm.logo}` : undefined,

@@ -118,6 +118,8 @@ export const COLLECTIONS = {
       // Announced but not written yet: listed as "Coming soon …" with no link,
       // no page and no feed item. `date` is optional while it's soon.
       soon: { check: bool },
+      // A quiet row of the ten value icons between the title block and the text.
+      valueIcons: { check: bool },
     },
   },
   projects: {
