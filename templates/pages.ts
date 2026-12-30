@@ -2,7 +2,7 @@
 // shared entry card. Entries arrive pre-sorted from loadContent().
 
 import { layout, socialLinks } from "./layout.ts";
-import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type ProjectStatus, type Section, type World } from "../lib/schema.ts";
+import { COLLECTIONS, LINK_KINDS, PROJECT_STATUSES, WORLDS, WORLD_KEYS, type LinkKind, type ProjectStatus, type Section, type Value, type World } from "../lib/schema.ts";
 import { BIO, EMAIL, IRON_STACK, esc, formatDate } from "../lib/site.ts";
 import type { Entry, Hub, SectionIntro, Values } from "../lib/content.ts";
 import { ICONS } from "../lib/icons.ts";
@@ -295,6 +295,13 @@ export function road(entries: Entry[]): string {
   });
 }
 
+/** A value's title, with the word that turns to capitals on the open card marked. */
+const valueTitle = (v: Value) =>
+  v.title
+    .split(" ")
+    .map((word) => (word === v.caps ? `<span class="value__caps">${esc(word)}</span>` : esc(word)))
+    .join(" ");
+
 /** Values grid (content/<world>/values.md): rows of 4, 2 and 4 icon tiles, the
    middle row between the go4cas and Iron Stack logos. A tile opens on hover, tap or focus (assets/js/values.js) and each opens its own way
    (assets/css/values.css). All the text is in the page and readable by a screen
@@ -315,7 +322,7 @@ function valuesGrid({ values }: Values, entries: Entry[]): string {
     const link = project ? ` <a class="value__link" href="${project.route}">${esc(project.title)}<span aria-hidden="true">&nbsp;→</span></a>` : "";
     return `
               <div class="value value--${v.id}" role="listitem" style="${cell(Math.floor(i / 2) + (i / 2 >= LOGO_PAIR ? 1 : 0), i)}">
-                <h2 class="value__head"><button class="value__btn" type="button" aria-describedby="value-${v.id}"><span class="value__title">${esc(v.title)}</span></button></h2>
+                <h2 class="value__head"><button class="value__btn" type="button" aria-describedby="value-${v.id}"><span class="value__title">${valueTitle(v)}</span></button></h2>
                 ${valueIcon(v.id)}
                 <div class="value__body"><div class="value__text">
                   <p class="value__desc" id="value-${v.id}">${esc(v.description)}</p>

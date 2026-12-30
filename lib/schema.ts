@@ -199,6 +199,7 @@ export interface Value {
   id: ValueId; // picks the icon and the opening animation
   title: string;
   description: string;
+  caps?: string; // the word of the title set in capitals on the open card
   taglines: string[];
   egg?: string; // how its card opens, told by the easter egg's "Show more"
   example?: string;
@@ -208,6 +209,7 @@ const VALUE_FIELDS: Record<keyof Value, Field> = {
   id: { check: oneOf(...VALUE_IDS), required: true },
   title: { check: text, required: true },
   description: { check: text, required: true },
+  caps: { check: text },
   taglines: { check: (v) => textList(v) ?? ((v as string[]).length === 3 ? undefined : "must have three lines"), required: true },
   egg: { check: text },
   example: { check: text },
@@ -219,6 +221,7 @@ const valueList: Check = (v) => {
     if (!item || typeof item !== "object") return [`${i + 1}: must be a map`];
     const own = validate(item, VALUE_FIELDS);
     if (v.findIndex((other) => other?.id === item.id) !== i) own.push("id is used twice");
+    if (item.caps != null && !String(item.title).split(" ").includes(item.caps)) own.push("caps must be a word of the title");
     if (item.project != null && item.example == null) own.push("project needs an example");
     return own.map((p) => `${item.id ?? i + 1}: ${p}`);
   });
